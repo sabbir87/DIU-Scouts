@@ -82,7 +82,7 @@
         }
 
         .app-shell {
-            max-width: 960px;
+            max-width: 980px;
             margin: 0 auto;
             min-height: 100vh;
             background: var(--bg-shell);
@@ -262,7 +262,7 @@
             top: 0;
             left: 0;
             bottom: 0;
-            width: 285px;
+            width: 290px;
             max-width: 85vw;
             background: var(--navy-900);
             color: #FFFFFF;
@@ -380,13 +380,13 @@
             display: flex;
             gap: 7px;
             overflow-x: auto;
-            padding-bottom: 4px;
+            padding-bottom: 5px;
         }
 
         .filter-pill {
-            padding: 6px 12px;
+            padding: 6px 11px;
             border-radius: 6px;
-            font-size: 12px;
+            font-size: 11.5px;
             font-weight: 700;
             border: 1px solid var(--border-color);
             background: var(--bg-subtle);
@@ -473,7 +473,7 @@
             left: 50%;
             transform: translateX(-50%);
             width: 100%;
-            max-width: 960px;
+            max-width: 980px;
             background: var(--bg-card);
             border-top: 1px solid var(--border-color);
             display: grid;
@@ -519,7 +519,7 @@
             color: var(--text-main);
             border: 1px solid var(--border-color);
             width: 100%;
-            max-width: 500px;
+            max-width: 520px;
             max-height: 90vh;
             overflow-y: auto;
             border-radius: 12px;
@@ -598,6 +598,7 @@
         .badge-amber { background: #FEF3C7; color: #92400E; }
         .badge-emerald { background: #D1FAE5; color: #065F46; }
         .badge-rose { background: #FFE4E6; color: #9F1239; }
+        .badge-purple { background: #EDE9FE; color: #5B21B6; }
 
         .diuarsg-logo-img {
             width: 100%;
@@ -680,11 +681,12 @@
             <nav class="drawer-nav">
                 <button type="button" class="drawer-link" data-drawer-nav="home">🏠 <span data-i18n="navHome">Home Dashboard</span></button>
                 <button type="button" class="drawer-link" data-drawer-nav="admission">📝 <span data-i18n="navAdmission">User Admission & Fee</span></button>
-                <button type="button" class="drawer-link admin-only-ui" data-drawer-nav="admin" style="color:#FCD34D;">🛡️ <span>CEO & Founder Admin Panel</span></button>
-                <button type="button" class="drawer-link" data-drawer-nav="rovers">🪪 <span data-i18n="navRovers">Batch-wise Rover Directory</span></button>
-                <button type="button" class="drawer-link" data-drawer-nav="leadership">🎖️ <span data-i18n="navLeadership">Leadership, Crew & Programmes</span></button>
+                <button type="button" class="drawer-link admin-only-ui" data-drawer-nav="admin" style="color:#FCD34D;">🛡️ <span>Central Member Hub & Admin</span></button>
+                <button type="button" class="drawer-link" data-drawer-nav="rovers">🪪 <span data-i18n="navRovers">Batches (1–22+) & Rover Lookup</span></button>
+                <button type="button" class="drawer-link" data-drawer-nav="blood">🩸 <span>Blood Group Directory</span></button>
+                <button type="button" class="drawer-link" data-drawer-nav="leadership">🎖️ <span data-i18n="navLeadership">Ranks, Crew Council & RSL</span></button>
                 <button type="button" class="drawer-link" data-drawer-nav="gallery">🖼️ <span data-i18n="navGallery">Year & Event Photo Gallery</span></button>
-                <button type="button" class="drawer-link" data-drawer-nav="notices">📢 <span data-i18n="navNotices">Notice Board</span></button>
+                <button type="button" class="drawer-link" data-drawer-nav="notices">📢 <span data-i18n="navNotices">Notice Board & Calendar</span></button>
                 <button type="button" class="drawer-link" data-drawer-nav="contact">📞 <span data-i18n="navContact">Contact & Support</span></button>
 
                 <div style="border-top:1px solid rgba(255,255,255,0.12);margin:6px 0;padding-top:6px;">
@@ -708,7 +710,7 @@
             <section id="view-home" class="view-section active">
                 <div class="card" data-nav="notices" style="padding:10px 14px;background:var(--bg-subtle);cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;">
                     <div style="font-size:12px;font-weight:700;">
-                        <span class="badge badge-amber">NOTICE</span> DIUARSG Membership & 1st Adventure Camp Registration Open — Food Court 2nd Floor, Room:- 201, DSC.
+                        <span class="badge badge-amber">NOTICE</span> DIUARSG 1st–22nd Batches Active • Pre-Dikkha & Dikkha Registry Ready — Food Court 2nd Floor, Room:- 201, DSC.
                     </div>
                     <span style="font-weight:800;color:var(--accent-blue);">→</span>
                 </div>
@@ -730,10 +732,11 @@
                             </p>
                             <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
                                 <button type="button" class="btn btn-gold" data-nav="admission">📝 <span data-i18n="btnAdmission">User Admission & Fee</span></button>
-                                <button type="button" class="btn btn-ghost" data-nav="rovers">🪪 <span data-i18n="btnRovers">Rover Directory</span></button>
+                                <button type="button" class="btn btn-ghost" data-nav="rovers">🪪 <span data-i18n="btnRovers">Batches (1–22+) & Lookup</span></button>
+                                <button type="button" class="btn btn-ghost" data-nav="blood">🩸 <span>Blood Group Search</span></button>
                                 <button type="button" id="homeUserAuthBtn" class="btn btn-ghost">👤 <span>User Login / Register</span></button>
                                 <button type="button" id="homeAdminBtn" class="btn btn-ghost">🔐 <span>CEO & Founder Admin</span></button>
-                                <button type="button" class="btn btn-gold admin-only-ui" data-nav="admin">🛡️ <span>Open Admin Panel</span></button>
+                                <button type="button" class="btn btn-gold admin-only-ui" data-nav="admin">🛡️ <span>Central Member Hub</span></button>
                             </div>
                         </div>
                     </div>
@@ -743,15 +746,15 @@
                 <div class="grid-4 grid-3-mobile-2">
                     <div class="card" style="padding:12px;">
                         <div style="font-size:10.5px;font-weight:700;color:var(--text-soft);">ROVER BATCHES</div>
-                        <div style="font-size:20px;font-weight:800;color:var(--accent-blue);margin-top:2px;">22+ Batches</div>
+                        <div id="homeBatchCountStat" style="font-size:20px;font-weight:800;color:var(--accent-blue);margin-top:2px;">22 Batches</div>
                     </div>
                     <div class="card" style="padding:12px;">
-                        <div style="font-size:10.5px;font-weight:700;color:var(--text-soft);">ACTIVE UNIT</div>
-                        <div style="font-size:20px;font-weight:800;color:var(--accent-green);margin-top:2px;">180+ Rovers</div>
+                        <div style="font-size:10.5px;font-weight:700;color:var(--text-soft);">CENTRAL MEMBERS</div>
+                        <div id="homeMemberCountStat" style="font-size:20px;font-weight:800;color:var(--accent-green);margin-top:2px;">0 Members</div>
                     </div>
                     <div class="card" style="padding:12px;">
-                        <div style="font-size:10.5px;font-weight:700;color:var(--text-soft);">CREW COUNCIL</div>
-                        <div style="font-size:20px;font-weight:800;color:var(--accent-gold);margin-top:2px;">2026 Crew</div>
+                        <div style="font-size:10.5px;font-weight:700;color:var(--text-soft);">22ND BATCH</div>
+                        <div id="home22BatchStat" style="font-size:20px;font-weight:800;color:var(--accent-gold);margin-top:2px;">Dedicated</div>
                     </div>
                     <div class="card" style="padding:12px;">
                         <div style="font-size:10.5px;font-weight:700;color:var(--text-soft);">DEN LOCATION</div>
@@ -777,12 +780,13 @@
                     </div>
 
                     <div class="card" style="display:flex;flex-direction:column;gap:8px;">
-                        <div style="display:flex;justify-content:space-between;align-items:center;">
-                            <span style="font-size:12px;font-weight:800;">📅 DIUARSG Event Calendar</span>
-                            <div style="display:flex;align-items:center;gap:6px;">
-                                <button type="button" class="btn btn-outline" style="padding:3px 9px;" id="calPrevBtn">‹</button>
-                                <span id="calMonthTitle" style="font-size:12px;font-weight:800;">Dec 2026</span>
-                                <button type="button" class="btn btn-outline" style="padding:3px 9px;" id="calNextBtn">›</button>
+                        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+                            <span style="font-size:12px;font-weight:800;">📅 BD Govt + Scouts Calendar</span>
+                            <div style="display:flex;align-items:center;gap:5px;">
+                                <button type="button" class="btn btn-outline" style="padding:3px 8px;" id="calPrevBtn">‹</button>
+                                <span id="calMonthTitle" style="font-size:11.5px;font-weight:800;">Dec 2026</span>
+                                <button type="button" class="btn btn-outline" style="padding:3px 8px;" id="calNextBtn">›</button>
+                                <a id="googleCalExportLink" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=DIUARSG+Scout+Schedule" target="_blank" class="btn btn-blue" style="padding:3px 8px;font-size:10.5px;">+ Google Cal</a>
                             </div>
                         </div>
                         <div class="cal-grid" style="font-size:10px;font-weight:800;color:var(--text-soft);">
@@ -790,32 +794,32 @@
                         </div>
                         <div id="calDaysGrid" class="cal-grid"></div>
                         <div id="calEventInfo" style="background:var(--bg-subtle);padding:8px 10px;border-radius:8px;font-size:11.5px;border:1px solid var(--border-color);">
-                            Select any highlighted date or Saturday to inspect unit schedule.
+                            Select any highlighted date or Saturday to inspect BD Govt Holiday / Scouts schedule.
                         </div>
                     </div>
                 </div>
 
                 <!-- Module Grid -->
                 <div class="grid-3 grid-3-mobile-2">
+                    <button type="button" class="card" data-nav="rovers" style="text-align:left;cursor:pointer;">
+                        <div style="font-size:18px;margin-bottom:4px;">🪪</div>
+                        <div style="font-weight:800;font-size:13px;">Batches (1–22+) & Lookup</div>
+                        <div style="font-size:11px;color:var(--text-soft);">Search Name, Student ID, Phone & 22nd Batch</div>
+                    </button>
+                    <button type="button" class="card" data-nav="blood" style="text-align:left;cursor:pointer;">
+                        <div style="font-size:18px;margin-bottom:4px;">🩸</div>
+                        <div style="font-weight:800;font-size:13px;">Blood Group Directory</div>
+                        <div style="font-size:11px;color:var(--text-soft);">Instant blood group search & donor info</div>
+                    </button>
+                    <button type="button" class="card" data-nav="leadership" style="text-align:left;cursor:pointer;">
+                        <div style="font-size:18px;margin-bottom:4px;">🎖️</div>
+                        <div style="font-weight:800;font-size:13px;">Crew Council, RSL & Ranks</div>
+                        <div style="font-size:11px;color:var(--text-soft);">RSL, SRM, ARM, RM, Member & Achievements</div>
+                    </button>
                     <button type="button" class="card" data-nav="admission" style="text-align:left;cursor:pointer;">
                         <div style="font-size:18px;margin-bottom:4px;">📝</div>
                         <div style="font-weight:800;font-size:13px;">User Admission & Fee</div>
                         <div style="font-size:11px;color:var(--text-soft);">Pay Reg. Fee first, then fill form</div>
-                    </button>
-                    <button type="button" class="card" data-nav="rovers" style="text-align:left;cursor:pointer;">
-                        <div style="font-size:18px;margin-bottom:4px;">🪪</div>
-                        <div style="font-weight:800;font-size:13px;">Batch-wise Rovers</div>
-                        <div style="font-size:11px;color:var(--text-soft);">Bio, Blood Group, NID, Address & Photo</div>
-                    </button>
-                    <button type="button" class="card" data-nav="leadership" style="text-align:left;cursor:pointer;">
-                        <div style="font-size:18px;margin-bottom:4px;">🎖️</div>
-                        <div style="font-weight:800;font-size:13px;">Crew Council & RSL</div>
-                        <div style="font-size:11px;color:var(--text-soft);">President, RSL, Present & Past Crew</div>
-                    </button>
-                    <button type="button" class="card" data-nav="leadership" style="text-align:left;cursor:pointer;">
-                        <div style="font-size:18px;margin-bottom:4px;">🌍</div>
-                        <div style="font-weight:800;font-size:13px;">Int. & National Camps</div>
-                        <div style="font-size:11px;color:var(--text-soft);">BIMSTEC, Investiture & Achievements</div>
                     </button>
                     <button type="button" class="card" data-nav="gallery" style="text-align:left;cursor:pointer;">
                         <div style="font-size:18px;margin-bottom:4px;">🖼️</div>
@@ -833,7 +837,7 @@
             <!-- 2. USER PORTAL: REGISTRATION FEE FIRST + MEMBERSHIP / ADMISSION FORM -->
             <section id="view-admission" class="view-section">
                 <div class="card user-only-banner" style="background:var(--bg-subtle);border-left:4px solid #0284C7;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-                    <span style="font-size:12px;font-weight:700;">User Admission Portal • Forms route to CEO & Founder (<code>sabbirahommed91@gmail.com</code>) & save to Admin Vault.</span>
+                    <span style="font-size:12px;font-weight:700;">User Admission Portal • Forms route to CEO & Founder (<code>sabbirahommed91@gmail.com</code>) & sync to Central Member Registry.</span>
                     <div style="display:flex;gap:6px;flex-wrap:wrap;">
                         <button type="button" class="btn btn-outline" style="padding:4px 9px;font-size:11px;" id="admOpenUserAuthBtn">User Login / Register</button>
                         <button type="button" class="btn btn-outline" style="padding:4px 9px;font-size:11px;" id="admOpenAdminAuthBtn">Admin Login</button>
@@ -969,8 +973,8 @@
                                 </select>
                             </div>
                             <div class="input-group">
-                                <label class="input-label">Rover Batch / Semester *</label>
-                                <input type="text" id="admBatch" class="form-control" required placeholder="e.g., 23rd Batch (Fall 2026)">
+                                <label class="input-label">Batch / Dikkha Status *</label>
+                                <select id="admBatch" class="form-control" required></select>
                             </div>
                             <div class="input-group">
                                 <label class="input-label">Father's Name *</label>
@@ -1053,13 +1057,13 @@
                 </div>
             </section>
 
-            <!-- 3. DEDICATED ADMIN PANEL (ONLY VISIBLE WHEN ADMIN IS LOGGED IN) -->
+            <!-- 3. DEDICATED ADMIN PANEL: CENTRAL MEMBER HUB, BATCH MANAGER (1-22+ ADD/DELETE) & SUBMISSIONS -->
             <section id="view-admin" class="view-section admin-only-ui">
                 <div class="card" style="border-left:4px solid #D97706;">
                     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
                         <div>
                             <span class="badge badge-amber">CEO & FOUNDER ADMIN PANEL • SABBIR AHOMMED</span>
-                            <h2 style="font-size:17px;font-weight:800;margin-top:4px;">Admin Vault & Unit Management</h2>
+                            <h2 style="font-size:17px;font-weight:800;margin-top:4px;">Central Member Hub, Batch Manager & Admin Vault</h2>
                             <p style="font-size:11.5px;color:var(--text-muted);">
                                 Main Admin: <strong>Sabbir Ahommed (CEO & Founder)</strong> • Target Gmail: <strong>sabbirahommed91@gmail.com</strong>
                             </p>
@@ -1073,70 +1077,163 @@
 
                     <div class="grid-4 grid-2-mobile-1" style="margin-top:12px;">
                         <div class="card" style="padding:11px;background:var(--bg-subtle);">
-                            <div style="font-size:10.5px;font-weight:700;color:var(--text-soft);">SAVED ADMISSIONS</div>
-                            <div id="adminSubCount" style="font-size:20px;font-weight:800;color:var(--accent-blue);margin-top:2px;">0</div>
-                        </div>
-                        <div class="card" style="padding:11px;background:var(--bg-subtle);">
-                            <div style="font-size:10.5px;font-weight:700;color:var(--text-soft);">REGISTERED USERS</div>
-                            <div id="adminRegisteredUsersCount" style="font-size:20px;font-weight:800;color:var(--accent-gold);margin-top:2px;">0</div>
-                        </div>
-                        <div class="card" style="padding:11px;background:var(--bg-subtle);">
-                            <div style="font-size:10.5px;font-weight:700;color:var(--text-soft);">DIRECTORY MEMBERS</div>
+                            <div style="font-size:10.5px;font-weight:700;color:var(--text-soft);">CENTRAL UNIQUE MEMBERS</div>
                             <div id="adminRoverCount" style="font-size:20px;font-weight:800;color:var(--accent-green);margin-top:2px;">0</div>
                         </div>
                         <div class="card" style="padding:11px;background:var(--bg-subtle);">
-                            <div style="font-size:10.5px;font-weight:700;color:var(--text-soft);">CEO & FOUNDER MAIL</div>
-                            <div style="font-size:11.5px;font-weight:800;margin-top:5px;">sabbirahommed91@gmail.com</div>
+                            <div style="font-size:10.5px;font-weight:700;color:var(--text-soft);">ACTIVE BATCHES</div>
+                            <div id="adminBatchCount" style="font-size:20px;font-weight:800;color:var(--accent-blue);margin-top:2px;">22</div>
+                        </div>
+                        <div class="card" style="padding:11px;background:var(--bg-subtle);">
+                            <div style="font-size:10.5px;font-weight:700;color:var(--text-soft);">SAVED ADMISSIONS</div>
+                            <div id="adminSubCount" style="font-size:20px;font-weight:800;color:var(--accent-gold);margin-top:2px;">0</div>
+                        </div>
+                        <div class="card" style="padding:11px;background:var(--bg-subtle);">
+                            <div style="font-size:10.5px;font-weight:700;color:var(--text-soft);">REGISTERED USERS</div>
+                            <div id="adminRegisteredUsersCount" style="font-size:20px;font-weight:800;margin-top:2px;">0</div>
                         </div>
                     </div>
                 </div>
 
+                <!-- BATCH MANAGER (1st–22nd Pre-generated + Admin Add & Delete) -->
+                <div class="card">
+                    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+                        <div>
+                            <h3 style="font-size:15px;font-weight:800;">Batch Manager (1st–22nd Batch Pre-Created + Add / Delete)</h3>
+                            <p style="font-size:11.5px;color:var(--text-muted);">Add new batches (e.g., 23rd Batch) or delete unused batches. Pre-Dikkha / Member Collection is also supported.</p>
+                        </div>
+                    </div>
+
+                    <form id="adminAddBatchForm" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+                        <input type="text" id="newBatchNameInput" class="form-control" required placeholder="New Batch Name (e.g., 23rd Batch)" style="flex:1;min-width:200px;">
+                        <select id="newBatchStatusSelect" class="form-control" style="max-width:190px;">
+                            <option value="Invested / Dikkha Batch">Invested / Dikkha Batch</option>
+                            <option value="Pre-Dikkha / Member Collection">Pre-Dikkha / Member Collection</option>
+                        </select>
+                        <button type="submit" class="btn btn-gold">+ Add Batch</button>
+                    </form>
+
+                    <div id="adminBatchList" style="display:flex;flex-wrap:wrap;gap:7px;"></div>
+                </div>
+
+                <!-- CENTRAL MEMBER REGISTRY (SINGLE SOURCE OF TRUTH, ZERO DUPLICATES, ADD / EDIT RANK & BATCH / DELETE ANYWHERE) -->
+                <div class="card">
+                    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+                        <div>
+                            <h3 style="font-size:15px;font-weight:800;">Central Member Registry (Single Source of Truth — No Duplicates)</h3>
+                            <p style="font-size:11.5px;color:var(--text-muted);">
+                                Each member is uniquely keyed by Student ID / Phone / Gmail so the same person is never added twice. Adding, updating rank/batch, or deleting here updates every section automatically.
+                            </p>
+                        </div>
+                        <button type="button" class="btn btn-blue" data-modal="addRoverModal">+ Add Member to Central Registry</button>
+                    </div>
+
+                    <input type="text" id="centralHubSearch" class="form-control" placeholder="Search central members by Name, Student ID, Phone, Rank, Batch, Blood..." style="margin-bottom:10px;">
+                    <div id="centralMembersList" style="display:flex;flex-direction:column;gap:8px;"></div>
+                </div>
+
+                <!-- Submitted Membership Forms -->
                 <div class="card">
                     <h3 style="font-size:15px;font-weight:800;margin-bottom:10px;">Submitted Membership Forms</h3>
                     <div id="adminSubmissionsList" style="display:flex;flex-direction:column;gap:8px;"></div>
                 </div>
             </section>
 
-            <!-- 4. BATCH-WISE ROVER DIRECTORY -->
+            <!-- 4. BATCH-WISE ROVER DIRECTORY (1–22+ BATCHES + DEDICATED 22ND BATCH QUICK ACCESS + NAME / ID / PHONE LOOKUP) -->
             <section id="view-rovers" class="view-section">
                 <div class="card">
                     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
                         <div>
-                            <h2 style="font-size:17px;font-weight:800;">Batch-wise Rover Information</h2>
-                            <p style="font-size:11.5px;color:var(--text-muted);">Select any Rover to inspect full profile, blood group, NID, addresses & photo.</p>
+                            <h2 style="font-size:17px;font-weight:800;">Batch-wise Rover Directory (1st–22nd Batch) & Instant Lookup</h2>
+                            <p style="font-size:11.5px;color:var(--text-muted);">Search specific Rover by <strong>Name</strong>, <strong>Student ID</strong>, or <strong>Phone Number</strong>, or jump to <strong>22nd Batch</strong>.</p>
                         </div>
-                        <button type="button" class="btn btn-blue admin-only-ui" data-modal="addRoverModal">+ Add Rover (Admin)</button>
+                        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                            <button type="button" id="jump22ndBatchBtn" class="btn btn-gold">22nd Batch Focus</button>
+                            <button type="button" class="btn btn-blue admin-only-ui" data-modal="addRoverModal">+ Add Member</button>
+                        </div>
                     </div>
 
-                    <div class="grid-2 grid-2-mobile-1" style="margin-top:12px;">
-                        <input type="text" id="roverSearchInput" class="form-control" placeholder="Search name, ID, department, rank...">
+                    <div class="grid-3 grid-2-mobile-1" style="margin-top:12px;">
+                        <input type="text" id="roverSearchInput" class="form-control" placeholder="Search Name / Student ID / Phone...">
                         <select id="bloodFilterSelect" class="form-control">
                             <option value="ALL">All Blood Groups</option>
                             <option value="B+">B+</option><option value="A+">A+</option><option value="O+">O+</option>
                             <option value="AB+">AB+</option><option value="A-">A-</option><option value="B-">B-</option>
-                            <option value="O-">O-</option>
+                            <option value="O-">O-</option><option value="AB-">AB-</option>
+                        </select>
+                        <select id="dikkhaFilterSelect" class="form-control">
+                            <option value="ALL">All Stages (Invested & Pre-Dikkha)</option>
+                            <option value="Invested">Dikkha / Invested Rovers</option>
+                            <option value="Pre-Dikkha">Pre-Dikkha / New Member Collection</option>
                         </select>
                     </div>
                     <div id="batchFilterPills" class="pill-scroll" style="margin-top:10px;"></div>
                 </div>
+
+                <!-- Dedicated 22nd Batch Spotlight Banner -->
+                <div id="batch22SpotlightCard" class="card" style="border-left:4px solid #D97706;background:var(--bg-subtle);">
+                    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+                        <div>
+                            <span class="badge badge-amber">22ND BATCH PORTAL</span>
+                            <span id="batch22MemberCountBadge" class="badge badge-blue">0 Members in 22nd Batch</span>
+                            <h3 style="font-size:15px;font-weight:800;margin-top:4px;">22nd Batch Rover Scout Information</h3>
+                            <p style="font-size:11.5px;color:var(--text-muted);">Dedicated view for 22nd Batch members, Dikkha/Investiture status, contact details & quick profile lookup.</p>
+                        </div>
+                        <button type="button" id="showAllBatchesBtn" class="btn btn-outline" style="font-size:11px;">Show All Batches</button>
+                    </div>
+                </div>
+
                 <div id="roverCardsGrid" class="grid-2 grid-2-mobile-1"></div>
             </section>
 
-            <!-- 5. LEADERSHIP, CREW COUNCIL & PROGRAMMES -->
+            <!-- 5. DEDICATED BLOOD GROUP DIRECTORY -->
+            <section id="view-blood" class="view-section">
+                <div class="card">
+                    <h2 style="font-size:17px;font-weight:800;">🩸 DIUARSG Blood Information & Donor Search</h2>
+                    <p style="font-size:12px;color:var(--text-muted);margin-top:2px;">
+                        Search any blood group to see matching Rovers, batch, rank, Student ID, and phone number. Synced automatically with Central Member Registry.
+                    </p>
+                    <div class="grid-2 grid-2-mobile-1" style="margin-top:12px;">
+                        <select id="bloodGroupSearchSelect" class="form-control">
+                            <option value="ALL">All Blood Groups</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                        </select>
+                        <input type="text" id="bloodTextSearch" class="form-control" placeholder="Filter donor by Name, ID, Phone or Batch...">
+                    </div>
+                    <div id="bloodQuickPills" class="pill-scroll" style="margin-top:10px;"></div>
+                </div>
+                <div id="bloodResultsGrid" class="grid-2 grid-2-mobile-1"></div>
+            </section>
+
+            <!-- 6. LEADERSHIP, CREW COUNCIL, RSL, SRM, ARM, RM, MEMBER & ACHIEVEMENTS -->
             <section id="view-leadership" class="view-section">
                 <div class="card">
-                    <h2 style="font-size:17px;font-weight:800;">Leadership, Crew Council & Programmes</h2>
+                    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+                        <h2 style="font-size:17px;font-weight:800;">Leadership, Crew Council, Ranks & Achievements</h2>
+                        <button type="button" class="btn btn-gold admin-only-ui" data-modal="addAchievementModal">+ Add Achievement</button>
+                    </div>
                     <div id="leaderSubTabs" class="pill-scroll" style="margin-top:10px;">
-                        <button type="button" class="filter-pill active" data-ltab="crew">Crew Council (Present & Past)</button>
-                        <button type="button" class="filter-pill" data-ltab="rsl">Group President & RSL List</button>
-                        <button type="button" class="filter-pill" data-ltab="programmes">Int. & National Programmes</button>
-                        <button type="button" class="filter-pill" data-ltab="achievements">Rover Achievements</button>
+                        <button type="button" class="filter-pill active" data-ltab="crew">Crew Council</button>
+                        <button type="button" class="filter-pill" data-ltab="rsl">RSL & President</button>
+                        <button type="button" class="filter-pill" data-ltab="srm">SRM</button>
+                        <button type="button" class="filter-pill" data-ltab="arm">ARM</button>
+                        <button type="button" class="filter-pill" data-ltab="rm">RM</button>
+                        <button type="button" class="filter-pill" data-ltab="member">Members (Pre-Dikkha & Rover)</button>
+                        <button type="button" class="filter-pill" data-ltab="achievements">Achievements</button>
+                        <button type="button" class="filter-pill" data-ltab="programmes">Int. & National Camps</button>
                     </div>
                 </div>
                 <div id="leadershipContainer" style="display:flex;flex-direction:column;gap:12px;"></div>
             </section>
 
-            <!-- 6. YEAR & EVENT-WISE PHOTO GALLERY -->
+            <!-- 7. YEAR & EVENT-WISE PHOTO GALLERY -->
             <section id="view-gallery" class="view-section">
                 <div class="card">
                     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
@@ -1159,19 +1256,26 @@
                 <div id="galleryDisplayArea" class="card"></div>
             </section>
 
-            <!-- 7. NOTICES -->
+            <!-- 8. NOTICES + BD GOVT & SCOUTS CALENDAR LIST -->
             <section id="view-notices" class="view-section">
                 <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
                     <div>
-                        <h2 style="font-size:17px;font-weight:800;">Notice Board</h2>
-                        <p style="font-size:11.5px;color:var(--text-muted);">Unit circulars, camps, courses & protocol notices.</p>
+                        <h2 style="font-size:17px;font-weight:800;">Notice Board & BD Govt + Scouts Schedule</h2>
+                        <p style="font-size:11.5px;color:var(--text-muted);">Unit circulars, camps, Bangladesh Government holidays & Bangladesh Scouts events.</p>
                     </div>
                     <button type="button" class="btn btn-navy admin-only-ui" data-modal="postNoticeModal">+ Post Notice (Admin)</button>
                 </div>
                 <div id="noticesListContainer" style="display:flex;flex-direction:column;gap:12px;"></div>
+                <div class="card">
+                    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+                        <h3 style="font-size:15px;font-weight:800;">BD Govt Holidays & Bangladesh Scouts Calendar</h3>
+                        <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=DIUARSG+Scouts+%26+BD+Holidays" target="_blank" class="btn btn-blue" style="padding:5px 10px;font-size:11px;">Add to Google Calendar</a>
+                    </div>
+                    <div id="bdScoutsCalendarList" style="display:flex;flex-direction:column;gap:7px;"></div>
+                </div>
             </section>
 
-            <!-- 8. CONTACT & SUPPORT -->
+            <!-- 9. CONTACT & SUPPORT -->
             <section id="view-contact" class="view-section">
                 <div class="card">
                     <h2 style="font-size:17px;font-weight:800;">Contact & Support</h2>
@@ -1263,9 +1367,9 @@
                 <span style="font-size:15px;">🪪</span>
                 <span data-i18n="bRovers">Rovers</span>
             </button>
-            <button type="button" class="bnav-item" id="bnav-notices" data-nav="notices">
-                <span style="font-size:15px;">📢</span>
-                <span data-i18n="bNotices">Notices</span>
+            <button type="button" class="bnav-item" id="bnav-blood" data-nav="blood">
+                <span style="font-size:15px;">🩸</span>
+                <span>Blood</span>
             </button>
             <button type="button" class="bnav-item" id="bnav-contact" data-nav="contact">
                 <span style="font-size:15px;">📞</span>
@@ -1288,7 +1392,6 @@
                 <button type="button" class="auth-tab-btn" id="tabUserForgot" data-user-tab="forgot">Forgot Password</button>
             </div>
 
-            <!-- 1. User Login -->
             <form id="userLoginForm" style="display:flex;flex-direction:column;gap:9px;">
                 <div style="font-size:12px;color:var(--text-muted);">
                     Login with your registered <strong>Phone Number</strong> or <strong>Verified Gmail</strong> and password.
@@ -1303,7 +1406,6 @@
                 <button type="button" id="userLogoutBtn" class="btn btn-red" style="display:none;">Logout Current User</button>
             </form>
 
-            <!-- 2. New User Registration (Phone Number OR Verified Gmail) -->
             <form id="userRegisterForm" style="display:none;flex-direction:column;gap:9px;">
                 <div style="font-size:12px;color:var(--text-muted);">
                     Register with your <strong>Phone Number</strong> or <strong>Gmail</strong>. If using Gmail, click <strong>Verify Gmail</strong> to mark Gmail as verified.
@@ -1341,7 +1443,6 @@
                 <button type="submit" class="btn btn-green" style="padding:10px;">Complete Registration & Login</button>
             </form>
 
-            <!-- 3. Forgot Password (By Phone Number or Verified Gmail) -->
             <form id="userForgotForm" style="display:none;flex-direction:column;gap:9px;">
                 <div style="font-size:12px;color:var(--text-muted);">
                     Enter your registered <strong>Phone Number</strong> or <strong>Verified Gmail</strong> to get a recovery code and set a new password.
@@ -1398,45 +1499,72 @@
         <div class="modal-box" id="roverProfileBody"></div>
     </div>
 
-    <!-- Add Rover Modal (Admin) -->
+    <!-- Central Add / Edit Member Modal (Admin) -->
     <div id="addRoverModal" class="modal-overlay">
         <div class="modal-box">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-                <h3 style="font-size:15px;font-weight:800;">Add Rover Member</h3>
+                <h3 id="memberModalTitle" style="font-size:15px;font-weight:800;">Central Member Registry — Add / Update Member</h3>
                 <button type="button" class="btn btn-outline" style="padding:3px 9px;" data-close-modal="addRoverModal">✕</button>
             </div>
             <form id="addRoverForm" style="display:flex;flex-direction:column;gap:8px;">
+                <input type="hidden" id="nrEditUid" value="">
                 <input type="text" id="nrName" class="form-control" required placeholder="Full Name *">
                 <div class="grid-2">
-                    <input type="text" id="nrBatch" class="form-control" required placeholder="Batch (e.g. 22nd Batch) *">
-                    <input type="text" id="nrRank" class="form-control" required placeholder="Rank (e.g. Rover Mate) *">
+                    <select id="nrBatch" class="form-control" required></select>
+                    <select id="nrRank" class="form-control" required>
+                        <option value="RSL">RSL (Rover Scout Leader)</option>
+                        <option value="SRM">SRM (Senior Rover Mate)</option>
+                        <option value="ARM">ARM (Assistant Rover Mate)</option>
+                        <option value="RM">RM (Rover Mate)</option>
+                        <option value="Crew Council">Crew Council</option>
+                        <option value="Member" selected>Member (Rover Scout)</option>
+                    </select>
                 </div>
                 <div class="grid-2">
-                    <input type="text" id="nrId" class="form-control" required placeholder="Student ID *">
-                    <input type="text" id="nrDept" class="form-control" required placeholder="Department *">
+                    <select id="nrStage" class="form-control">
+                        <option value="Invested">Dikkha / Invested</option>
+                        <option value="Pre-Dikkha">Pre-Dikkha / Member Collection</option>
+                    </select>
+                    <select id="nrBlood" class="form-control">
+                        <option value="B+">Blood: B+</option><option value="A+">Blood: A+</option><option value="O+">Blood: O+</option>
+                        <option value="AB+">Blood: AB+</option><option value="A-">Blood: A-</option><option value="B-">Blood: B-</option>
+                        <option value="O-">Blood: O-</option><option value="AB-">Blood: AB-</option>
+                    </select>
+                </div>
+                <div class="grid-2">
+                    <input type="text" id="nrId" class="form-control" required placeholder="Student ID (Unique Key) *">
+                    <input type="text" id="nrDept" class="form-control" required placeholder="Department (e.g. CSE) *">
                 </div>
                 <div class="grid-2">
                     <input type="text" id="nrFather" class="form-control" required placeholder="Father's Name *">
                     <input type="text" id="nrMother" class="form-control" required placeholder="Mother's Name *">
                 </div>
                 <div class="grid-2">
-                    <input type="tel" id="nrPhone" class="form-control" required placeholder="Contact Number *">
-                    <select id="nrBlood" class="form-control">
-                        <option value="B+">Blood: B+</option><option value="A+">Blood: A+</option><option value="O+">Blood: O+</option>
-                        <option value="AB+">Blood: AB+</option><option value="A-">Blood: A-</option><option value="B-">Blood: B-</option>
-                        <option value="O-">Blood: O-</option>
-                    </select>
-                </div>
-                <div class="grid-2">
+                    <input type="tel" id="nrPhone" class="form-control" required placeholder="Contact Number (Unique Key) *">
                     <input type="email" id="nrGmail" class="form-control" required placeholder="Gmail *">
-                    <input type="text" id="nrNid" class="form-control" required placeholder="NID Number *">
                 </div>
+                <input type="text" id="nrNid" class="form-control" required placeholder="NID Number *">
                 <input type="text" id="nrPresent" class="form-control" required placeholder="Present Address *">
                 <input type="text" id="nrPermanent" class="form-control" required placeholder="Permanent Address *">
                 <label class="input-label">Photo (Optional):
                     <input type="file" id="nrPhotoFile" accept="image/*" class="form-control" style="padding:6px;margin-top:4px;">
                 </label>
-                <button type="submit" class="btn btn-navy">Save Rover</button>
+                <button type="submit" class="btn btn-navy">Save to Central Registry (Auto-Sync All Views)</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Achievement Modal (Admin) -->
+    <div id="addAchievementModal" class="modal-overlay">
+        <div class="modal-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <h3 style="font-size:15px;font-weight:800;">Add Rover Achievement</h3>
+                <button type="button" class="btn btn-outline" style="padding:3px 9px;" data-close-modal="addAchievementModal">✕</button>
+            </div>
+            <form id="addAchievementForm" style="display:flex;flex-direction:column;gap:9px;">
+                <input type="text" id="achTitleInput" class="form-control" required placeholder="Achievement Title *">
+                <textarea id="achDetailInput" class="form-control" rows="3" required placeholder="Details (Camp, Award, Year, Rovers) *"></textarea>
+                <button type="submit" class="btn btn-gold">Save Achievement</button>
             </form>
         </div>
     </div>
@@ -1544,8 +1672,266 @@
             let pendingRecoveryCode = '';
             let pendingRecoveryUserIdx = -1;
 
+            /* Ordinal helper for 1st–22nd+ batch names */
+            function ordinalBatch(n) {
+                const mod100 = n % 100;
+                if (mod100 >= 11 && mod100 <= 13) return `${n}th Batch`;
+                switch (n % 10) {
+                    case 1: return `${n}st Batch`;
+                    case 2: return `${n}nd Batch`;
+                    case 3: return `${n}rd Batch`;
+                    default: return `${n}th Batch`;
+                }
+            }
+
+            const DEFAULT_BATCHES = (() => {
+                const list = [];
+                for (let i = 1; i <= 22; i++) {
+                    list.push({
+                        name: ordinalBatch(i),
+                        stage: i === 22 ? 'Invested / Dikkha Batch' : 'Invested / Dikkha Batch'
+                    });
+                }
+                list.push({ name: 'Pre-Dikkha Collection', stage: 'Pre-Dikkha / Member Collection' });
+                return list;
+            })();
+
+            let batchesList = JSON.parse(localStorage.getItem('diuarsg_batches') || 'null') || DEFAULT_BATCHES;
+
             function normalizePhone(p) {
                 return (p || '').replace(/[^0-9]/g, '');
+            }
+
+            function normalizeId(s) {
+                return (s || '').trim().toLowerCase();
+            }
+
+            /* Deduplicate central members so the same person never appears twice */
+            function deduplicateMembers(list) {
+                const seenKeys = new Set();
+                const clean = [];
+                (list || []).forEach((m, idx) => {
+                    const idKey = normalizeId(m.studentId);
+                    const phKey = normalizePhone(m.phone);
+                    const gmKey = normalizeId(m.gmail);
+                    const keys = [idKey ? 'ID:' + idKey : '', phKey && phKey.length >= 6 ? 'PH:' + phKey : '', gmKey ? 'GM:' + gmKey : ''].filter(Boolean);
+                    if (keys.some(k => seenKeys.has(k))) return;
+                    keys.forEach(k => seenKeys.add(k));
+                    clean.push({
+                        uid: m.uid || ('MBR-' + (idx + 1) + '-' + Date.now().toString(36)),
+                        batch: m.batch || '22nd Batch',
+                        rank: m.rank || 'Member',
+                        stage: m.stage || 'Invested',
+                        name: m.name || 'Member',
+                        father: m.father || '—',
+                        mother: m.mother || '—',
+                        studentId: m.studentId || '—',
+                        dept: m.dept || 'DIU',
+                        phone: m.phone || '—',
+                        nid: m.nid || '—',
+                        gmail: m.gmail || 'sabbirahommed91@gmail.com',
+                        blood: m.blood || 'B+',
+                        present: m.present || 'Daffodil Smart City (DSC), Ashulia, Dhaka',
+                        permanent: m.permanent || 'Bangladesh',
+                        courses: m.courses || 'DIUARSG Active Member',
+                        photo: m.photo || ''
+                    });
+                });
+                return clean;
+            }
+
+            const DEFAULT_MEMBERS = deduplicateMembers([
+                {
+                    uid: "MBR-01", batch: "19th Batch", rank: "SRM", stage: "Invested",
+                    name: "Sabbir Ahommed", father: "Md. Mokteb Ali", mother: "Most. Pahari Begum",
+                    studentId: "231-15-1349", dept: "B.Sc. in CSE", phone: "01721994526",
+                    nid: "1993761094821", gmail: "sabbirahommed91@gmail.com", blood: "B+",
+                    present: "Daffodil Smart City, Birulia, Ashulia, Savar, Dhaka",
+                    permanent: "Shahagola, Atrai, Naogaon",
+                    courses: "CEO & Founder, Unit Leader Basic Course, Course For Rover Mate, Air Scout Advance Course",
+                    photo: ""
+                },
+                {
+                    uid: "MBR-02", batch: "19th Batch", rank: "SRM", stage: "Invested",
+                    name: "Nusrat Sadia Hossen Shuchi", father: "Md. Hossen Ali", mother: "Mrs. Sadia Begum",
+                    studentId: "231-15-1402", dept: "CSE", phone: "01721994526",
+                    nid: "2003458912034", gmail: "diuarsg.srm@gmail.com", blood: "O+",
+                    present: "Daffodil Smart City, Ashulia, Savar, Dhaka",
+                    permanent: "Dhaka, Bangladesh",
+                    courses: "Crew Council President, Course For Rover Mate",
+                    photo: ""
+                },
+                {
+                    uid: "MBR-03", batch: "19th Batch", rank: "SRM", stage: "Invested",
+                    name: "Jaowadul Islam", father: "Md. Islam Uddin", mother: "Mrs. Jahanara Begum",
+                    studentId: "231-15-1488", dept: "SWE", phone: "01590030988",
+                    nid: "2003891234567", gmail: "diuarsg.srm@gmail.com", blood: "A+",
+                    present: "Daffodil Smart City, Birulia, Ashulia, Savar, Dhaka",
+                    permanent: "Cumilla, Bangladesh",
+                    courses: "Crew Council Secretary, Aero Pioneering Course",
+                    photo: ""
+                },
+                {
+                    uid: "MBR-04", batch: "20th Batch", rank: "RM", stage: "Invested",
+                    name: "Mahamudul Hasan Biplob", father: "Md. Hasan Ali", mother: "Mrs. Mahmuda Khatun",
+                    studentId: "232-29-1120", dept: "BTHM", phone: "01711002233",
+                    nid: "2004123456789", gmail: "biplob.diu@gmail.com", blood: "B+",
+                    present: "Daffodil Smart City, Ashulia, Savar, Dhaka",
+                    permanent: "Bogura, Bangladesh",
+                    courses: "Course For Rover Mate, Skill Development Course",
+                    photo: ""
+                },
+                {
+                    uid: "MBR-05", batch: "22nd Batch", rank: "Member", stage: "Invested",
+                    name: "Tanvir Ahmed Rafi", father: "Md. Rafiqul Islam", mother: "Mrs. Salma Begum",
+                    studentId: "242-15-0812", dept: "CSE", phone: "01819004455",
+                    nid: "2005112233445", gmail: "rafi.22@gmail.com", blood: "O-",
+                    present: "Birulia, Ashulia, Savar, Dhaka",
+                    permanent: "Rajshahi, Bangladesh",
+                    courses: "22nd Investiture Completed",
+                    photo: ""
+                },
+                {
+                    uid: "MBR-06", batch: "Pre-Dikkha Collection", rank: "Member", stage: "Pre-Dikkha",
+                    name: "Sadia Afrin Mim", father: "Md. Kamrul Hasan", mother: "Mrs. Farida Yasmin",
+                    studentId: "251-35-0421", dept: "BBA", phone: "01611998877",
+                    nid: "2006123987456", gmail: "mim.predikkha@gmail.com", blood: "AB+",
+                    present: "Daffodil Smart City, Savar, Dhaka",
+                    permanent: "Sylhet, Bangladesh",
+                    courses: "New Member Collection (Awaiting Dikkha Batch Assignment)",
+                    photo: ""
+                }
+            ]);
+
+            let membersList = deduplicateMembers(JSON.parse(localStorage.getItem('diuarsg_rovers') || 'null') || DEFAULT_MEMBERS);
+            let selectedBatch = 'ALL';
+
+            function saveBatches() {
+                localStorage.setItem('diuarsg_batches', JSON.stringify(batchesList));
+            }
+
+            function saveMembers() {
+                membersList = deduplicateMembers(membersList);
+                localStorage.setItem('diuarsg_rovers', JSON.stringify(membersList));
+            }
+
+            function syncBatchDropdowns() {
+                const batchNames = batchesList.map(b => b.name);
+                if (!batchNames.includes('22nd Batch')) batchNames.push('22nd Batch');
+                if (!batchNames.includes('Pre-Dikkha Collection')) batchNames.push('Pre-Dikkha Collection');
+
+                const admBatchSel = document.getElementById('admBatch');
+                if (admBatchSel) {
+                    admBatchSel.innerHTML = batchNames.map(bn => `<option value="${bn}">${bn}</option>`).join('');
+                }
+
+                const nrBatchSel = document.getElementById('nrBatch');
+                if (nrBatchSel) {
+                    const prev = nrBatchSel.value;
+                    nrBatchSel.innerHTML = batchNames.map(bn => `<option value="${bn}">${bn}</option>`).join('');
+                    if (prev && batchNames.includes(prev)) nrBatchSel.value = prev;
+                    else if (batchNames.includes('22nd Batch')) nrBatchSel.value = '22nd Batch';
+                }
+            }
+
+            function updateHomeStats() {
+                const bStat = document.getElementById('homeBatchCountStat');
+                const mStat = document.getElementById('homeMemberCountStat');
+                const b22Stat = document.getElementById('home22BatchStat');
+                const admBStat = document.getElementById('adminBatchCount');
+                const admMStat = document.getElementById('adminRoverCount');
+                const b22Badge = document.getElementById('batch22MemberCountBadge');
+
+                const b22Count = membersList.filter(m => (m.batch || '').toLowerCase() === '22nd batch').length;
+                if (bStat) bStat.textContent = `${batchesList.length} Batches`;
+                if (mStat) mStat.textContent = `${membersList.length} Members`;
+                if (b22Stat) b22Stat.textContent = `${b22Count} Rovers`;
+                if (admBStat) admBStat.textContent = batchesList.length;
+                if (admMStat) admMStat.textContent = membersList.length;
+                if (b22Badge) b22Badge.textContent = `${b22Count} Members in 22nd Batch`;
+            }
+
+            /* Upsert member centrally so duplicates never happen */
+            function upsertCentralMember(payload, existingUid) {
+                const cleanId = (payload.studentId || '').trim();
+                const cleanPhone = (payload.phone || '').trim();
+                const cleanGmail = (payload.gmail || '').trim().toLowerCase();
+
+                const dupIndex = membersList.findIndex(m => {
+                    if (existingUid && m.uid === existingUid) return false;
+                    const sameId = cleanId && normalizeId(m.studentId) === normalizeId(cleanId);
+                    const samePhone = normalizePhone(cleanPhone).length >= 6 && normalizePhone(m.phone) === normalizePhone(cleanPhone);
+                    const sameGmail = cleanGmail && normalizeId(m.gmail) === cleanGmail;
+                    return sameId || samePhone || sameGmail;
+                });
+
+                if (dupIndex !== -1) {
+                    membersList[dupIndex] = {
+                        ...membersList[dupIndex],
+                        ...payload,
+                        uid: membersList[dupIndex].uid,
+                        photo: payload.photo || membersList[dupIndex].photo || ''
+                    };
+                    saveMembers();
+                    refreshAllViews();
+                    return { action: 'merged', member: membersList[dupIndex] };
+                }
+
+                if (existingUid) {
+                    const idx = membersList.findIndex(m => m.uid === existingUid);
+                    if (idx !== -1) {
+                        membersList[idx] = {
+                            ...membersList[idx],
+                            ...payload,
+                            photo: payload.photo || membersList[idx].photo || ''
+                        };
+                        saveMembers();
+                        refreshAllViews();
+                        return { action: 'updated', member: membersList[idx] };
+                    }
+                }
+
+                const created = {
+                    uid: 'MBR-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+                    ...payload
+                };
+                membersList.unshift(created);
+                saveMembers();
+                refreshAllViews();
+                return { action: 'added', member: created };
+            }
+
+            function deleteCentralMember(uid) {
+                if (!isAdminLoggedIn) return;
+                membersList = membersList.filter(m => m.uid !== uid);
+                saveMembers();
+                refreshAllViews();
+                showToast('Member removed from Central Registry & all sections');
+            }
+
+            function openEditMemberModal(uid) {
+                if (!isAdminLoggedIn) return;
+                const m = membersList.find(x => x.uid === uid);
+                if (!m) return;
+                syncBatchDropdowns();
+                document.getElementById('memberModalTitle').textContent = `Edit Member — ${m.name}`;
+                document.getElementById('nrEditUid').value = m.uid;
+                document.getElementById('nrName').value = m.name || '';
+                document.getElementById('nrBatch').value = m.batch || '22nd Batch';
+                document.getElementById('nrRank').value = m.rank || 'Member';
+                document.getElementById('nrStage').value = m.stage || 'Invested';
+                document.getElementById('nrBlood').value = m.blood || 'B+';
+                document.getElementById('nrId').value = m.studentId || '';
+                document.getElementById('nrDept').value = m.dept || '';
+                document.getElementById('nrFather').value = m.father || '';
+                document.getElementById('nrMother').value = m.mother || '';
+                document.getElementById('nrPhone').value = m.phone || '';
+                document.getElementById('nrGmail').value = m.gmail || '';
+                document.getElementById('nrNid').value = m.nid || '';
+                document.getElementById('nrPresent').value = m.present || '';
+                document.getElementById('nrPermanent').value = m.permanent || '';
+                document.getElementById('nrPhotoFile').value = '';
+                openModal('addRoverModal');
             }
 
             function showToast(msg) {
@@ -1599,7 +1985,8 @@
                 const bnav = document.getElementById('bnav-' + viewId);
                 if (bnav) bnav.classList.add('active');
 
-                if (viewId === 'admin') renderAdminSubmissionsVault();
+                if (viewId === 'admin') renderAdminPanel();
+                if (viewId === 'blood') renderBloodDirectory();
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             }
 
@@ -1662,7 +2049,7 @@
                     const activeSec = document.querySelector('.view-section.active');
                     if (activeSec && activeSec.id === 'view-admin') navigateTo('home');
                 }
-                renderAdminSubmissionsVault();
+                refreshAllViews();
             }
 
             /* Theme & Language */
@@ -1677,63 +2064,63 @@
             const I18N = {
                 en: {
                     appSubtitle: "Daffodil International University Air Rover Scout Group",
-                    navHome: "Home Dashboard", navAdmission: "User Admission & Fee", navRovers: "Batch-wise Rover Directory",
-                    navLeadership: "Leadership, Crew & Programmes", navGallery: "Year & Event Photo Gallery",
-                    navNotices: "Notice Board", navContact: "Contact & Support",
+                    navHome: "Home Dashboard", navAdmission: "User Admission & Fee", navRovers: "Batches (1–22+) & Rover Lookup",
+                    navLeadership: "Ranks, Crew Council & RSL", navGallery: "Year & Event Photo Gallery",
+                    navNotices: "Notice Board & Calendar", navContact: "Contact & Support",
                     heroTitle: "DIUARSG — Daffodil International University Air Rover Scout Group",
                     heroSubtitle: "সেবা, শৃঙ্খলা ও নেতৃত্বের পথে অবিচল — Rover scouting, aviation discipline, national/international representation & community service at DSC.",
-                    btnAdmission: "User Admission & Fee", btnRovers: "Rover Directory",
-                    bHome: "Home", bRovers: "Rovers", bNotices: "Notices", bContact: "Contact"
+                    btnAdmission: "User Admission & Fee", btnRovers: "Batches (1–22+) & Lookup",
+                    bHome: "Home", bRovers: "Rovers", bContact: "Contact"
                 },
                 bn: {
                     appSubtitle: "ডিআইইউ এয়ার রোভার স্কাউট গ্রুপ",
-                    navHome: "হোম ড্যাশবোর্ড", navAdmission: "মেম্বারশিপ ও রেজিস্ট্রেশন ফি", navRovers: "ব্যাচভিত্তিক রোভার তথ্য",
-                    navLeadership: "ক্রু কাউন্সিল, RSL ও প্রোগ্রাম", navGallery: "সাল ও ইভেন্ট ভিত্তিক গ্যালারি",
-                    navNotices: "নোটিশ বোর্ড", navContact: "যোগাযোগ ও সাপোর্ট",
+                    navHome: "হোম ড্যাশবোর্ড", navAdmission: "মেম্বারশিপ ও রেজিস্ট্রেশন ফি", navRovers: "১–২২+ ব্যাচ ও রোভার তথ্য",
+                    navLeadership: "ক্রু কাউন্সিল, RSL ও পদবী", navGallery: "সাল ও ইভেন্ট ভিত্তিক গ্যালারি",
+                    navNotices: "নোটিশ ও ক্যালেন্ডার", navContact: "যোগাযোগ ও সাপোর্ট",
                     heroTitle: "DIUARSG — ড্যাফোডিল ইন্টারন্যাশনাল ইউনিভার্সিটি এয়ার রোভার স্কাউট গ্রুপ",
                     heroSubtitle: "সেবা, শৃঙ্খলা ও নেতৃত্বের পথে অবিচল — এভিয়েশন স্কাউটিং, আন্তর্জাতিক প্রতিনিধিত্ব ও সমাজসেবায় নিবেদিত।",
-                    btnAdmission: "মেম্বারশিপ ও ফি", btnRovers: "রোভার তালিকা",
-                    bHome: "হোম", bRovers: "রোভার", bNotices: "নোটিশ", bContact: "যোগাযোগ"
+                    btnAdmission: "মেম্বারশিপ ও ফি", btnRovers: "১–২২+ ব্যাচ",
+                    bHome: "হোম", bRovers: "রোভার", bContact: "যোগাযোগ"
                 },
                 ar: {
                     appSubtitle: "مجموعة جوالة الجو بجامعة دافوديل الدولية",
-                    navHome: "الرئيسية", navAdmission: "العضوية ورسوم التسجيل", navRovers: "دليل الجوالة حسب الدفعة",
+                    navHome: "الرئيسية", navAdmission: "العضوية ورسوم التسجيل", navRovers: "الدفعات (1–22+) والبحث",
                     navLeadership: "القيادة ومجلس العشيرة", navGallery: "معرض الصور السنوي",
-                    navNotices: "لوحة الإعلانات", navContact: "اتصل بنا",
+                    navNotices: "الإعلانات والتقويم", navContact: "اتصل بنا",
                     heroTitle: "DIUARSG — مجموعة جوالة الجو بجامعة دافوديل الدولية",
                     heroSubtitle: "الخدمة والانضباط والقيادة — تمكين الشباب من خلال الكشافة الجوية والعمل التطوعي.",
-                    btnAdmission: "العضوية والرسوم", btnRovers: "دليل الجوالة",
-                    bHome: "الرئيسية", bRovers: "الجوالة", bNotices: "الإعلانات", bContact: "اتصل"
+                    btnAdmission: "العضوية والرسوم", btnRovers: "الدفعات",
+                    bHome: "الرئيسية", bRovers: "الجوالة", bContact: "اتصل"
                 },
                 es: {
                     appSubtitle: "Grupo Scout Rover Aéreo DIU",
-                    navHome: "Inicio", navAdmission: "Membresía y Cuota", navRovers: "Directorio por Promoción",
-                    navLeadership: "Liderazgo y Programas", navGallery: "Galería por Año y Evento",
-                    navNotices: "Avisos Oficiales", navContact: "Contacto y Soporte",
+                    navHome: "Inicio", navAdmission: "Membresía y Cuota", navRovers: "Promociones (1–22+)",
+                    navLeadership: "Liderazgo y Rangos", navGallery: "Galería por Año y Evento",
+                    navNotices: "Avisos y Calendario", navContact: "Contacto y Soporte",
                     heroTitle: "DIUARSG — Grupo Scout Rover Aéreo de la Universidad Internacional Daffodil",
                     heroSubtitle: "Servicio, disciplina y liderazgo juvenil a través del escultismo aéreo y servicio comunitario.",
-                    btnAdmission: "Membresía y Cuota", btnRovers: "Directorio Rover",
-                    bHome: "Inicio", bRovers: "Rovers", bNotices: "Avisos", bContact: "Contacto"
+                    btnAdmission: "Membresía y Cuota", btnRovers: "Promociones",
+                    bHome: "Inicio", bRovers: "Rovers", bContact: "Contacto"
                 },
                 fr: {
                     appSubtitle: "Groupe Scout Routier de l'Air DIU",
-                    navHome: "Accueil", navAdmission: "Adhésion et Frais", navRovers: "Annuaire par Promotion",
-                    navLeadership: "Direction et Programmes", navGallery: "Galerie par Année et Événement",
-                    navNotices: "Avis Officiels", navContact: "Contact et Support",
+                    navHome: "Accueil", navAdmission: "Adhésion et Frais", navRovers: "Promotions (1–22+)",
+                    navLeadership: "Direction et Grades", navGallery: "Galerie par Année et Événement",
+                    navNotices: "Avis et Calendrier", navContact: "Contact et Support",
                     heroTitle: "DIUARSG — Groupe Scout Routier de l'Air de l'Université Internationale Daffodil",
                     heroSubtitle: "Service, discipline et leadership des jeunes par le scoutisme aérien et l'action communautaire.",
-                    btnAdmission: "Adhésion et Frais", btnRovers: "Annuaire",
-                    bHome: "Accueil", bRovers: "Routiers", bNotices: "Avis", bContact: "Contact"
+                    btnAdmission: "Adhésion et Frais", btnRovers: "Promotions",
+                    bHome: "Accueil", bRovers: "Routiers", bContact: "Contact"
                 },
                 hi: {
                     appSubtitle: "डीआईयू एयर रोवर स्काउट ग्रुप",
-                    navHome: "होम डैशबोर्ड", navAdmission: "सदस्यता और शुल्क", navRovers: "बैच-वार रोवर निर्देशिका",
-                    navLeadership: "नेतृत्व और कार्यक्रम", navGallery: "वर्ष और कार्यक्रम गैलरी",
-                    navNotices: "सूचना पट्ट", navContact: "संपर्क और सहायता",
+                    navHome: "होम डैशबोर्ड", navAdmission: "सदस्यता और शुल्क", navRovers: "बैच (1–22+) और खोज",
+                    navLeadership: "नेतृत्व और पद", navGallery: "वर्ष और कार्यक्रम गैलरी",
+                    navNotices: "सूचना और कैलेंडर", navContact: "संपर्क और सहायता",
                     heroTitle: "DIUARSG — डैफोडिल इंटरनेशनल यूनिवर्सिटी एयर रोवर स्काउट ग्रुप",
                     heroSubtitle: "सेवा, अनुशासन और नेतृत्व — विमानन स्काउटिंग और सामुदायिक सेवा के माध्यम से युवा सशक्तिकरण।",
-                    btnAdmission: "सदस्यता और शुल्क", btnRovers: "रोवर सूची",
-                    bHome: "होम", bRovers: "रोवर", bNotices: "सूचना", bContact: "संपर्क"
+                    btnAdmission: "सदस्यता और शुल्क", btnRovers: "बैच (1–22+)",
+                    bHome: "होम", bRovers: "रोवर", bContact: "संपर्क"
                 }
             };
 
@@ -1748,7 +2135,7 @@
                 showToast('Language: ' + lang.toUpperCase());
             }
 
-            /* Payment & Admission + Dispatch to sabbirahommed91@gmail.com */
+            /* Payment & Admission */
             let selectedPayMethod = { name: 'bKash', number: '01721994526' };
             let feeVerified = false;
             let verifiedFeeRecord = null;
@@ -1829,94 +2216,79 @@
                 URL.revokeObjectURL(url);
             }
 
-            function renderAdminSubmissionsVault() {
-                const countEl = document.getElementById('adminSubCount');
-                const usersCountEl = document.getElementById('adminRegisteredUsersCount');
-                const roverCountEl = document.getElementById('adminRoverCount');
+            function renderAdminPanel() {
                 const listEl = document.getElementById('adminSubmissionsList');
-                if (countEl) countEl.textContent = adminSubmissions.length;
-                if (usersCountEl) usersCountEl.textContent = registeredUsers.length;
-                if (roverCountEl) roverCountEl.textContent = roversList.length;
-                if (!listEl || !isAdminLoggedIn) return;
+                const batchListEl = document.getElementById('adminBatchList');
+                const centralEl = document.getElementById('centralMembersList');
+                if (!isAdminLoggedIn) return;
 
-                if (!adminSubmissions.length) {
-                    listEl.innerHTML = `<div style="font-size:12px;color:var(--text-soft);padding:6px;">No submitted forms stored yet.</div>`;
-                    return;
+                const usersCountEl = document.getElementById('adminRegisteredUsersCount');
+                const subCountEl = document.getElementById('adminSubCount');
+                if (usersCountEl) usersCountEl.textContent = registeredUsers.length;
+                if (subCountEl) subCountEl.textContent = adminSubmissions.length;
+
+                if (batchListEl) {
+                    batchListEl.innerHTML = batchesList.map((b, i) => {
+                        const count = membersList.filter(m => m.batch === b.name).length;
+                        return `
+                            <div style="display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:7px;background:var(--bg-subtle);border:1px solid var(--border-color);font-size:11.5px;font-weight:700;">
+                                <span>${b.name}</span>
+                                <span class="badge badge-blue">${count}</span>
+                                <button type="button" class="del-batch-btn" data-batch-idx="${i}" title="Delete Batch" style="background:#FEE2E2;color:#B91C1C;border:none;border-radius:4px;padding:1px 6px;font-weight:800;cursor:pointer;">✕</button>
+                            </div>
+                        `;
+                    }).join('');
                 }
 
-                listEl.innerHTML = adminSubmissions.map((rec, idx) => `
-                    <div style="padding:10px;border-radius:8px;background:var(--bg-subtle);border:1px solid var(--border-color);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-                        <div>
-                            <span class="badge badge-blue">${rec.trackingId}</span>
-                            <span class="badge badge-emerald">${rec.payment.method}: ${rec.payment.trxDetails}</span>
-                            <div style="font-weight:800;font-size:13px;margin-top:3px;">${rec.name} (${rec.studentId}) • ${rec.batch}</div>
-                            <div style="font-size:11px;color:var(--text-muted);">${rec.dept} • ${rec.phone} • ${rec.email} • ${rec.submittedAt}</div>
-                        </div>
-                        <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                            <button type="button" class="btn btn-gold email-sub-btn" data-sub-idx="${idx}" style="padding:5px 10px;font-size:11px;">Gmail</button>
-                            <button type="button" class="btn btn-outline download-sub-btn" data-sub-idx="${idx}" style="padding:5px 10px;font-size:11px;">Download .txt</button>
-                        </div>
-                    </div>
-                `).join('');
+                if (centralEl) {
+                    const cq = (document.getElementById('centralHubSearch')?.value || '').toLowerCase();
+                    const shown = membersList.filter(m => !cq || [m.name, m.studentId, m.phone, m.rank, m.batch, m.blood, m.dept].some(v => (v || '').toLowerCase().includes(cq)));
+
+                    if (!shown.length) {
+                        centralEl.innerHTML = `<div style="font-size:12px;color:var(--text-soft);">No members in Central Registry match filter.</div>`;
+                    } else {
+                        centralEl.innerHTML = shown.map(m => `
+                            <div style="padding:10px;border-radius:8px;background:var(--bg-subtle);border:1px solid var(--border-color);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+                                <div>
+                                    <span class="badge badge-blue">${m.batch}</span>
+                                    <span class="badge badge-amber">${m.rank}</span>
+                                    <span class="badge badge-rose">${m.blood}</span>
+                                    <span class="badge ${m.stage === 'Pre-Dikkha' ? 'badge-purple' : 'badge-emerald'}">${m.stage || 'Invested'}</span>
+                                    <div style="font-weight:800;font-size:13px;margin-top:3px;">${m.name} (${m.studentId})</div>
+                                    <div style="font-size:11px;color:var(--text-muted);">${m.dept} • Phone: ${m.phone} • ${m.gmail}</div>
+                                </div>
+                                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                                    <button type="button" class="btn btn-outline edit-central-btn" data-uid="${m.uid}" style="padding:5px 10px;font-size:11px;">Edit / Rank</button>
+                                    <button type="button" class="btn btn-red del-central-btn" data-uid="${m.uid}" style="padding:5px 10px;font-size:11px;">Delete</button>
+                                </div>
+                            </div>
+                        `).join('');
+                    }
+                }
+
+                if (listEl) {
+                    if (!adminSubmissions.length) {
+                        listEl.innerHTML = `<div style="font-size:12px;color:var(--text-soft);padding:6px;">No submitted forms stored yet.</div>`;
+                    } else {
+                        listEl.innerHTML = adminSubmissions.map((rec, idx) => `
+                            <div style="padding:10px;border-radius:8px;background:var(--bg-subtle);border:1px solid var(--border-color);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+                                <div>
+                                    <span class="badge badge-blue">${rec.trackingId}</span>
+                                    <span class="badge badge-emerald">${rec.payment.method}: ${rec.payment.trxDetails}</span>
+                                    <div style="font-weight:800;font-size:13px;margin-top:3px;">${rec.name} (${rec.studentId}) • ${rec.batch}</div>
+                                    <div style="font-size:11px;color:var(--text-muted);">${rec.dept} • ${rec.phone} • ${rec.email} • ${rec.submittedAt}</div>
+                                </div>
+                                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                                    <button type="button" class="btn btn-gold email-sub-btn" data-sub-idx="${idx}" style="padding:5px 10px;font-size:11px;">Gmail</button>
+                                    <button type="button" class="btn btn-outline download-sub-btn" data-sub-idx="${idx}" style="padding:5px 10px;font-size:11px;">Download .txt</button>
+                                </div>
+                            </div>
+                        `).join('');
+                    }
+                }
             }
 
-            /* Data */
-            const DEFAULT_ROVERS = [
-                {
-                    id: "RVR-01", batch: "19th Batch", rank: "CEO & Founder / Senior Rover Mate (VP)",
-                    name: "Sabbir Ahommed", father: "Md. Mokteb Ali", mother: "Most. Pahari Begum",
-                    studentId: "231-15-1349", dept: "B.Sc. in CSE", phone: "01721994526",
-                    nid: "1993761094821", gmail: "sabbirahommed91@gmail.com", blood: "B+",
-                    present: "Daffodil Smart City, Birulia, Ashulia, Savar, Dhaka",
-                    permanent: "Shahagola, Atrai, Naogaon",
-                    courses: "Unit Leader Basic Course, Course For Rover Mate, Air Scout Advance Course, Aero Pioneering, JOTA-JOTI Ambassador",
-                    photo: ""
-                },
-                {
-                    id: "RVR-02", batch: "19th Batch", rank: "Senior Rover Mate (President)",
-                    name: "Nusrat Sadia Hossen Shuchi", father: "Md. Hossen Ali", mother: "Mrs. Sadia Begum",
-                    studentId: "231-15-1402", dept: "CSE", phone: "01721994526",
-                    nid: "2003458912034", gmail: "diuarsg.srm@gmail.com", blood: "O+",
-                    present: "Daffodil Smart City, Ashulia, Savar, Dhaka",
-                    permanent: "Dhaka, Bangladesh",
-                    courses: "Course For Rover Mate, Air Scout Advance Course, Safe from Harm",
-                    photo: ""
-                },
-                {
-                    id: "RVR-03", batch: "19th Batch", rank: "Senior Rover Mate (Secretary)",
-                    name: "Jaowadul Islam", father: "Md. Islam Uddin", mother: "Mrs. Jahanara Begum",
-                    studentId: "231-15-1488", dept: "SWE", phone: "01590030988",
-                    nid: "2003891234567", gmail: "diuarsg.srm@gmail.com", blood: "A+",
-                    present: "Daffodil Smart City, Birulia, Ashulia, Savar, Dhaka",
-                    permanent: "Cumilla, Bangladesh",
-                    courses: "Course For Rover Mate, Aero Pioneering Course",
-                    photo: ""
-                },
-                {
-                    id: "RVR-04", batch: "20th Batch", rank: "Rover Mate",
-                    name: "Mahamudul Hasan Biplob", father: "Md. Hasan Ali", mother: "Mrs. Mahmuda Khatun",
-                    studentId: "232-29-1120", dept: "BTHM", phone: "01721994526",
-                    nid: "2004123456789", gmail: "diuarsg.srm@gmail.com", blood: "B+",
-                    present: "Daffodil Smart City, Ashulia, Savar, Dhaka",
-                    permanent: "Bogura, Bangladesh",
-                    courses: "Course For Rover Mate, Skill Development Course",
-                    photo: ""
-                },
-                {
-                    id: "RVR-05", batch: "20th Batch", rank: "Rover Mate",
-                    name: "AB Siddiq", father: "Md. Abu Bakkar", mother: "Mrs. Siddika Begum",
-                    studentId: "232-15-1195", dept: "CSE", phone: "01590030988",
-                    nid: "2004567891234", gmail: "diuarsg.srm@gmail.com", blood: "AB+",
-                    present: "Daffodil Smart City, Savar, Dhaka",
-                    permanent: "Gazipur, Bangladesh",
-                    courses: "Course For Rover Mate, Media & Documentation Lead",
-                    photo: ""
-                }
-            ];
-
-            let roversList = JSON.parse(localStorage.getItem('diuarsg_rovers') || 'null') || DEFAULT_ROVERS;
-            let selectedBatch = 'ALL';
-
+            /* Leadership, Ranks & Achievements */
             const CREW_COUNCIL_DATA = {
                 present2026: [
                     { role: "CEO & Founder / Senior Rover Mate (VP)", name: "Sabbir Ahommed", wing: "Rover Wing" },
@@ -1924,9 +2296,7 @@
                     { role: "Senior Rover Mate & Secretary", name: "Jaowadul Islam (Jawad Al Hasan)", wing: "Rover Wing" },
                     { role: "Senior Rover Mate", name: "Rabea Hridi", wing: "Girl-in-Rover" },
                     { role: "Rover Mate (Admin & Enrollment)", name: "Mahamudul Hasan Biplob", wing: "Rover Wing" },
-                    { role: "Rover Mate (Media & Archive)", name: "AB Siddiq", wing: "Rover Wing" },
-                    { role: "Rover Mate (Patrol Leader)", name: "Kawsar Ohid Biplob, Deowan Morsalin, Md. Mushfiqul Islam Ruhit & Arif Raihan Rifat", wing: "Rover Wing" },
-                    { role: "Rover Mate (Patrol & Girl-in-Rover)", name: "MD. Moniruzzaman, MD. Ali Emran, Jannatul Jinia, MST Riya & Mohona Rahman", wing: "Crew Council" }
+                    { role: "Rover Mate (Media & Archive)", name: "AB Siddiq", wing: "Rover Wing" }
                 ],
                 pastCouncils: [
                     { year: "2024–2025 Crew Council", highlight: "21st Investiture at RSTC Sylhet, BIMSTEC New Delhi representation & 130 Rover Record Books submitted at BAF Kurmitola." },
@@ -1949,12 +2319,126 @@
                 { type: "National", year: "2026", title: "DIUARSG 1st Adventure Camp 2026", desc: "Bandarban, Rangamati, Khagrachori & Cox's Bazar." }
             ];
 
-            const ACHIEVEMENTS_LIST = [
-                { title: "IAUP Semi-Annual Meeting 2026 Appreciation", detail: "Certificate of Appreciation for 25 Rover volunteers at Daffodil Auditorium (Dec 2026)." },
-                { title: "130 Rover Record Books Certified", detail: "Submitted 130 unit record books to Bangladesh Scouts, Dhaka District Air at BAF Kurmitola." },
-                { title: "3-Month SDG & Dengue Prevention Campaign", detail: "Weekly Saturday clean-up drives across DSC, Khagan, Akran, Model Town, Charabag & Dattapara." }
+            const DEFAULT_ACHIEVEMENTS = [
+                { id: "ACH-1", title: "IAUP Semi-Annual Meeting 2026 Appreciation", detail: "Certificate of Appreciation for 25 Rover volunteers at Daffodil Auditorium (Dec 2026)." },
+                { id: "ACH-2", title: "130 Rover Record Books Certified", detail: "Submitted 130 unit record books to Bangladesh Scouts, Dhaka District Air at BAF Kurmitola." },
+                { id: "ACH-3", title: "3-Month SDG & Dengue Prevention Campaign", detail: "Weekly Saturday clean-up drives across DSC, Khagan, Akran, Model Town, Charabag & Dattapara." }
             ];
 
+            let achievementsList = JSON.parse(localStorage.getItem('diuarsg_achievements') || 'null') || DEFAULT_ACHIEVEMENTS;
+            let activeLeadTab = 'crew';
+
+            function renderRankMembersBlock(rankCode, labelText) {
+                const list = membersList.filter(m => (m.rank || '').toLowerCase() === rankCode.toLowerCase());
+                if (!list.length) {
+                    return `<div class="card"><h3 style="font-size:15px;font-weight:800;">${labelText}</h3><p style="font-size:12px;color:var(--text-soft);margin-top:6px;">No members currently assigned to ${labelText}. Admin can add or assign any member from Central Member Hub.</p></div>`;
+                }
+                return `
+                    <div class="card">
+                        <h3 style="font-size:15px;font-weight:800;margin-bottom:10px;">${labelText} (${list.length})</h3>
+                        <div class="grid-2 grid-2-mobile-1">
+                            ${list.map(m => `
+                                <div class="card" style="padding:11px;background:var(--bg-subtle);">
+                                    <span class="badge badge-blue">${m.batch}</span>
+                                    <span class="badge badge-rose">${m.blood}</span>
+                                    <div style="font-weight:800;font-size:13.5px;margin-top:4px;">${m.name}</div>
+                                    <div style="font-size:11.5px;color:var(--text-muted);">ID: ${m.studentId} • ${m.dept} • ${m.phone}</div>
+                                    <div style="display:flex;gap:6px;margin-top:8px;">
+                                        <button type="button" class="btn btn-outline rover-card-item" data-rover-id="${m.uid}" style="padding:4px 8px;font-size:10.5px;">Profile</button>
+                                        <button type="button" class="btn btn-red admin-only-ui del-central-btn" data-uid="${m.uid}" style="padding:4px 8px;font-size:10.5px;">Delete</button>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            function switchLeadTab(tab) {
+                activeLeadTab = tab || activeLeadTab;
+                document.querySelectorAll('#leaderSubTabs .filter-pill').forEach(b => {
+                    b.classList.toggle('active', b.getAttribute('data-ltab') === activeLeadTab);
+                });
+                const box = document.getElementById('leadershipContainer');
+
+                if (activeLeadTab === 'crew') {
+                    box.innerHTML = `
+                        <div class="card">
+                            <h3 style="font-size:15px;font-weight:800;margin-bottom:10px;">Present Crew Council (2026)</h3>
+                            <div class="grid-2 grid-2-mobile-1">
+                                ${CREW_COUNCIL_DATA.present2026.map(m => `
+                                    <div class="card" style="padding:11px;background:var(--bg-subtle);">
+                                        <span class="badge badge-blue">${m.wing}</span>
+                                        <div style="font-weight:800;font-size:13.5px;margin-top:4px;">${m.name}</div>
+                                        <div style="font-size:11.5px;color:var(--text-muted);">${m.role}</div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                        <div class="card">
+                            <h3 style="font-size:15px;font-weight:800;margin-bottom:10px;">Past Crew Councils</h3>
+                            <div style="display:flex;flex-direction:column;gap:8px;">
+                                ${CREW_COUNCIL_DATA.pastCouncils.map(p => `
+                                    <div class="card" style="padding:11px;background:var(--bg-subtle);">
+                                        <div style="font-weight:800;font-size:13px;color:var(--accent-blue);">${p.year}</div>
+                                        <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">${p.highlight}</div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `;
+                } else if (activeLeadTab === 'rsl') {
+                    box.innerHTML = `<div class="card"><h3 style="font-size:15px;font-weight:800;margin-bottom:10px;">Group President & Rover Scout Leaders (RSL)</h3>
+                        <div class="grid-3 grid-2-mobile-1">
+                            ${RSL_AND_PRESIDENTS.map(p => `
+                                <div class="card" style="background:var(--bg-subtle);">
+                                    <span class="badge badge-amber">${p.title}</span>
+                                    <div style="font-weight:800;font-size:14px;margin-top:5px;">${p.name}</div>
+                                    <div style="font-size:11.5px;color:var(--text-muted);margin-top:3px;">${p.designation}</div>
+                                </div>
+                            `).join('')}
+                        </div></div>`;
+                } else if (activeLeadTab === 'srm') {
+                    box.innerHTML = renderRankMembersBlock('SRM', 'Senior Rover Mates (SRM)');
+                } else if (activeLeadTab === 'arm') {
+                    box.innerHTML = renderRankMembersBlock('ARM', 'Assistant Rover Mates (ARM)');
+                } else if (activeLeadTab === 'rm') {
+                    box.innerHTML = renderRankMembersBlock('RM', 'Rover Mates (RM)');
+                } else if (activeLeadTab === 'member') {
+                    box.innerHTML = renderRankMembersBlock('Member', 'Members (Invested & Pre-Dikkha)');
+                } else if (activeLeadTab === 'programmes') {
+                    box.innerHTML = `<div class="card"><h3 style="font-size:15px;font-weight:800;margin-bottom:10px;">International & National Programmes</h3>
+                        <div style="display:flex;flex-direction:column;gap:8px;">
+                            ${PROGRAMMES_LIST.map(pr => `
+                                <div class="card" style="background:var(--bg-subtle);">
+                                    <span class="badge ${pr.type === 'International' ? 'badge-blue' : 'badge-emerald'}">${pr.type} • ${pr.year}</span>
+                                    <div style="font-weight:800;font-size:13.5px;margin-top:4px;">${pr.title}</div>
+                                    <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">${pr.desc}</div>
+                                </div>
+                            `).join('')}
+                        </div></div>`;
+                } else {
+                    box.innerHTML = `<div class="card">
+                        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+                            <h3 style="font-size:15px;font-weight:800;">Rover Achievements & Recognition</h3>
+                            <button type="button" class="btn btn-gold admin-only-ui" data-modal="addAchievementModal">+ Add Achievement</button>
+                        </div>
+                        <div style="display:flex;flex-direction:column;gap:8px;">
+                            ${achievementsList.map((a, idx) => `
+                                <div class="card" style="background:var(--bg-subtle);display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+                                    <div>
+                                        <div style="font-weight:800;font-size:13.5px;">🏅 ${a.title}</div>
+                                        <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">${a.detail}</div>
+                                    </div>
+                                    <button type="button" class="btn btn-red admin-only-ui del-ach-btn" data-ach-idx="${idx}" style="padding:4px 8px;font-size:10.5px;">Delete</button>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>`;
+                }
+            }
+
+            /* Gallery */
             const DEFAULT_GALLERY = [
                 {
                     year: "2026",
@@ -2014,22 +2498,58 @@
             let galleryData = JSON.parse(localStorage.getItem('diuarsg_gallery') || 'null') || DEFAULT_GALLERY;
             let activeGalYear = "2026", activeGalEventIdx = 0;
 
-            const DEFAULT_NOTICES = [
-                { id: 1, tag: "URGENT", date: "14 Dec 2026", title: "1st Adventure Camp 2026 — Registration Deadline 25 Dec", body: "Report to Food Court 2nd Floor, Room:- 201, DSC. Contact: Sabbir Ahommed (01721994526)." },
-                { id: 2, tag: "CAMP", date: "08 Dec 2026", title: "14th Air Basic Course Certificate Distribution", body: "Male Rovers who completed the 14th Air Scout Basic Course at NSTC Mouchak can collect certificates from Room 201, Food Court 2nd Floor." }
+            function renderGallery() {
+                document.getElementById('galleryYearPills').innerHTML = galleryData.map(y =>
+                    `<button type="button" class="filter-pill ${activeGalYear === y.year ? 'active' : ''}" data-gal-year="${y.year}">${y.year}</button>`
+                ).join('');
+                const yearObj = galleryData.find(y => y.year === activeGalYear) || galleryData[0];
+                if (!yearObj) return;
+                if (activeGalEventIdx >= yearObj.events.length) activeGalEventIdx = 0;
+
+                document.getElementById('galleryEventPills').innerHTML = yearObj.events.map((ev, idx) =>
+                    `<button type="button" class="filter-pill ${activeGalEventIdx === idx ? 'active' : ''}" data-gal-event="${idx}">${ev.name}</button>`
+                ).join('');
+
+                const ev = yearObj.events[activeGalEventIdx];
+                document.getElementById('galleryDisplayArea').innerHTML = `
+                    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:12px;">
+                        <div>
+                            <span class="badge badge-amber">${yearObj.year}</span>
+                            <h3 style="font-size:15px;font-weight:800;margin-top:3px;">${ev.name}</h3>
+                        </div>
+                        <div style="font-size:11.5px;color:var(--text-muted);font-weight:700;">📍 ${ev.location} • 🗓️ ${ev.date}</div>
+                    </div>
+                    <div class="grid-2 grid-2-mobile-1">
+                        ${ev.photos.map(ph => `
+                            <div class="card" style="padding:0;overflow:hidden;">
+                                <div style="height:150px;background:${ph.color || '#0F172A'};display:flex;align-items:center;justify-content:center;color:#FFFFFF;font-weight:800;font-size:13px;padding:12px;text-align:center;">
+                                    ${ph.src ? `<img src="${ph.src}" alt="${ph.title}" style="width:100%;height:100%;object-fit:cover;">` : `DIUARSG • ${ph.title}`}
+                                </div>
+                                <div style="padding:10px;font-size:12px;font-weight:700;">${ph.title}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+
+            /* BD Govt Holidays & Bangladesh Scouts Calendar */
+            const BD_SCOUTS_CALENDAR_EVENTS = [
+                { date: "2026-12-16", category: "BD Govt Holiday", title: "Victory Day of Bangladesh (বিজয় দিবস)" },
+                { date: "2026-12-25", category: "BD Govt Holiday", title: "Christmas Day (বড়দিন)" },
+                { date: "2027-02-21", category: "BD Govt & Scouts", title: "Shaheed Day & Int. Mother Language Day (Scouts Flag & Duty)" },
+                { date: "2027-03-26", category: "BD Govt & Scouts", title: "Independence & National Day of Bangladesh" },
+                { date: "2027-04-08", category: "Bangladesh Scouts", title: "Bangladesh Scouts Day (বাংলাদেশ স্কাউটস দিবস)" },
+                { date: "2027-04-14", category: "BD Govt Holiday", title: "Pohela Boishakh (বাংলা নববর্ষ)" }
             ];
 
-            let noticesData = JSON.parse(localStorage.getItem('diuarsg_notices') || 'null') || DEFAULT_NOTICES;
-
-            /* Clock & Calendar */
             let calYear = 2026, calMonth = 11;
             const SPECIAL_EVENTS = {
-                "2026-11-3": "IAUP Semi-Annual Meeting Thanksgiving Night at Daffodil Auditorium",
-                "2026-11-12": "Final Saturday SDG & Dengue Prevention Clean-Up Drive",
-                "2026-11-14": "DIUARSG App Update & Weekly Crew Coordination at Room 201",
-                "2026-11-23": "Cox's Bazar Expedition & Adventure Camp Departure Window",
-                "2026-11-25": "1st Adventure Camp Registration Deadline",
-                "2027-0-7": "DIU 14th Convocation Rover Volunteer Deployment"
+                "2026-11-16": "BD Govt Holiday: Victory Day (বিজয় দিবস)",
+                "2026-11-25": "BD Govt Holiday: Christmas Day (বড়দিন) & 1st Adventure Camp Registration Deadline",
+                "2027-1-21": "BD Govt & Scouts: Shaheed Day & Int. Mother Language Day",
+                "2027-2-26": "BD Govt & Scouts: Independence & National Day",
+                "2027-3-8": "Bangladesh Scouts Day (বাংলাদেশ স্কাউটস দিবস)",
+                "2027-3-14": "BD Govt Holiday: Pohela Boishakh (বাংলা নববর্ষ)"
             };
 
             function updateLiveClock() {
@@ -2067,59 +2587,112 @@
                     btn.addEventListener('click', () => {
                         const note = SPECIAL_EVENTS[key] || (isSat ? "Saturday Weekly Unit Parade / Clean-Up Drive (Room 201, Food Court 2F)" : "Regular Unit Day — Room 201, Food Court 2F, DSC.");
                         document.getElementById('calEventInfo').innerHTML = `<strong>${d} ${monthNames[calMonth]} ${calYear}:</strong> ${note}`;
+                        const gLink = document.getElementById('googleCalExportLink');
+                        const ymd = `${calYear}${String(calMonth + 1).padStart(2, '0')}${String(d).padStart(2, '0')}`;
+                        if (gLink) gLink.href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('DIUARSG: ' + note)}&dates=${ymd}T090000/${ymd}T170000`;
                     });
                     grid.appendChild(btn);
                 }
             }
 
-            /* Rovers */
+            /* Notices */
+            const DEFAULT_NOTICES = [
+                { id: 1, tag: "URGENT", date: "14 Dec 2026", title: "1st Adventure Camp 2026 — Registration Deadline 25 Dec", body: "Report to Food Court 2nd Floor, Room:- 201, DSC. Contact: Sabbir Ahommed (01721994526)." },
+                { id: 2, tag: "CAMP", date: "08 Dec 2026", title: "14th Air Basic Course Certificate Distribution", body: "Male Rovers who completed the 14th Air Scout Basic Course at NSTC Mouchak can collect certificates from Room 201, Food Court 2nd Floor." }
+            ];
+
+            let noticesData = JSON.parse(localStorage.getItem('diuarsg_notices') || 'null') || DEFAULT_NOTICES;
+
+            function renderNotices() {
+                document.getElementById('noticesListContainer').innerHTML = noticesData.map(n => `
+                    <div class="card">
+                        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                            <span class="badge ${n.tag === 'URGENT' ? 'badge-rose' : 'badge-blue'}">${n.tag}</span>
+                            <span style="font-size:11px;color:var(--text-soft);font-weight:700;">${n.date}</span>
+                        </div>
+                        <h3 style="font-size:14.5px;font-weight:800;margin-top:6px;">${n.title}</h3>
+                        <p style="font-size:12.5px;color:var(--text-muted);margin-top:4px;">${n.body}</p>
+                    </div>
+                `).join('');
+
+                const calListEl = document.getElementById('bdScoutsCalendarList');
+                if (calListEl) {
+                    calListEl.innerHTML = BD_SCOUTS_CALENDAR_EVENTS.map(ev => {
+                        const cleanDate = ev.date.replace(/-/g, '');
+                        const gUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(ev.title)}&dates=${cleanDate}T080000/${cleanDate}T180000`;
+                        return `
+                            <div style="padding:9px 11px;border-radius:8px;background:var(--bg-subtle);border:1px solid var(--border-color);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+                                <div>
+                                    <span class="badge badge-amber">${ev.date}</span>
+                                    <span class="badge badge-blue">${ev.category}</span>
+                                    <div style="font-weight:800;font-size:12.5px;margin-top:2px;">${ev.title}</div>
+                                </div>
+                                <a href="${gUrl}" target="_blank" class="btn btn-outline" style="padding:4px 9px;font-size:10.5px;">+ Google Calendar</a>
+                            </div>
+                        `;
+                    }).join('');
+                }
+            }
+
+            /* Batch & Rover Directory (1–22+ Batches + Name / Student ID / Phone Lookup + 22nd Batch) */
             function renderBatchPills() {
-                const batches = ['ALL', ...new Set(roversList.map(r => r.batch))];
-                document.getElementById('batchFilterPills').innerHTML = batches.map(b =>
+                const pillEl = document.getElementById('batchFilterPills');
+                if (!pillEl) return;
+                const names = ['ALL', ...batchesList.map(b => b.name)];
+                pillEl.innerHTML = names.map(b =>
                     `<button type="button" class="filter-pill ${selectedBatch === b ? 'active' : ''}" data-batch="${b}">${b === 'ALL' ? 'All Batches' : b}</button>`
                 ).join('');
             }
 
             function renderRovers() {
-                const q = (document.getElementById('roverSearchInput')?.value || '').toLowerCase();
+                const q = (document.getElementById('roverSearchInput')?.value || '').toLowerCase().trim();
+                const qDigits = normalizePhone(q);
                 const blood = document.getElementById('bloodFilterSelect')?.value || 'ALL';
-                const filtered = roversList.filter(r => {
-                    const okBatch = selectedBatch === 'ALL' || r.batch === selectedBatch;
+                const stage = document.getElementById('dikkhaFilterSelect')?.value || 'ALL';
+
+                const filtered = membersList.filter(r => {
+                    const okBatch = selectedBatch === 'ALL' || (r.batch || '').toLowerCase() === selectedBatch.toLowerCase();
                     const okBlood = blood === 'ALL' || r.blood === blood;
-                    const okQ = !q || [r.name, r.studentId, r.dept, r.rank, r.batch].some(v => (v || '').toLowerCase().includes(q));
-                    return okBatch && okBlood && okQ;
+                    const okStage = stage === 'ALL' || (r.stage || 'Invested') === stage;
+                    const okQ = !q ||
+                        (r.name || '').toLowerCase().includes(q) ||
+                        (r.studentId || '').toLowerCase().includes(q) ||
+                        (r.phone || '').toLowerCase().includes(q) ||
+                        (qDigits.length >= 4 && normalizePhone(r.phone).includes(qDigits));
+                    return okBatch && okBlood && okStage && okQ;
                 });
 
                 const grid = document.getElementById('roverCardsGrid');
                 if (!filtered.length) {
-                    grid.innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center;color:var(--text-soft);">No matching Rover found.</div>`;
+                    grid.innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center;color:var(--text-soft);">No matching Rover found for "${q || selectedBatch}".</div>`;
                     return;
                 }
 
                 grid.innerHTML = filtered.map(r => `
-                    <div class="card rover-card-item" data-rover-id="${r.id}" style="cursor:pointer;display:flex;gap:12px;align-items:center;">
+                    <div class="card rover-card-item" data-rover-id="${r.uid}" style="cursor:pointer;display:flex;gap:12px;align-items:center;">
                         <div style="width:54px;height:54px;border-radius:9px;background:var(--navy-800);color:#FDE68A;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;flex-shrink:0;overflow:hidden;">
                             ${r.photo ? `<img src="${r.photo}" alt="${r.name}" style="width:100%;height:100%;object-fit:cover;">` : r.name.charAt(0)}
                         </div>
                         <div style="min-width:0;flex:1;">
-                            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
                                 <span class="badge badge-blue">${r.batch}</span>
+                                <span class="badge badge-amber">${r.rank}</span>
                                 <span class="badge badge-rose">${r.blood}</span>
                             </div>
                             <div style="font-weight:800;font-size:14px;margin-top:3px;">${r.name}</div>
-                            <div style="font-size:11.5px;color:var(--text-muted);">${r.rank} • ${r.dept}</div>
-                            <div style="font-size:11px;color:var(--text-soft);">ID: ${r.studentId} • ${r.phone}</div>
+                            <div style="font-size:11.5px;color:var(--text-muted);">ID: ${r.studentId} • ${r.dept}</div>
+                            <div style="font-size:11px;color:var(--text-soft);">Phone: ${r.phone} • ${r.stage || 'Invested'}</div>
                         </div>
                     </div>
                 `).join('');
             }
 
-            function openRoverModal(id) {
-                const r = roversList.find(x => x.id === id);
+            function openRoverModal(uid) {
+                const r = membersList.find(x => x.uid === uid);
                 if (!r) return;
                 document.getElementById('roverProfileBody').innerHTML = `
                     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-                        <h3 style="font-size:15px;font-weight:800;">Rover Profile</h3>
+                        <h3 style="font-size:15px;font-weight:800;">Member Profile</h3>
                         <button type="button" class="btn btn-outline" style="padding:3px 9px;" data-close-modal="roverProfileModal">✕</button>
                     </div>
                     <div style="display:flex;gap:12px;align-items:center;margin-bottom:12px;">
@@ -2128,7 +2701,7 @@
                         </div>
                         <div>
                             <div style="font-weight:800;font-size:15.5px;">${r.name}</div>
-                            <div style="font-size:12px;color:var(--text-muted);">${r.rank} • ${r.batch}</div>
+                            <div style="font-size:12px;color:var(--text-muted);">${r.rank} • ${r.batch} • ${r.stage || 'Invested'}</div>
                             <span class="badge badge-rose">Blood: ${r.blood}</span>
                         </div>
                     </div>
@@ -2141,127 +2714,68 @@
                         <div><strong>NID:</strong> ${r.nid}</div>
                         <div><strong>Present Address:</strong> ${r.present}</div>
                         <div><strong>Permanent Address:</strong> ${r.permanent}</div>
-                        <div><strong>Courses:</strong> ${r.courses}</div>
+                        <div><strong>Courses / Notes:</strong> ${r.courses}</div>
                     </div>
                 `;
                 openModal('roverProfileModal');
             }
 
-            /* Leadership */
-            function switchLeadTab(tab) {
-                document.querySelectorAll('#leaderSubTabs .filter-pill').forEach(b => {
-                    b.classList.toggle('active', b.getAttribute('data-ltab') === tab);
-                });
-                const box = document.getElementById('leadershipContainer');
+            /* Dedicated Blood Group Directory */
+            const BLOOD_GROUPS = ['ALL', 'A+', 'A-', 'B+', 'B-', 'O+', 'O-', 'AB+', 'AB-'];
+            let activeBloodGroup = 'ALL';
 
-                if (tab === 'crew') {
-                    box.innerHTML = `
-                        <div class="card">
-                            <h3 style="font-size:15px;font-weight:800;margin-bottom:10px;">Present Crew Council (2026)</h3>
-                            <div class="grid-2 grid-2-mobile-1">
-                                ${CREW_COUNCIL_DATA.present2026.map(m => `
-                                    <div class="card" style="padding:11px;background:var(--bg-subtle);">
-                                        <span class="badge badge-blue">${m.wing}</span>
-                                        <div style="font-weight:800;font-size:13.5px;margin-top:4px;">${m.name}</div>
-                                        <div style="font-size:11.5px;color:var(--text-muted);">${m.role}</div>
-                                    </div>
-                                `).join('')}
-                            </div>
-                        </div>
-                        <div class="card">
-                            <h3 style="font-size:15px;font-weight:800;margin-bottom:10px;">Past Crew Councils</h3>
-                            <div style="display:flex;flex-direction:column;gap:8px;">
-                                ${CREW_COUNCIL_DATA.pastCouncils.map(p => `
-                                    <div class="card" style="padding:11px;background:var(--bg-subtle);">
-                                        <div style="font-weight:800;font-size:13px;color:var(--accent-blue);">${p.year}</div>
-                                        <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">${p.highlight}</div>
-                                    </div>
-                                `).join('')}
-                            </div>
-                        </div>
-                    `;
-                } else if (tab === 'rsl') {
-                    box.innerHTML = `<div class="card"><h3 style="font-size:15px;font-weight:800;margin-bottom:10px;">Group President & Rover Scout Leaders (RSL)</h3>
-                        <div class="grid-3 grid-2-mobile-1">
-                            ${RSL_AND_PRESIDENTS.map(p => `
-                                <div class="card" style="background:var(--bg-subtle);">
-                                    <span class="badge badge-amber">${p.title}</span>
-                                    <div style="font-weight:800;font-size:14px;margin-top:5px;">${p.name}</div>
-                                    <div style="font-size:11.5px;color:var(--text-muted);margin-top:3px;">${p.designation}</div>
-                                </div>
-                            `).join('')}
-                        </div></div>`;
-                } else if (tab === 'programmes') {
-                    box.innerHTML = `<div class="card"><h3 style="font-size:15px;font-weight:800;margin-bottom:10px;">International & National Programmes</h3>
-                        <div style="display:flex;flex-direction:column;gap:8px;">
-                            ${PROGRAMMES_LIST.map(pr => `
-                                <div class="card" style="background:var(--bg-subtle);">
-                                    <span class="badge ${pr.type === 'International' ? 'badge-blue' : 'badge-emerald'}">${pr.type} • ${pr.year}</span>
-                                    <div style="font-weight:800;font-size:13.5px;margin-top:4px;">${pr.title}</div>
-                                    <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">${pr.desc}</div>
-                                </div>
-                            `).join('')}
-                        </div></div>`;
-                } else {
-                    box.innerHTML = `<div class="card"><h3 style="font-size:15px;font-weight:800;margin-bottom:10px;">Rover Achievements & Recognition</h3>
-                        <div style="display:flex;flex-direction:column;gap:8px;">
-                            ${ACHIEVEMENTS_LIST.map(a => `
-                                <div class="card" style="background:var(--bg-subtle);">
-                                    <div style="font-weight:800;font-size:13.5px;">🏅 ${a.title}</div>
-                                    <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">${a.detail}</div>
-                                </div>
-                            `).join('')}
-                        </div></div>`;
+            function renderBloodDirectory() {
+                const pillsEl = document.getElementById('bloodQuickPills');
+                const selEl = document.getElementById('bloodGroupSearchSelect');
+                const txtQ = (document.getElementById('bloodTextSearch')?.value || '').toLowerCase().trim();
+                const currentGroup = selEl ? selEl.value : activeBloodGroup;
+                activeBloodGroup = currentGroup;
+
+                if (pillsEl) {
+                    pillsEl.innerHTML = BLOOD_GROUPS.map(bg =>
+                        `<button type="button" class="filter-pill ${activeBloodGroup === bg ? 'active' : ''}" data-blood-pill="${bg}">${bg === 'ALL' ? 'All Groups' : bg}</button>`
+                    ).join('');
                 }
-            }
 
-            /* Gallery */
-            function renderGallery() {
-                document.getElementById('galleryYearPills').innerHTML = galleryData.map(y =>
-                    `<button type="button" class="filter-pill ${activeGalYear === y.year ? 'active' : ''}" data-gal-year="${y.year}">${y.year}</button>`
-                ).join('');
-                const yearObj = galleryData.find(y => y.year === activeGalYear) || galleryData[0];
-                if (!yearObj) return;
-                if (activeGalEventIdx >= yearObj.events.length) activeGalEventIdx = 0;
+                const matches = membersList.filter(m => {
+                    const okBg = activeBloodGroup === 'ALL' || (m.blood || '').toUpperCase() === activeBloodGroup;
+                    const okTxt = !txtQ || [m.name, m.studentId, m.phone, m.batch, m.rank, m.dept].some(v => (v || '').toLowerCase().includes(txtQ));
+                    return okBg && okTxt;
+                });
 
-                document.getElementById('galleryEventPills').innerHTML = yearObj.events.map((ev, idx) =>
-                    `<button type="button" class="filter-pill ${activeGalEventIdx === idx ? 'active' : ''}" data-gal-event="${idx}">${ev.name}</button>`
-                ).join('');
+                const grid = document.getElementById('bloodResultsGrid');
+                if (!grid) return;
+                if (!matches.length) {
+                    grid.innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center;color:var(--text-soft);">No members found with blood group ${activeBloodGroup}.</div>`;
+                    return;
+                }
 
-                const ev = yearObj.events[activeGalEventIdx];
-                document.getElementById('galleryDisplayArea').innerHTML = `
-                    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:12px;">
+                grid.innerHTML = matches.map(m => `
+                    <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
                         <div>
-                            <span class="badge badge-amber">${yearObj.year}</span>
-                            <h3 style="font-size:15px;font-weight:800;margin-top:3px;">${ev.name}</h3>
+                            <span class="badge badge-rose" style="font-size:12px;">🩸 ${m.blood}</span>
+                            <span class="badge badge-blue">${m.batch}</span>
+                            <span class="badge badge-amber">${m.rank}</span>
+                            <div style="font-weight:800;font-size:14px;margin-top:4px;">${m.name}</div>
+                            <div style="font-size:11.5px;color:var(--text-muted);">ID: ${m.studentId} • ${m.dept}</div>
+                            <div style="font-size:12px;font-weight:700;color:var(--accent-blue);margin-top:2px;">📞 ${m.phone}</div>
                         </div>
-                        <div style="font-size:11.5px;color:var(--text-muted);font-weight:700;">📍 ${ev.location} • 🗓️ ${ev.date}</div>
-                    </div>
-                    <div class="grid-2 grid-2-mobile-1">
-                        ${ev.photos.map(ph => `
-                            <div class="card" style="padding:0;overflow:hidden;">
-                                <div style="height:150px;background:${ph.color || '#0F172A'};display:flex;align-items:center;justify-content:center;color:#FFFFFF;font-weight:800;font-size:13px;padding:12px;text-align:center;">
-                                    ${ph.src ? `<img src="${ph.src}" alt="${ph.title}" style="width:100%;height:100%;object-fit:cover;">` : `DIUARSG • ${ph.title}`}
-                                </div>
-                                <div style="padding:10px;font-size:12px;font-weight:700;">${ph.title}</div>
-                            </div>
-                        `).join('')}
-                    </div>
-                `;
-            }
-
-            /* Notices */
-            function renderNotices() {
-                document.getElementById('noticesListContainer').innerHTML = noticesData.map(n => `
-                    <div class="card">
-                        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-                            <span class="badge ${n.tag === 'URGENT' ? 'badge-rose' : 'badge-blue'}">${n.tag}</span>
-                            <span style="font-size:11px;color:var(--text-soft);font-weight:700;">${n.date}</span>
+                        <div style="display:flex;gap:6px;">
+                            <a href="tel:${normalizePhone(m.phone)}" class="btn btn-green" style="padding:6px 10px;font-size:11px;">Call</a>
+                            <button type="button" class="btn btn-outline rover-card-item" data-rover-id="${m.uid}" style="padding:6px 10px;font-size:11px;">Details</button>
                         </div>
-                        <h3 style="font-size:14.5px;font-weight:800;margin-top:6px;">${n.title}</h3>
-                        <p style="font-size:12.5px;color:var(--text-muted);margin-top:4px;">${n.body}</p>
                     </div>
                 `).join('');
+            }
+
+            function refreshAllViews() {
+                syncBatchDropdowns();
+                updateHomeStats();
+                renderBatchPills();
+                renderRovers();
+                renderBloodDirectory();
+                switchLeadTab(activeLeadTab);
+                renderAdminPanel();
             }
 
             /* Event Delegation */
@@ -2276,7 +2790,17 @@
                 if (drawerModalTarget) { toggleDrawer(false); openModal(drawerModalTarget.getAttribute('data-drawer-modal')); return; }
 
                 const modalTarget = e.target.closest('[data-modal]');
-                if (modalTarget) { openModal(modalTarget.getAttribute('data-modal')); return; }
+                if (modalTarget) {
+                    const mId = modalTarget.getAttribute('data-modal');
+                    if (mId === 'addRoverModal' && !e.target.closest('.edit-central-btn')) {
+                        document.getElementById('memberModalTitle').textContent = 'Central Member Registry — Add New Member';
+                        document.getElementById('nrEditUid').value = '';
+                        document.getElementById('addRoverForm')?.reset();
+                        syncBatchDropdowns();
+                    }
+                    openModal(mId);
+                    return;
+                }
 
                 const closeModalTarget = e.target.closest('[data-close-modal]');
                 if (closeModalTarget) { closeModal(closeModalTarget.getAttribute('data-close-modal')); return; }
@@ -2300,13 +2824,62 @@
                 if (payCard) { selectPaymentMethod(payCard.getAttribute('data-pay-method'), payCard.getAttribute('data-pay-num')); return; }
 
                 const batchBtn = e.target.closest('[data-batch]');
-                if (batchBtn) { selectedBatch = batchBtn.getAttribute('data-batch'); renderBatchPills(); renderRovers(); return; }
+                if (batchBtn) {
+                    selectedBatch = batchBtn.getAttribute('data-batch');
+                    renderBatchPills();
+                    renderRovers();
+                    return;
+                }
+
+                const delBatchBtn = e.target.closest('.del-batch-btn');
+                if (delBatchBtn) {
+                    if (!isAdminLoggedIn) return;
+                    const bIdx = Number(delBatchBtn.getAttribute('data-batch-idx'));
+                    const removed = batchesList[bIdx];
+                    batchesList.splice(bIdx, 1);
+                    if (selectedBatch === removed?.name) selectedBatch = 'ALL';
+                    saveBatches();
+                    refreshAllViews();
+                    showToast(`Batch "${removed?.name}" deleted`);
+                    return;
+                }
+
+                const editCentralBtn = e.target.closest('.edit-central-btn');
+                if (editCentralBtn) {
+                    openEditMemberModal(editCentralBtn.getAttribute('data-uid'));
+                    return;
+                }
+
+                const delCentralBtn = e.target.closest('.del-central-btn');
+                if (delCentralBtn) {
+                    deleteCentralMember(delCentralBtn.getAttribute('data-uid'));
+                    return;
+                }
+
+                const delAchBtn = e.target.closest('.del-ach-btn');
+                if (delAchBtn) {
+                    if (!isAdminLoggedIn) return;
+                    achievementsList.splice(Number(delAchBtn.getAttribute('data-ach-idx')), 1);
+                    localStorage.setItem('diuarsg_achievements', JSON.stringify(achievementsList));
+                    switchLeadTab('achievements');
+                    showToast('Achievement deleted');
+                    return;
+                }
 
                 const roverCard = e.target.closest('.rover-card-item');
                 if (roverCard) { openRoverModal(roverCard.getAttribute('data-rover-id')); return; }
 
                 const ltabBtn = e.target.closest('[data-ltab]');
                 if (ltabBtn) { switchLeadTab(ltabBtn.getAttribute('data-ltab')); return; }
+
+                const bloodPill = e.target.closest('[data-blood-pill]');
+                if (bloodPill) {
+                    activeBloodGroup = bloodPill.getAttribute('data-blood-pill');
+                    const sel = document.getElementById('bloodGroupSearchSelect');
+                    if (sel) sel.value = activeBloodGroup;
+                    renderBloodDirectory();
+                    return;
+                }
 
                 const galYearBtn = e.target.closest('[data-gal-year]');
                 if (galYearBtn) { activeGalYear = galYearBtn.getAttribute('data-gal-year'); activeGalEventIdx = 0; renderGallery(); return; }
@@ -2319,6 +2892,21 @@
 
                 const subMailBtn = e.target.closest('.email-sub-btn');
                 if (subMailBtn) { sendSubmissionToFounderGmail(adminSubmissions[Number(subMailBtn.getAttribute('data-sub-idx'))]); return; }
+            });
+
+            /* 22nd Batch Focus & Reset */
+            document.getElementById('jump22ndBatchBtn')?.addEventListener('click', () => {
+                selectedBatch = '22nd Batch';
+                renderBatchPills();
+                renderRovers();
+                showToast('Showing 22nd Batch Rovers');
+            });
+
+            document.getElementById('showAllBatchesBtn')?.addEventListener('click', () => {
+                selectedBatch = 'ALL';
+                renderBatchPills();
+                renderRovers();
+                showToast('Showing all batches');
             });
 
             /* Drawer & Header Buttons */
@@ -2451,13 +3039,9 @@
                 }
 
                 const newUser = {
-                    fullName,
-                    studentId,
-                    phone,
-                    gmail,
+                    fullName, studentId, phone, gmail,
                     gmailVerified: Boolean(gmail && isGmailVerifiedForReg),
-                    password: pass,
-                    createdAt: new Date().toLocaleString()
+                    password: pass, createdAt: new Date().toLocaleString()
                 };
 
                 registeredUsers.unshift(newUser);
@@ -2479,7 +3063,7 @@
                 showToast(`Registered & logged in as ${fullName}`);
             });
 
-            /* User Login Submit (Phone Number or Verified Gmail) */
+            /* User Login Submit */
             document.getElementById('userLoginForm')?.addEventListener('submit', function (e) {
                 e.preventDefault();
                 const idInput = document.getElementById('loginIdentifier').value.trim();
@@ -2507,7 +3091,7 @@
                 showToast(`Welcome back, ${matched.fullName}`);
             });
 
-            /* Forgot Password Flow (Phone Number or Verified Gmail) */
+            /* Forgot Password Flow */
             document.getElementById('sendRecoveryCodeBtn')?.addEventListener('click', function () {
                 const idVal = document.getElementById('forgotIdentifier').value.trim();
                 const normId = normalizePhone(idVal);
@@ -2592,7 +3176,7 @@
                 showToast('Admin PIN updated');
             });
 
-            /* Calendar & Rovers Filters */
+            /* Calendar, Lookup & Blood Search Filters */
             document.getElementById('calPrevBtn')?.addEventListener('click', () => {
                 calMonth--;
                 if (calMonth < 0) { calMonth = 11; calYear--; }
@@ -2605,6 +3189,10 @@
             });
             document.getElementById('roverSearchInput')?.addEventListener('input', renderRovers);
             document.getElementById('bloodFilterSelect')?.addEventListener('change', renderRovers);
+            document.getElementById('dikkhaFilterSelect')?.addEventListener('change', renderRovers);
+            document.getElementById('bloodGroupSearchSelect')?.addEventListener('change', renderBloodDirectory);
+            document.getElementById('bloodTextSearch')?.addEventListener('input', renderBloodDirectory);
+            document.getElementById('centralHubSearch')?.addEventListener('input', renderAdminPanel);
 
             /* Fee Verification */
             document.getElementById('verifyFeeBtn')?.addEventListener('click', function () {
@@ -2638,7 +3226,7 @@
 
             document.getElementById('resetPayBtn')?.addEventListener('click', resetPaymentLock);
 
-            /* Admission Form Submit */
+            /* Admission Form Submit (Syncs to Central Registry without duplicates) */
             document.getElementById('admissionForm')?.addEventListener('submit', function (e) {
                 e.preventDefault();
                 if (!feeVerified || !verifiedFeeRecord) {
@@ -2677,37 +3265,37 @@
                 lastDownloadedSubmission = record;
 
                 const photoInput = document.getElementById('admPhoto');
-                const addToDirectory = (photoUrl) => {
-                    roversList.unshift({
-                        id: trackingId, batch, rank: "Rover Recruit", name, father, mother,
-                        studentId, dept, phone, nid, gmail: email, blood,
+                const syncCentral = (photoUrl) => {
+                    upsertCentralMember({
+                        batch,
+                        rank: 'Member',
+                        stage: batch.toLowerCase().includes('pre-dikkha') ? 'Pre-Dikkha' : 'Invested',
+                        name, father, mother, studentId, dept, phone,
+                        nid, gmail: email, blood,
                         present: presentAddress, permanent: permanentAddress,
-                        courses: prevExperience, photo: photoUrl || ""
-                    });
-                    localStorage.setItem('diuarsg_rovers', JSON.stringify(roversList));
-                    renderBatchPills();
-                    renderRovers();
+                        courses: prevExperience, photo: photoUrl || ''
+                    }, '');
                 };
 
                 if (photoInput.files && photoInput.files[0]) {
                     const reader = new FileReader();
-                    reader.onload = ev => addToDirectory(ev.target.result);
+                    reader.onload = ev => syncCentral(ev.target.result);
                     reader.readAsDataURL(photoInput.files[0]);
                 } else {
-                    addToDirectory("");
+                    syncCentral('');
                 }
 
                 triggerSubmissionFileDownload(record);
-                renderAdminSubmissionsVault();
+                renderAdminPanel();
 
                 document.getElementById('admReceiptBox').style.display = 'block';
                 document.getElementById('admReceiptText').innerHTML =
                     `Tracking ID: <strong>${trackingId}</strong> • Applicant: <strong>${name}</strong> (${studentId})<br>` +
-                    `Saved to Admin Panel, downloaded as <code>.txt</code>, and ready to send to <strong>${CEO_FOUNDER_GMAIL}</strong>.`;
+                    `Synced to Central Member Registry, downloaded as <code>.txt</code>, and ready for <strong>${CEO_FOUNDER_GMAIL}</strong>.`;
 
                 e.target.reset();
                 resetPaymentLock();
-                showToast('Saved & downloaded: ' + trackingId);
+                showToast('Saved & synced to Central Registry: ' + trackingId);
             });
 
             document.getElementById('downloadLastSubmissionBtn')?.addEventListener('click', () => {
@@ -2720,30 +3308,52 @@
 
             document.getElementById('exportJsonBtn')?.addEventListener('click', () => {
                 if (!isAdminLoggedIn) return;
-                if (!adminSubmissions.length) {
-                    showToast('No saved forms yet');
-                    return;
-                }
-                const blob = new Blob([JSON.stringify(adminSubmissions, null, 2)], { type: 'application/json' });
+                const payload = {
+                    ceoFounder: CEO_FOUNDER_NAME,
+                    gmail: CEO_FOUNDER_GMAIL,
+                    batches: batchesList,
+                    centralMembers: membersList,
+                    submissions: adminSubmissions
+                };
+                const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement('a');
                 a.href = url;
-                a.download = `DIUARSG_Membership_Forms_${new Date().toISOString().slice(0, 10)}.json`;
+                a.download = `DIUARSG_Central_Data_${new Date().toISOString().slice(0, 10)}.json`;
                 a.click();
                 URL.revokeObjectURL(url);
-                showToast('Exported JSON file');
+                showToast('Exported JSON backup');
             });
 
-            /* Admin Add Rover, Photo, Notice, Logo */
+            /* Admin Add Batch */
+            document.getElementById('adminAddBatchForm')?.addEventListener('submit', function (e) {
+                e.preventDefault();
+                if (!isAdminLoggedIn) return;
+                const bName = document.getElementById('newBatchNameInput').value.trim();
+                const bStage = document.getElementById('newBatchStatusSelect').value;
+                if (!bName) return;
+                if (batchesList.some(b => b.name.toLowerCase() === bName.toLowerCase())) {
+                    showToast('Batch already exists');
+                    return;
+                }
+                batchesList.push({ name: bName, stage: bStage });
+                saveBatches();
+                refreshAllViews();
+                e.target.reset();
+                showToast(`Added batch "${bName}"`);
+            });
+
+            /* Admin Add / Edit Central Member */
             document.getElementById('addRoverForm')?.addEventListener('submit', function (e) {
                 e.preventDefault();
                 if (!isAdminLoggedIn) return;
-                const addItem = (photoData) => {
-                    roversList.unshift({
-                        id: 'RVR-' + Date.now(),
+                const editUid = document.getElementById('nrEditUid').value.trim();
+                const savePayload = (photoData) => {
+                    const res = upsertCentralMember({
                         name: document.getElementById('nrName').value.trim(),
                         batch: document.getElementById('nrBatch').value.trim(),
                         rank: document.getElementById('nrRank').value.trim(),
+                        stage: document.getElementById('nrStage').value.trim(),
                         studentId: document.getElementById('nrId').value.trim(),
                         dept: document.getElementById('nrDept').value.trim(),
                         father: document.getElementById('nrFather').value.trim(),
@@ -2754,23 +3364,40 @@
                         nid: document.getElementById('nrNid').value.trim(),
                         present: document.getElementById('nrPresent').value.trim(),
                         permanent: document.getElementById('nrPermanent').value.trim(),
-                        courses: "DIUARSG Active Member",
-                        photo: photoData || ""
-                    });
-                    localStorage.setItem('diuarsg_rovers', JSON.stringify(roversList));
-                    renderBatchPills();
-                    renderRovers();
-                    renderAdminSubmissionsVault();
+                        courses: "DIUARSG Central Registry Member",
+                        photo: photoData || ''
+                    }, editUid);
+
                     closeModal('addRoverModal');
                     e.target.reset();
-                    showToast('Rover added');
+                    document.getElementById('nrEditUid').value = '';
+                    if (res.action === 'merged') showToast('Existing member merged — no duplicate created');
+                    else if (res.action === 'updated') showToast('Member updated across all sections');
+                    else showToast('Member added to Central Registry');
                 };
+
                 const file = document.getElementById('nrPhotoFile').files[0];
                 if (file) {
                     const reader = new FileReader();
-                    reader.onload = ev => addItem(ev.target.result);
+                    reader.onload = ev => savePayload(ev.target.result);
                     reader.readAsDataURL(file);
-                } else addItem("");
+                } else savePayload('');
+            });
+
+            /* Admin Add Achievement */
+            document.getElementById('addAchievementForm')?.addEventListener('submit', function (e) {
+                e.preventDefault();
+                if (!isAdminLoggedIn) return;
+                achievementsList.unshift({
+                    id: 'ACH-' + Date.now(),
+                    title: document.getElementById('achTitleInput').value.trim(),
+                    detail: document.getElementById('achDetailInput').value.trim()
+                });
+                localStorage.setItem('diuarsg_achievements', JSON.stringify(achievementsList));
+                closeModal('addAchievementModal');
+                e.target.reset();
+                switchLeadTab('achievements');
+                showToast('Achievement added');
             });
 
             document.getElementById('uploadPhotoForm')?.addEventListener('submit', function (e) {
@@ -2878,9 +3505,6 @@
             updateLiveClock();
             setInterval(updateLiveClock, 1000);
             renderCalendar();
-            renderBatchPills();
-            renderRovers();
-            switchLeadTab('crew');
             renderGallery();
             renderNotices();
         })();
