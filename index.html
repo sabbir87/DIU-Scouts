@@ -13,7 +13,7 @@
     <title>DIUARSG — Daffodil International University Air Rover Scout Group</title>
     <style>
         :root {
-            --bg-page: #E5E9F0;
+            --bg-page: #E2E8F0;
             --bg-shell: #F8FAFC;
             --bg-card: #FFFFFF;
             --bg-subtle: #F1F5F9;
@@ -22,15 +22,16 @@
             --text-muted: #334155;
             --text-soft: #64748B;
             --border-color: #CBD5E1;
-            --navy-950: #060C18;
+            --navy-950: #060D1A;
             --navy-900: #0F172A;
             --navy-800: #1E293B;
+            --navy-700: #1D4ED8;
             --accent-blue: #0284C7;
             --accent-gold: #D97706;
             --accent-green: #059669;
             --accent-red: #DC2626;
             --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-            --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.08);
+            --shadow-md: 0 12px 30px rgba(15, 23, 42, 0.09);
         }
 
         html[data-theme="sun"] {
@@ -46,10 +47,11 @@
             --navy-950: #271103;
             --navy-900: #451A03;
             --navy-800: #78350F;
+            --navy-700: #92400E;
         }
 
         html[data-theme="dark"] {
-            --bg-page: #050811;
+            --bg-page: #060911;
             --bg-shell: #0B1120;
             --bg-card: #111827;
             --bg-subtle: #1E293B;
@@ -61,9 +63,10 @@
             --navy-950: #04070E;
             --navy-900: #0B1120;
             --navy-800: #162033;
+            --navy-700: #1E40AF;
         }
 
-        * {
+        *, *::before, *::after {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
@@ -154,6 +157,7 @@
             display: flex;
             align-items: center;
             gap: 6px;
+            flex-wrap: wrap;
         }
 
         .role-pill {
@@ -179,6 +183,23 @@
             align-items: center;
             gap: 6px;
             flex-shrink: 0;
+        }
+
+        .auth-header-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: #FFFFFF;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 7px;
+            padding: 5px 8px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .auth-header-btn.admin-active {
+            background: #D97706;
+            border-color: #F59E0B;
+            color: #FFFFFF;
         }
 
         .lang-select {
@@ -323,6 +344,7 @@
         @media (max-width: 640px) {
             .grid-2-mobile-1 { grid-template-columns: 1fr; }
             .grid-3-mobile-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .brand-sub { display: none; }
         }
 
         .btn {
@@ -385,7 +407,7 @@
         }
         .form-control:focus { border-color: #0284C7; }
 
-        /* Online Banking Payment Cards */
+        /* Payment Cards */
         .pay-option-card {
             display: flex;
             align-items: center;
@@ -401,9 +423,9 @@
             background: var(--bg-chip);
         }
         .pay-icon-box {
-            width: 44px;
-            height: 44px;
-            border-radius: 9px;
+            width: 42px;
+            height: 42px;
+            border-radius: 8px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -543,7 +565,7 @@
             display: block;
         }
 
-        /* Strict Role Visibility: Admin Panel only shown in Admin mode */
+        /* Strict Role Visibility */
         body:not(.is-admin) .admin-only-ui {
             display: none !important;
         }
@@ -566,6 +588,7 @@
                         <div class="brand-title">
                             <span>DIUARSG</span>
                             <span id="headerRoleBadge" class="role-pill user-role">USER</span>
+                            <span id="headerUserNameTag" style="font-size:10.5px;color:#7DD3FC;font-weight:700;"></span>
                         </div>
                         <div class="brand-sub" data-i18n="appSubtitle">Daffodil International University Air Rover Scout Group</div>
                     </div>
@@ -573,6 +596,8 @@
             </div>
 
             <div class="header-controls">
+                <button type="button" id="headerAuthBtn" class="auth-header-btn" onclick="openModal('loginChoiceModal')">Login</button>
+
                 <select id="langSelect" class="lang-select" onchange="changeLanguage(this.value)" aria-label="Language">
                     <option value="en">EN</option>
                     <option value="bn">বাংলা</option>
@@ -621,6 +646,9 @@
                 <button class="drawer-link" onclick="drawerNav('contact')">📞 <span data-i18n="navContact">Contact & Support</span></button>
 
                 <div style="border-top:1px solid rgba(255,255,255,0.12);margin:6px 0;padding-top:6px;">
+                    <button class="drawer-link" onclick="toggleDrawer(false);openModal('userLoginModal')" style="color:#7DD3FC;">
+                        👤 <span>User Login</span>
+                    </button>
                     <button id="drawerAdminAuthBtn" class="drawer-link" onclick="toggleDrawer(false);handleAdminAccessClick()" style="color:#FCD34D;">
                         🔐 <span>Admin Login</span>
                     </button>
@@ -661,7 +689,7 @@
                             <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
                                 <button class="btn btn-gold" onclick="navigateTo('admission')">📝 <span data-i18n="btnAdmission">User Admission & Fee</span></button>
                                 <button class="btn btn-ghost" onclick="navigateTo('rovers')">🪪 <span data-i18n="btnRovers">Rover Directory</span></button>
-                                <button class="btn btn-ghost" onclick="openModal('apkGuideModal')">📲 <span>APK & Play Store</span></button>
+                                <button class="btn btn-ghost" onclick="openModal('userLoginModal')">👤 <span>User Login</span></button>
                                 <button id="homeAdminBtn" class="btn btn-ghost" onclick="handleAdminAccessClick()">🔐 <span>Admin Login</span></button>
                                 <button class="btn btn-gold admin-only-ui" onclick="navigateTo('admin')">🛡️ <span>Open Admin Panel</span></button>
                             </div>
@@ -697,7 +725,7 @@
                                 <span style="font-size:11px;font-weight:800;color:var(--accent-blue);">🕒 REAL-TIME CLOCK</span>
                                 <span class="badge badge-emerald">LIVE</span>
                             </div>
-                            <div id="liveClockTime" style="font-size:25px;font-weight:800;margin-top:6px;font-variant-numeric:tabular-nums;">03:06:00 PM</div>
+                            <div id="liveClockTime" style="font-size:25px;font-weight:800;margin-top:6px;font-variant-numeric:tabular-nums;">03:24:00 PM</div>
                             <div id="liveClockDate" style="font-size:12px;color:var(--text-muted);font-weight:600;">Monday, December 14, 2026</div>
                         </div>
                         <div style="border-top:1px solid var(--border-color);padding-top:9px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:11.5px;font-weight:700;">
@@ -764,7 +792,10 @@
             <section id="view-admission" class="view-section">
                 <div class="card user-only-banner" style="background:var(--bg-subtle);border-left:4px solid #0284C7;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
                     <span style="font-size:12px;font-weight:700;">User Admission Portal • Completed forms auto-download as a file and save to the Admin record.</span>
-                    <button type="button" class="btn btn-outline" style="padding:4px 9px;font-size:11px;" onclick="openModal('adminLoginModal')">Admin Login</button>
+                    <div style="display:flex;gap:6px;">
+                        <button type="button" class="btn btn-outline" style="padding:4px 9px;font-size:11px;" onclick="openModal('userLoginModal')">User Login</button>
+                        <button type="button" class="btn btn-outline" style="padding:4px 9px;font-size:11px;" onclick="openModal('adminLoginModal')">Admin Login</button>
+                    </div>
                 </div>
 
                 <!-- STEP 1: ONLINE BANKING REGISTRATION FEE PAYMENT -->
@@ -784,7 +815,6 @@
                     </div>
 
                     <div class="grid-3 grid-2-mobile-1" style="margin-top:12px;">
-                        <!-- bKash Personal -->
                         <div id="payCard-bKash" class="pay-option-card selected" onclick="selectPaymentMethod('bKash', '01721994526')">
                             <div class="pay-icon-box" style="background:#E2136E;">
                                 <svg viewBox="0 0 36 36" width="24" height="24" fill="none" aria-label="bKash">
@@ -800,7 +830,6 @@
                             </div>
                         </div>
 
-                        <!-- Rocket Personal -->
                         <div id="payCard-Rocket" class="pay-option-card" onclick="selectPaymentMethod('Rocket', '01590030988')">
                             <div class="pay-icon-box" style="background:#8C3494;">
                                 <svg viewBox="0 0 36 36" width="24" height="24" fill="none" aria-label="Rocket">
@@ -816,7 +845,6 @@
                             </div>
                         </div>
 
-                        <!-- Nagad Personal -->
                         <div id="payCard-Nagad" class="pay-option-card" onclick="selectPaymentMethod('Nagad', '01590030988')">
                             <div class="pay-icon-box" style="background:#F7941D;">
                                 <svg viewBox="0 0 36 36" width="24" height="24" fill="none" aria-label="Nagad">
@@ -1195,11 +1223,57 @@
         </nav>
     </div>
 
+    <!-- Login Choice Modal -->
+    <div id="loginChoiceModal" class="modal-overlay" onclick="if(event.target===this)closeModal('loginChoiceModal')">
+        <div class="modal-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <h3 style="font-size:15px;font-weight:800;">Select Login Option</h3>
+                <button class="btn btn-outline" style="padding:3px 9px;" onclick="closeModal('loginChoiceModal')">✕</button>
+            </div>
+            <p style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">
+                Choose <strong>User Login</strong> for Rover / Student sign-in or <strong>Admin Login</strong> for Crew / Unit management.
+            </p>
+            <div style="display:flex;flex-direction:column;gap:9px;">
+                <button type="button" class="btn btn-blue" style="padding:10px;" onclick="closeModal('loginChoiceModal');openModal('userLoginModal')">
+                    👤 User Login (Rover / Student)
+                </button>
+                <button type="button" class="btn btn-gold" style="padding:10px;" onclick="closeModal('loginChoiceModal');openModal('adminLoginModal')">
+                    🔐 Admin Login (PIN Protected)
+                </button>
+                <button type="button" id="choiceLogoutUserBtn" class="btn btn-outline" style="display:none;" onclick="logoutUser();closeModal('loginChoiceModal')">
+                    Logout User Session
+                </button>
+                <button type="button" id="choiceLogoutAdminBtn" class="btn btn-red" style="display:none;" onclick="logoutAdmin();closeModal('loginChoiceModal')">
+                    Logout Admin Session
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Login Modal -->
+    <div id="userLoginModal" class="modal-overlay" onclick="if(event.target===this)closeModal('userLoginModal')">
+        <div class="modal-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <h3 style="font-size:15px;font-weight:800;">👤 User Login</h3>
+                <button class="btn btn-outline" style="padding:3px 9px;" onclick="closeModal('userLoginModal')">✕</button>
+            </div>
+            <p style="font-size:12px;color:var(--text-muted);margin-bottom:10px;">
+                Sign in with your name, DIU Student ID, and email to pre-fill your admission form.
+            </p>
+            <form onsubmit="submitUserLogin(event)" style="display:flex;flex-direction:column;gap:9px;">
+                <input type="text" id="userLoginName" class="form-control" required placeholder="Full Name *">
+                <input type="text" id="userLoginStudentId" class="form-control" required placeholder="DIU Student ID (e.g. 231-15-XXXX) *">
+                <input type="email" id="userLoginEmail" class="form-control" required placeholder="Email (e.g. name@diu.edu.bd) *">
+                <button type="submit" class="btn btn-blue" style="padding:10px;">Sign In as User</button>
+            </form>
+        </div>
+    </div>
+
     <!-- Admin Login Modal -->
     <div id="adminLoginModal" class="modal-overlay" onclick="if(event.target===this)closeModal('adminLoginModal')">
         <div class="modal-box">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-                <h3 style="font-size:15px;font-weight:800;">Admin Panel Login</h3>
+                <h3 style="font-size:15px;font-weight:800;">🔐 Admin Panel Login</h3>
                 <button class="btn btn-outline" style="padding:3px 9px;" onclick="closeModal('adminLoginModal')">✕</button>
             </div>
             <p style="font-size:12px;color:var(--text-muted);margin-bottom:10px;">
@@ -1399,26 +1473,76 @@
             reader.readAsDataURL(file);
         }
 
-        /* Admin Role Management */
+        /* User & Admin Login Management */
         let storedAdminPin = localStorage.getItem('diuarsg_admin_pin') || '2026';
         let isAdminLoggedIn = sessionStorage.getItem('diuarsg_admin_session') === '1';
+        let loggedInUser = JSON.parse(sessionStorage.getItem('diuarsg_user_session') || 'null');
+
+        function submitUserLogin(e) {
+            e.preventDefault();
+            const name = document.getElementById('userLoginName').value.trim();
+            const studentId = document.getElementById('userLoginStudentId').value.trim();
+            const email = document.getElementById('userLoginEmail').value.trim();
+            if (!name || !studentId || !email) return;
+
+            loggedInUser = { name, studentId, email, loginAt: new Date().toLocaleString() };
+            sessionStorage.setItem('diuarsg_user_session', JSON.stringify(loggedInUser));
+
+            const admName = document.getElementById('admName');
+            const admId = document.getElementById('admStudentId');
+            const admEmail = document.getElementById('admEmail');
+            if (admName && !admName.value) admName.value = name;
+            if (admId && !admId.value) admId.value = studentId;
+            if (admEmail && !admEmail.value) admEmail.value = email;
+
+            closeModal('userLoginModal');
+            applyRoleMode();
+            showToast(`Logged in as ${name}`);
+        }
+
+        function logoutUser() {
+            loggedInUser = null;
+            sessionStorage.removeItem('diuarsg_user_session');
+            applyRoleMode();
+            showToast('User logged out');
+        }
 
         function applyRoleMode() {
             document.body.classList.toggle('is-admin', isAdminLoggedIn);
             const badge = document.getElementById('headerRoleBadge');
+            const userTag = document.getElementById('headerUserNameTag');
+            const headerAuthBtn = document.getElementById('headerAuthBtn');
             const drawerBtn = document.getElementById('drawerAdminAuthBtn');
             const homeBtn = document.getElementById('homeAdminBtn');
+            const choiceUserLogout = document.getElementById('choiceLogoutUserBtn');
+            const choiceAdminLogout = document.getElementById('choiceLogoutAdminBtn');
 
             if (isAdminLoggedIn) {
                 badge.textContent = 'ADMIN';
                 badge.className = 'role-pill admin-role';
+                if (userTag) userTag.textContent = '';
+                if (headerAuthBtn) {
+                    headerAuthBtn.textContent = 'Admin';
+                    headerAuthBtn.className = 'auth-header-btn admin-active';
+                }
                 if (drawerBtn) drawerBtn.innerHTML = '🔓 <span>Logout Admin</span>';
                 if (homeBtn) homeBtn.style.display = 'none';
+                if (choiceAdminLogout) choiceAdminLogout.style.display = 'block';
+                if (choiceUserLogout) choiceUserLogout.style.display = 'none';
+                const activeSec = document.querySelector('.view-section.active');
+                if (activeSec && activeSec.id === 'view-admin') renderAdminSubmissionsVault();
             } else {
                 badge.textContent = 'USER';
                 badge.className = 'role-pill user-role';
+                if (userTag) userTag.textContent = loggedInUser ? `• ${loggedInUser.name}` : '';
+                if (headerAuthBtn) {
+                    headerAuthBtn.textContent = loggedInUser ? 'Account' : 'Login';
+                    headerAuthBtn.className = 'auth-header-btn';
+                }
                 if (drawerBtn) drawerBtn.innerHTML = '🔐 <span>Admin Login</span>';
                 if (homeBtn) homeBtn.style.display = 'inline-flex';
+                if (choiceAdminLogout) choiceAdminLogout.style.display = 'none';
+                if (choiceUserLogout) choiceUserLogout.style.display = loggedInUser ? 'block' : 'none';
                 const activeSec = document.querySelector('.view-section.active');
                 if (activeSec && activeSec.id === 'view-admin') navigateTo('home');
             }
@@ -1502,4 +1626,852 @@
                 navLeadership: "Liderazgo y Programas", navGallery: "Galería por Año y Evento",
                 navNotices: "Avisos Oficiales", navContact: "Contacto y Soporte",
                 heroTitle: "DIUARSG — Grupo Scout Rover Aéreo de la Universidad Internacional Daffodil",
-                heroSubtitle: "Servicio, disciplina y liderazgo juvenil a
+                heroSubtitle: "Servicio, disciplina y liderazgo juvenil a través del escultismo aéreo y servicio comunitario.",
+                btnAdmission: "Membresía y Cuota", btnRovers: "Directorio Rover",
+                bHome: "Inicio", bRovers: "Rovers", bNotices: "Avisos", bContact: "Contacto"
+            },
+            fr: {
+                appSubtitle: "Groupe Scout Routier de l'Air DIU",
+                navHome: "Accueil", navAdmission: "Adhésion et Frais", navRovers: "Annuaire par Promotion",
+                navLeadership: "Direction et Programmes", navGallery: "Galerie par Année et Événement",
+                navNotices: "Avis Officiels", navContact: "Contact et Support",
+                heroTitle: "DIUARSG — Groupe Scout Routier de l'Air de l'Université Internationale Daffodil",
+                heroSubtitle: "Service, discipline et leadership des jeunes par le scoutisme aérien et l'action communautaire.",
+                btnAdmission: "Adhésion et Frais", btnRovers: "Annuaire",
+                bHome: "Accueil", bRovers: "Routiers", bNotices: "Avis", bContact: "Contact"
+            },
+            hi: {
+                appSubtitle: "डीआईयू एयर रोवर स्काउट ग्रुप",
+                navHome: "होम डैशबोर्ड", navAdmission: "सदस्यता और शुल्क", navRovers: "बैच-वार रोवर निर्देशिका",
+                navLeadership: "नेतृत्व और कार्यक्रम", navGallery: "वर्ष और कार्यक्रम गैलरी",
+                navNotices: "सूचना पट्ट", navContact: "संपर्क और सहायता",
+                heroTitle: "DIUARSG — डैफोडिल इंटरनेशनल यूनिवर्सिटी एयर रोवर स्काउट ग्रुप",
+                heroSubtitle: "सेवा, अनुशासन और नेतृत्व — विमानन स्काउटिंग और सामुदायिक सेवा के माध्यम से युवा सशक्तिकरण।",
+                btnAdmission: "सदस्यता और शुल्क", btnRovers: "रोवर सूची",
+                bHome: "होम", bRovers: "रोवर", bNotices: "सूचना", bContact: "संपर्क"
+            }
+        };
+
+        function changeLanguage(lang) {
+            document.documentElement.lang = lang;
+            document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+            const dict = I18N[lang] || I18N.en;
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) el.textContent = dict[key];
+            });
+            showToast('Language: ' + lang.toUpperCase());
+        }
+
+        function setThemeMode(mode) {
+            document.documentElement.setAttribute('data-theme', mode);
+            localStorage.setItem('diuarsg_theme', mode);
+            ['light', 'sun', 'dark'].forEach(m => {
+                const btn = document.getElementById('themeBtn-' + m);
+                if (btn) btn.classList.toggle('active', m === mode);
+            });
+        }
+
+        /* Registration Fee Payment Gate + Auto-Save + File Export */
+        let selectedPayMethod = { name: 'bKash', number: '01721994526' };
+        let feeVerified = false;
+        let verifiedFeeRecord = null;
+        let lastDownloadedSubmission = null;
+        let adminSubmissions = JSON.parse(localStorage.getItem('diuarsg_admin_submissions') || '[]');
+
+        function selectPaymentMethod(name, number) {
+            selectedPayMethod = { name, number };
+            document.querySelectorAll('.pay-option-card').forEach(c => c.classList.remove('selected'));
+            const card = document.getElementById('payCard-' + name);
+            if (card) card.classList.add('selected');
+            document.getElementById('selectedPayDisplay').value = `${name} Personal — ${number}`;
+        }
+
+        function copyText(txt, msg) {
+            navigator.clipboard?.writeText(txt).catch(() => {});
+            showToast(msg || ('Copied: ' + txt));
+        }
+
+        function verifyFeePayment() {
+            const amount = document.getElementById('regFeeAmount').value || '200';
+            const trxInput = document.getElementById('payTrxId').value.trim();
+            if (!trxInput) {
+                showToast('Enter Sender Number & TrxID first');
+                document.getElementById('payTrxId').focus();
+                return;
+            }
+            feeVerified = true;
+            verifiedFeeRecord = {
+                method: selectedPayMethod.name + ' Personal',
+                accountNumber: selectedPayMethod.number,
+                amount: amount + ' BDT',
+                trxDetails: trxInput,
+                verifiedAt: new Date().toLocaleString()
+            };
+
+            document.getElementById('feePaymentCard').style.display = 'none';
+            document.getElementById('feeVerifiedBanner').style.display = 'block';
+            document.getElementById('feeVerifiedSummary').textContent =
+                `Fee Paid (${amount} BDT) via ${selectedPayMethod.name} Personal [${selectedPayMethod.number}] • ${trxInput}`;
+
+            const formCard = document.getElementById('membershipFormCard');
+            formCard.style.opacity = '1';
+            formCard.style.pointerEvents = 'auto';
+            document.getElementById('formLockOverlay').style.display = 'none';
+            showToast('Membership Form unlocked');
+        }
+
+        function resetPaymentLock() {
+            feeVerified = false;
+            verifiedFeeRecord = null;
+            document.getElementById('feePaymentCard').style.display = 'block';
+            document.getElementById('feeVerifiedBanner').style.display = 'none';
+            const formCard = document.getElementById('membershipFormCard');
+            formCard.style.opacity = '0.5';
+            formCard.style.pointerEvents = 'none';
+            document.getElementById('formLockOverlay').style.display = 'block';
+        }
+
+        function submitAdmission(e) {
+            e.preventDefault();
+            if (!feeVerified || !verifiedFeeRecord) {
+                showToast('Complete Registration Fee Payment first');
+                return;
+            }
+            const name = document.getElementById('admName').value.trim();
+            const studentId = document.getElementById('admStudentId').value.trim();
+            const dept = document.getElementById('admDept').value;
+            const batch = document.getElementById('admBatch').value.trim();
+            const father = document.getElementById('admFather').value.trim();
+            const mother = document.getElementById('admMother').value.trim();
+            const dob = document.getElementById('admDob').value;
+            const gender = document.getElementById('admGender').value;
+            const blood = document.getElementById('admBlood').value;
+            const phone = document.getElementById('admPhone').value.trim();
+            const emergencyPhone = document.getElementById('admEmergency').value.trim();
+            const email = document.getElementById('admEmail').value.trim();
+            const nid = document.getElementById('admNid').value.trim();
+            const prevExperience = document.getElementById('admPrevExp').value.trim() || 'None';
+            const presentAddress = document.getElementById('admPresent').value.trim();
+            const permanentAddress = document.getElementById('admPermanent').value.trim();
+            const extraDocField = document.getElementById('admExtraDocField').value.trim();
+
+            const trackingId = 'DIUARSG-' + Math.floor(100000 + Math.random() * 900000);
+            const submittedAt = new Date().toLocaleString();
+            const record = {
+                trackingId, submittedAt, name, studentId, dept, batch,
+                father, mother, dob, gender, blood, phone, emergencyPhone,
+                email, nid, prevExperience, presentAddress, permanentAddress,
+                extraDocField, payment: verifiedFeeRecord
+            };
+
+            adminSubmissions.unshift(record);
+            localStorage.setItem('diuarsg_admin_submissions', JSON.stringify(adminSubmissions));
+            lastDownloadedSubmission = record;
+
+            const photoInput = document.getElementById('admPhoto');
+            const addToDirectory = (photoUrl) => {
+                roversList.unshift({
+                    id: trackingId, batch, rank: "Rover Recruit", name, father, mother,
+                    studentId, dept, phone, nid, gmail: email, blood,
+                    present: presentAddress, permanent: permanentAddress,
+                    courses: prevExperience, photo: photoUrl || ""
+                });
+                localStorage.setItem('diuarsg_rovers', JSON.stringify(roversList));
+                renderBatchPills();
+                renderRovers();
+            };
+
+            if (photoInput.files && photoInput.files[0]) {
+                const reader = new FileReader();
+                reader.onload = ev => addToDirectory(ev.target.result);
+                reader.readAsDataURL(photoInput.files[0]);
+            } else {
+                addToDirectory("");
+            }
+
+            triggerSubmissionFileDownload(record);
+            renderAdminSubmissionsVault();
+
+            document.getElementById('admReceiptBox').style.display = 'block';
+            document.getElementById('admReceiptText').innerHTML =
+                `Tracking ID: <strong>${trackingId}</strong> • Applicant: <strong>${name}</strong> (${studentId})<br>` +
+                `Fee Paid: <strong>${verifiedFeeRecord.amount}</strong> via ${verifiedFeeRecord.method} (${verifiedFeeRecord.trxDetails}). File downloaded & saved to Admin record.`;
+
+            document.getElementById('downloadLastSubmissionBtn').onclick = () => triggerSubmissionFileDownload(lastDownloadedSubmission);
+            e.target.reset();
+            resetPaymentLock();
+            showToast('Form saved & file downloaded: ' + trackingId);
+        }
+
+        function triggerSubmissionFileDownload(record) {
+            const readableText = [
+                "======================================================",
+                "DIUARSG — MEMBERSHIP & ADMISSION SUBMISSION",
+                "Daffodil International University Air Rover Scout Group",
+                "Den: Food Court 2nd Floor, Room:- 201, DSC",
+                "======================================================",
+                `Tracking ID      : ${record.trackingId}`,
+                `Submitted At     : ${record.submittedAt}`,
+                `Full Name        : ${record.name}`,
+                `Student ID       : ${record.studentId}`,
+                `Department       : ${record.dept}`,
+                `Batch / Session  : ${record.batch}`,
+                `Father's Name    : ${record.father}`,
+                `Mother's Name    : ${record.mother}`,
+                `Date of Birth    : ${record.dob}`,
+                `Gender           : ${record.gender}`,
+                `Blood Group      : ${record.blood}`,
+                `Contact (WA)     : ${record.phone}`,
+                `Emergency Phone  : ${record.emergencyPhone}`,
+                `Email            : ${record.email}`,
+                `NID / Birth Reg  : ${record.nid}`,
+                `Prev. Experience : ${record.prevExperience}`,
+                `Present Address  : ${record.presentAddress}`,
+                `Permanent Addr.  : ${record.permanentAddress}`,
+                `Extra Form Note  : ${record.extraDocField || '-'}`,
+                "------------------------------------------------------",
+                "REGISTRATION FEE PAYMENT",
+                `Method           : ${record.payment.method}`,
+                `Personal Number  : ${record.payment.accountNumber}`,
+                `Amount           : ${record.payment.amount}`,
+                `Sender / TrxID   : ${record.payment.trxDetails}`,
+                "======================================================"
+            ].join("\n");
+
+            const blob = new Blob([readableText], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `DIUARSG_Membership_${record.studentId.replace(/[^a-zA-Z0-9-]/g, '_')}_${record.trackingId}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function exportAllSubmissionsJson() {
+            if (!isAdminLoggedIn) return;
+            if (!adminSubmissions.length) {
+                showToast('No saved forms yet');
+                return;
+            }
+            const blob = new Blob([JSON.stringify(adminSubmissions, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `DIUARSG_Membership_Forms_${new Date().toISOString().slice(0, 10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Exported JSON file');
+        }
+
+        function renderAdminSubmissionsVault() {
+            const countEl = document.getElementById('adminSubCount');
+            const roverCountEl = document.getElementById('adminRoverCount');
+            const listEl = document.getElementById('adminSubmissionsList');
+            if (countEl) countEl.textContent = adminSubmissions.length;
+            if (roverCountEl) roverCountEl.textContent = roversList.length;
+            if (!listEl || !isAdminLoggedIn) return;
+
+            if (!adminSubmissions.length) {
+                listEl.innerHTML = `<div style="font-size:12px;color:var(--text-soft);padding:6px;">No submitted forms stored yet.</div>`;
+                return;
+            }
+
+            listEl.innerHTML = adminSubmissions.map((rec, idx) => `
+                <div style="padding:10px;border-radius:8px;background:var(--bg-subtle);border:1px solid var(--border-color);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+                    <div>
+                        <span class="badge badge-blue">${rec.trackingId}</span>
+                        <span class="badge badge-emerald">${rec.payment.method}: ${rec.payment.trxDetails}</span>
+                        <div style="font-weight:800;font-size:13px;margin-top:3px;">${rec.name} (${rec.studentId}) • ${rec.batch}</div>
+                        <div style="font-size:11px;color:var(--text-muted);">${rec.dept} • ${rec.phone} • ${rec.email} • ${rec.submittedAt}</div>
+                    </div>
+                    <button type="button" class="btn btn-outline" style="padding:5px 10px;font-size:11px;" onclick="triggerSubmissionFileDownload(adminSubmissions[${idx}])">Download .txt</button>
+                </div>
+            `).join('');
+        }
+
+        /* Unit Data */
+        const DEFAULT_ROVERS = [
+            {
+                id: "RVR-01", batch: "19th Batch", rank: "Senior Rover Mate (VP)",
+                name: "Sabbir Ahommed", father: "Md. Mokteb Ali", mother: "Most. Pahari Begum",
+                studentId: "231-15-1349", dept: "B.Sc. in CSE", phone: "01721994526",
+                nid: "1993761094821", gmail: "sabbirahommed91@gmail.com", blood: "B+",
+                present: "Daffodil Smart City, Birulia, Ashulia, Savar, Dhaka",
+                permanent: "Shahagola, Atrai, Naogaon",
+                courses: "Unit Leader Basic Course, Course For Rover Mate, Air Scout Advance Course, Aero Pioneering, JOTA-JOTI Ambassador",
+                photo: ""
+            },
+            {
+                id: "RVR-02", batch: "19th Batch", rank: "Senior Rover Mate (President)",
+                name: "Nusrat Sadia Hossen Shuchi", father: "Md. Hossen Ali", mother: "Mrs. Sadia Begum",
+                studentId: "231-15-1402", dept: "CSE", phone: "01721994526",
+                nid: "2003458912034", gmail: "diuarsg.srm@gmail.com", blood: "O+",
+                present: "Daffodil Smart City, Ashulia, Savar, Dhaka",
+                permanent: "Dhaka, Bangladesh",
+                courses: "Course For Rover Mate, Air Scout Advance Course, Safe from Harm",
+                photo: ""
+            },
+            {
+                id: "RVR-03", batch: "19th Batch", rank: "Senior Rover Mate (Secretary)",
+                name: "Jaowadul Islam", father: "Md. Islam Uddin", mother: "Mrs. Jahanara Begum",
+                studentId: "231-15-1488", dept: "SWE", phone: "01590030988",
+                nid: "2003891234567", gmail: "diuarsg.srm@gmail.com", blood: "A+",
+                present: "Daffodil Smart City, Birulia, Ashulia, Savar, Dhaka",
+                permanent: "Cumilla, Bangladesh",
+                courses: "Course For Rover Mate, Aero Pioneering Course",
+                photo: ""
+            },
+            {
+                id: "RVR-04", batch: "20th Batch", rank: "Rover Mate",
+                name: "Mahamudul Hasan Biplob", father: "Md. Hasan Ali", mother: "Mrs. Mahmuda Khatun",
+                studentId: "232-29-1120", dept: "BTHM", phone: "01721994526",
+                nid: "2004123456789", gmail: "diuarsg.srm@gmail.com", blood: "B+",
+                present: "Daffodil Smart City, Ashulia, Savar, Dhaka",
+                permanent: "Bogura, Bangladesh",
+                courses: "Course For Rover Mate, Skill Development Course",
+                photo: ""
+            },
+            {
+                id: "RVR-05", batch: "20th Batch", rank: "Rover Mate",
+                name: "AB Siddiq", father: "Md. Abu Bakkar", mother: "Mrs. Siddika Begum",
+                studentId: "232-15-1195", dept: "CSE", phone: "01590030988",
+                nid: "2004567891234", gmail: "diuarsg.srm@gmail.com", blood: "AB+",
+                present: "Daffodil Smart City, Savar, Dhaka",
+                permanent: "Gazipur, Bangladesh",
+                courses: "Course For Rover Mate, Media & Documentation Lead",
+                photo: ""
+            }
+        ];
+
+        let roversList = JSON.parse(localStorage.getItem('diuarsg_rovers') || 'null') || DEFAULT_ROVERS;
+        let selectedBatch = 'ALL';
+
+        const CREW_COUNCIL_DATA = {
+            present2026: [
+                { role: "Senior Rover Mate & President", name: "Nusrat Sadia Hossen Shuchi", wing: "Girl-in-Rover" },
+                { role: "Senior Rover Mate & Vice President", name: "Sabbir Ahommed", wing: "Rover Wing" },
+                { role: "Senior Rover Mate & Secretary", name: "Jaowadul Islam (Jawad Al Hasan)", wing: "Rover Wing" },
+                { role: "Senior Rover Mate", name: "Rabea Hridi", wing: "Girl-in-Rover" },
+                { role: "Rover Mate (Admin & Enrollment)", name: "Mahamudul Hasan Biplob", wing: "Rover Wing" },
+                { role: "Rover Mate (Media & Archive)", name: "AB Siddiq", wing: "Rover Wing" },
+                { role: "Rover Mate (Patrol Leader)", name: "Kawsar Ohid Biplob, Deowan Morsalin, Md. Mushfiqul Islam Ruhit & Arif Raihan Rifat", wing: "Rover Wing" },
+                { role: "Rover Mate (Patrol & Girl-in-Rover)", name: "MD. Moniruzzaman, MD. Ali Emran, Jannatul Jinia, MST Riya & Mohona Rahman", wing: "Crew Council" }
+            ],
+            pastCouncils: [
+                { year: "2024–2025 Crew Council", highlight: "21st Investiture at RSTC Sylhet, BIMSTEC New Delhi representation & 130 Rover Record Books submitted at BAF Kurmitola." },
+                { year: "2022–2023 Crew Council", highlight: "Unit expansion at Daffodil Smart City (DSC) & Air Scout pioneering training." },
+                { year: "2018–2021 Founding Councils", highlight: "Founding leadership under Dhaka District Air Region." }
+            ]
+        };
+
+        const RSL_AND_PRESIDENTS = [
+            { title: "Group President", name: "Prof. Dr. M. Lutfar Rahman", designation: "Patron, Daffodil International University" },
+            { title: "Rover Scout Leader (RSL)", name: "Farhana Rahman (PRS)", designation: "Senior Assistant Director, Office of the Registrar, DIU" },
+            { title: "Rover Scout Leader (RSL)", name: "Nazmul Hasan (PRS)", designation: "Administrative Officer, Office of the Vice Chancellor, DIU" }
+        ];
+
+        const PROGRAMMES_LIST = [
+            { type: "International", year: "2025", title: "BIMSTEC Conference 2025 (New Delhi, India)", desc: "Represented Bangladesh Scouts as Rover Scout Volunteer Representative." },
+            { type: "International", year: "2026", title: "Dutch Royal Family Campus Visit Protocol", desc: "100-member DIUARSG VIP protocol deployment at Daffodil Smart City (17 Nov 2026)." },
+            { type: "International", year: "2026", title: "UAE Embassy Seminar on Women Empowerment", desc: "70-member volunteer team deployment for the seminar attended by the UAE Ambassador." },
+            { type: "National", year: "2026", title: "22nd Investiture Camp & 14th Air Basic Course", desc: "National Scout Training Center (NSTC), Mouchak, Gazipur (05–10 Nov 2026)." },
+            { type: "National", year: "2026", title: "DIUARSG 1st Adventure Camp 2026", desc: "Bandarban, Rangamati, Khagrachori & Cox's Bazar." }
+        ];
+
+        const ACHIEVEMENTS_LIST = [
+            { title: "IAUP Semi-Annual Meeting 2026 Appreciation", detail: "Certificate of Appreciation for 25 Rover volunteers at Daffodil Auditorium (Dec 2026)." },
+            { title: "130 Rover Record Books Certified", detail: "Submitted 130 unit record books to Bangladesh Scouts, Dhaka District Air at BAF Kurmitola." },
+            { title: "3-Month SDG & Dengue Prevention Campaign", detail: "Weekly Saturday clean-up drives across DSC, Khagan, Akran, Model Town, Charabag & Dattapara." }
+        ];
+
+        const DEFAULT_GALLERY = [
+            {
+                year: "2026",
+                events: [
+                    {
+                        name: "22nd Investiture Camp (NSTC Mouchak)",
+                        date: "05–10 November 2026",
+                        location: "NSTC, Mouchak, Gazipur",
+                        photos: [
+                            { title: "22nd Investiture Camp & Flag Parade", color: "#0F172A" },
+                            { title: "14th Air Scout Basic Course Patrols", color: "#1E3A8A" }
+                        ]
+                    },
+                    {
+                        name: "Dutch Royal Visit VIP Protocol",
+                        date: "17 November 2026",
+                        location: "Daffodil Smart City, Ashulia",
+                        photos: [
+                            { title: "100-Member DIUARSG Protocol Team", color: "#0284C7" }
+                        ]
+                    }
+                ]
+            },
+            {
+                year: "2025",
+                events: [
+                    {
+                        name: "BIMSTEC Conference 2025 (New Delhi)",
+                        date: "2025",
+                        location: "New Delhi, India",
+                        photos: [{ title: "Bangladesh Scouts Youth Delegation", color: "#1E40AF" }]
+                    }
+                ]
+            },
+            {
+                year: "2024",
+                events: [
+                    {
+                        name: "Aero Pioneering & Air Skill Course 2024",
+                        date: "2024",
+                        location: "BAF Kurmitola & DSC",
+                        photos: [{ title: "Aviation & Pioneering Training", color: "#0F172A" }]
+                    }
+                ]
+            },
+            {
+                year: "Founding Era",
+                events: [
+                    {
+                        name: "DIUARSG Charter & Early Investitures",
+                        date: "2015–2023",
+                        location: "Daffodil International University",
+                        photos: [{ title: "Charter & Early Investiture Records", color: "#1E3A8A" }]
+                    }
+                ]
+            }
+        ];
+
+        let galleryData = JSON.parse(localStorage.getItem('diuarsg_gallery') || 'null') || DEFAULT_GALLERY;
+        let activeGalYear = "2026", activeGalEventIdx = 0;
+
+        const DEFAULT_NOTICES = [
+            { id: 1, tag: "URGENT", date: "14 Dec 2026", title: "1st Adventure Camp 2026 — Registration Deadline 25 Dec", body: "Report to Food Court 2nd Floor, Room:- 201, DSC. Contact: Sabbir Ahommed (01721994526)." },
+            { id: 2, tag: "CAMP", date: "08 Dec 2026", title: "14th Air Basic Course Certificate Distribution", body: "Male Rovers who completed the 14th Air Scout Basic Course at NSTC Mouchak can collect certificates from Room 201, Food Court 2nd Floor." }
+        ];
+
+        let noticesData = JSON.parse(localStorage.getItem('diuarsg_notices') || 'null') || DEFAULT_NOTICES;
+
+        function navigateTo(viewId) {
+            if (viewId === 'admin' && !isAdminLoggedIn) {
+                openModal('adminLoginModal');
+                return;
+            }
+            document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
+            const target = document.getElementById('view-' + viewId);
+            if (target) target.classList.add('active');
+            document.querySelectorAll('.bnav-item').forEach(btn => btn.classList.remove('active'));
+            const bnav = document.getElementById('bnav-' + viewId);
+            if (bnav) bnav.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleDrawer(open) {
+            document.getElementById('sideDrawer').classList.toggle('open', open);
+            document.getElementById('drawerBackdrop').classList.toggle('open', open);
+        }
+
+        function drawerNav(viewId) { toggleDrawer(false); navigateTo(viewId); }
+        function openModal(id) { document.getElementById(id).classList.add('open'); }
+        function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+        function showToast(msg) {
+            const el = document.getElementById('toastBanner');
+            el.textContent = msg;
+            el.classList.add('show');
+            setTimeout(() => el.classList.remove('show'), 2500);
+        }
+
+        /* Live Clock & Calendar */
+        let calYear = 2026, calMonth = 11;
+        const SPECIAL_EVENTS = {
+            "2026-11-3": "IAUP Semi-Annual Meeting Thanksgiving Night at Daffodil Auditorium",
+            "2026-11-12": "Final Saturday SDG & Dengue Prevention Clean-Up Drive",
+            "2026-11-14": "DIUARSG App Update & Weekly Crew Coordination at Room 201",
+            "2026-11-23": "Cox's Bazar Expedition & Adventure Camp Departure Window",
+            "2026-11-25": "1st Adventure Camp Registration Deadline",
+            "2027-0-7": "DIU 14th Convocation Rover Volunteer Deployment"
+        };
+
+        function updateLiveClock() {
+            const now = new Date();
+            document.getElementById('liveClockTime').textContent = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            document.getElementById('liveClockDate').textContent = now.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+        }
+
+        function renderCalendar() {
+            const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+            document.getElementById('calMonthTitle').textContent = `${monthNames[calMonth]} ${calYear}`;
+            const firstDay = new Date(calYear, calMonth, 1).getDay();
+            const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+            const today = new Date();
+            const grid = document.getElementById('calDaysGrid');
+            grid.innerHTML = '';
+
+            for (let i = 0; i < firstDay; i++) grid.innerHTML += `<div></div>`;
+            for (let d = 1; d <= daysInMonth; d++) {
+                const dateObj = new Date(calYear, calMonth, d);
+                const key = `${calYear}-${calMonth}-${d}`;
+                const isSat = dateObj.getDay() === 6;
+                const isToday = today.getFullYear() === calYear && today.getMonth() === calMonth && today.getDate() === d;
+                const hasEvent = Boolean(SPECIAL_EVENTS[key]) || isSat;
+                const cls = ['cal-day'];
+                if (isToday) cls.push('today');
+                else if (hasEvent) cls.push('event-day');
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = cls.join(' ');
+                btn.textContent = d;
+                btn.onclick = () => {
+                    const note = SPECIAL_EVENTS[key] || (isSat ? "Saturday Weekly Unit Parade / Clean-Up Drive (Room 201, Food Court 2F)" : "Regular Unit Day — Room 201, Food Court 2F, DSC.");
+                    document.getElementById('calEventInfo').innerHTML = `<strong>${d} ${monthNames[calMonth]} ${calYear}:</strong> ${note}`;
+                };
+                grid.appendChild(btn);
+            }
+        }
+
+        function changeCalMonth(delta) {
+            calMonth += delta;
+            if (calMonth < 0) { calMonth = 11; calYear--; }
+            if (calMonth > 11) { calMonth = 0; calYear++; }
+            renderCalendar();
+        }
+
+        /* Batch-wise Rovers */
+        function renderBatchPills() {
+            const batches = ['ALL', ...new Set(roversList.map(r => r.batch))];
+            document.getElementById('batchFilterPills').innerHTML = batches.map(b =>
+                `<button type="button" class="filter-pill ${selectedBatch === b ? 'active' : ''}" onclick="selectBatch('${b}')">${b === 'ALL' ? 'All Batches' : b}</button>`
+            ).join('');
+        }
+
+        function selectBatch(b) { selectedBatch = b; renderBatchPills(); renderRovers(); }
+
+        function renderRovers() {
+            const q = (document.getElementById('roverSearchInput')?.value || '').toLowerCase();
+            const blood = document.getElementById('bloodFilterSelect')?.value || 'ALL';
+            const filtered = roversList.filter(r => {
+                const okBatch = selectedBatch === 'ALL' || r.batch === selectedBatch;
+                const okBlood = blood === 'ALL' || r.blood === blood;
+                const okQ = !q || [r.name, r.studentId, r.dept, r.rank, r.batch].some(v => (v || '').toLowerCase().includes(q));
+                return okBatch && okBlood && okQ;
+            });
+
+            const grid = document.getElementById('roverCardsGrid');
+            if (!filtered.length) {
+                grid.innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center;color:var(--text-soft);">No matching Rover found.</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(r => `
+                <div class="card" onclick="openRoverModal('${r.id}')" style="cursor:pointer;display:flex;gap:12px;align-items:center;">
+                    <div style="width:54px;height:54px;border-radius:9px;background:var(--navy-800);color:#FDE68A;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;flex-shrink:0;overflow:hidden;">
+                        ${r.photo ? `<img src="${r.photo}" alt="${r.name}" style="width:100%;height:100%;object-fit:cover;">` : r.name.charAt(0)}
+                    </div>
+                    <div style="min-width:0;flex:1;">
+                        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                            <span class="badge badge-blue">${r.batch}</span>
+                            <span class="badge badge-rose">${r.blood}</span>
+                        </div>
+                        <div style="font-weight:800;font-size:14px;margin-top:3px;">${r.name}</div>
+                        <div style="font-size:11.5px;color:var(--text-muted);">${r.rank} • ${r.dept}</div>
+                        <div style="font-size:11px;color:var(--text-soft);">ID: ${r.studentId} • ${r.phone}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openRoverModal(id) {
+            const r = roversList.find(x => x.id === id);
+            if (!r) return;
+            document.getElementById('roverProfileBody').innerHTML = `
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                    <h3 style="font-size:15px;font-weight:800;">Rover Profile</h3>
+                    <button class="btn btn-outline" style="padding:3px 9px;" onclick="closeModal('roverProfileModal')">✕</button>
+                </div>
+                <div style="display:flex;gap:12px;align-items:center;margin-bottom:12px;">
+                    <div style="width:62px;height:62px;border-radius:10px;background:var(--navy-800);color:#FDE68A;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;overflow:hidden;">
+                        ${r.photo ? `<img src="${r.photo}" alt="${r.name}" style="width:100%;height:100%;object-fit:cover;">` : r.name.charAt(0)}
+                    </div>
+                    <div>
+                        <div style="font-weight:800;font-size:15.5px;">${r.name}</div>
+                        <div style="font-size:12px;color:var(--text-muted);">${r.rank} • ${r.batch}</div>
+                        <span class="badge badge-rose">Blood: ${r.blood}</span>
+                    </div>
+                </div>
+                <div style="font-size:12px;display:flex;flex-direction:column;gap:5px;background:var(--bg-subtle);padding:11px;border-radius:9px;">
+                    <div><strong>Student ID:</strong> ${r.studentId} (${r.dept})</div>
+                    <div><strong>Father's Name:</strong> ${r.father}</div>
+                    <div><strong>Mother's Name:</strong> ${r.mother}</div>
+                    <div><strong>Contact:</strong> ${r.phone}</div>
+                    <div><strong>Gmail:</strong> ${r.gmail}</div>
+                    <div><strong>NID:</strong> ${r.nid}</div>
+                    <div><strong>Present Address:</strong> ${r.present}</div>
+                    <div><strong>Permanent Address:</strong> ${r.permanent}</div>
+                    <div><strong>Courses:</strong> ${r.courses}</div>
+                </div>
+            `;
+            openModal('roverProfileModal');
+        }
+
+        function saveNewRover(e) {
+            e.preventDefault();
+            if (!isAdminLoggedIn) return;
+            const addItem = (photoData) => {
+                roversList.unshift({
+                    id: 'RVR-' + Date.now(),
+                    name: document.getElementById('nrName').value.trim(),
+                    batch: document.getElementById('nrBatch').value.trim(),
+                    rank: document.getElementById('nrRank').value.trim(),
+                    studentId: document.getElementById('nrId').value.trim(),
+                    dept: document.getElementById('nrDept').value.trim(),
+                    father: document.getElementById('nrFather').value.trim(),
+                    mother: document.getElementById('nrMother').value.trim(),
+                    phone: document.getElementById('nrPhone').value.trim(),
+                    blood: document.getElementById('nrBlood').value,
+                    gmail: document.getElementById('nrGmail').value.trim(),
+                    nid: document.getElementById('nrNid').value.trim(),
+                    present: document.getElementById('nrPresent').value.trim(),
+                    permanent: document.getElementById('nrPermanent').value.trim(),
+                    courses: "DIUARSG Active Member",
+                    photo: photoData || ""
+                });
+                localStorage.setItem('diuarsg_rovers', JSON.stringify(roversList));
+                renderBatchPills();
+                renderRovers();
+                renderAdminSubmissionsVault();
+                closeModal('addRoverModal');
+                e.target.reset();
+                showToast('Rover added');
+            };
+            const file = document.getElementById('nrPhotoFile').files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = ev => addItem(ev.target.result);
+                reader.readAsDataURL(file);
+            } else addItem("");
+        }
+
+        /* Leadership */
+        function switchLeaderTab(tab, btn) {
+            document.querySelectorAll('#leaderSubTabs .filter-pill').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            const box = document.getElementById('leadershipContainer');
+
+            if (tab === 'crew') {
+                box.innerHTML = `
+                    <div class="card">
+                        <h3 style="font-size:15px;font-weight:800;margin-bottom:10px;">Present Crew Council (2026)</h3>
+                        <div class="grid-2 grid-2-mobile-1">
+                            ${CREW_COUNCIL_DATA.present2026.map(m => `
+                                <div class="card" style="padding:11px;background:var(--bg-subtle);">
+                                    <span class="badge badge-blue">${m.wing}</span>
+                                    <div style="font-weight:800;font-size:13.5px;margin-top:4px;">${m.name}</div>
+                                    <div style="font-size:11.5px;color:var(--text-muted);">${m.role}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3 style="font-size:15px;font-weight:800;margin-bottom:10px;">Past Crew Councils</h3>
+                        <div style="display:flex;flex-direction:column;gap:8px;">
+                            ${CREW_COUNCIL_DATA.pastCouncils.map(p => `
+                                <div class="card" style="padding:11px;background:var(--bg-subtle);">
+                                    <div style="font-weight:800;font-size:13px;color:var(--accent-blue);">${p.year}</div>
+                                    <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">${p.highlight}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            } else if (tab === 'rsl') {
+                box.innerHTML = `<div class="card"><h3 style="font-size:15px;font-weight:800;margin-bottom:10px;">Group President & Rover Scout Leaders (RSL)</h3>
+                    <div class="grid-3 grid-2-mobile-1">
+                        ${RSL_AND_PRESIDENTS.map(p => `
+                            <div class="card" style="background:var(--bg-subtle);">
+                                <span class="badge badge-amber">${p.title}</span>
+                                <div style="font-weight:800;font-size:14px;margin-top:5px;">${p.name}</div>
+                                <div style="font-size:11.5px;color:var(--text-muted);margin-top:3px;">${p.designation}</div>
+                            </div>
+                        `).join('')}
+                    </div></div>`;
+            } else if (tab === 'programmes') {
+                box.innerHTML = `<div class="card"><h3 style="font-size:15px;font-weight:800;margin-bottom:10px;">International & National Programmes</h3>
+                    <div style="display:flex;flex-direction:column;gap:8px;">
+                        ${PROGRAMMES_LIST.map(pr => `
+                            <div class="card" style="background:var(--bg-subtle);">
+                                <span class="badge ${pr.type === 'International' ? 'badge-blue' : 'badge-emerald'}">${pr.type} • ${pr.year}</span>
+                                <div style="font-weight:800;font-size:13.5px;margin-top:4px;">${pr.title}</div>
+                                <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">${pr.desc}</div>
+                            </div>
+                        `).join('')}
+                    </div></div>`;
+            } else {
+                box.innerHTML = `<div class="card"><h3 style="font-size:15px;font-weight:800;margin-bottom:10px;">Rover Achievements & Recognition</h3>
+                    <div style="display:flex;flex-direction:column;gap:8px;">
+                        ${ACHIEVEMENTS_LIST.map(a => `
+                            <div class="card" style="background:var(--bg-subtle);">
+                                <div style="font-weight:800;font-size:13.5px;">🏅 ${a.title}</div>
+                                <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">${a.detail}</div>
+                            </div>
+                        `).join('')}
+                    </div></div>`;
+            }
+        }
+
+        /* Year & Event Gallery */
+        function renderGallery() {
+            document.getElementById('galleryYearPills').innerHTML = galleryData.map(y =>
+                `<button type="button" class="filter-pill ${activeGalYear === y.year ? 'active' : ''}" onclick="selectGalYear('${y.year}')">${y.year}</button>`
+            ).join('');
+            const yearObj = galleryData.find(y => y.year === activeGalYear) || galleryData[0];
+            if (!yearObj) return;
+            if (activeGalEventIdx >= yearObj.events.length) activeGalEventIdx = 0;
+
+            document.getElementById('galleryEventPills').innerHTML = yearObj.events.map((ev, idx) =>
+                `<button type="button" class="filter-pill ${activeGalEventIdx === idx ? 'active' : ''}" onclick="selectGalEvent(${idx})">${ev.name}</button>`
+            ).join('');
+
+            const ev = yearObj.events[activeGalEventIdx];
+            document.getElementById('galleryDisplayArea').innerHTML = `
+                <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:12px;">
+                    <div>
+                        <span class="badge badge-amber">${yearObj.year}</span>
+                        <h3 style="font-size:15px;font-weight:800;margin-top:3px;">${ev.name}</h3>
+                    </div>
+                    <div style="font-size:11.5px;color:var(--text-muted);font-weight:700;">📍 ${ev.location} • 🗓️ ${ev.date}</div>
+                </div>
+                <div class="grid-2 grid-2-mobile-1">
+                    ${ev.photos.map(ph => `
+                        <div class="card" style="padding:0;overflow:hidden;">
+                            <div style="height:150px;background:${ph.color || '#0F172A'};display:flex;align-items:center;justify-content:center;color:#FFFFFF;font-weight:800;font-size:13px;padding:12px;text-align:center;">
+                                ${ph.src ? `<img src="${ph.src}" alt="${ph.title}" style="width:100%;height:100%;object-fit:cover;">` : `DIUARSG • ${ph.title}`}
+                            </div>
+                            <div style="padding:10px;font-size:12px;font-weight:700;">${ph.title}</div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function selectGalYear(yr) { activeGalYear = yr; activeGalEventIdx = 0; renderGallery(); }
+        function selectGalEvent(idx) { activeGalEventIdx = idx; renderGallery(); }
+
+        function saveGalleryPhoto(e) {
+            e.preventDefault();
+            if (!isAdminLoggedIn) return;
+            const yr = document.getElementById('gpYear').value;
+            const evName = document.getElementById('gpEventName').value.trim();
+            const cap = document.getElementById('gpCaption').value.trim();
+            const file = document.getElementById('gpFile').files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = ev => {
+                let yearObj = galleryData.find(y => y.year === yr);
+                if (!yearObj) { yearObj = { year: yr, events: [] }; galleryData.unshift(yearObj); }
+                let eventObj = yearObj.events.find(x => x.name.toLowerCase() === evName.toLowerCase());
+                if (!eventObj) {
+                    eventObj = { name: evName, date: new Date().toLocaleDateString(), location: "Daffodil Smart City (DSC)", photos: [] };
+                    yearObj.events.unshift(eventObj);
+                }
+                eventObj.photos.unshift({ title: cap, src: ev.target.result });
+                localStorage.setItem('diuarsg_gallery', JSON.stringify(galleryData));
+                activeGalYear = yr;
+                activeGalEventIdx = 0;
+                renderGallery();
+                closeModal('uploadPhotoModal');
+                e.target.reset();
+                showToast('Photo added');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        /* Notices */
+        function renderNotices() {
+            document.getElementById('noticesListContainer').innerHTML = noticesData.map(n => `
+                <div class="card">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                        <span class="badge ${n.tag === 'URGENT' ? 'badge-rose' : 'badge-blue'}">${n.tag}</span>
+                        <span style="font-size:11px;color:var(--text-soft);font-weight:700;">${n.date}</span>
+                    </div>
+                    <h3 style="font-size:14.5px;font-weight:800;margin-top:6px;">${n.title}</h3>
+                    <p style="font-size:12.5px;color:var(--text-muted);margin-top:4px;">${n.body}</p>
+                </div>
+            `).join('');
+        }
+
+        function saveNewNotice(e) {
+            e.preventDefault();
+            if (!isAdminLoggedIn) return;
+            noticesData.unshift({
+                id: Date.now(),
+                title: document.getElementById('ntTitle').value.trim(),
+                tag: document.getElementById('ntTag').value,
+                date: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }),
+                body: document.getElementById('ntBody').value.trim()
+            });
+            localStorage.setItem('diuarsg_notices', JSON.stringify(noticesData));
+            renderNotices();
+            closeModal('postNoticeModal');
+            e.target.reset();
+            showToast('Notice published');
+        }
+
+        /* Direct Message */
+        function sendDirectMessage(e) {
+            e.preventDefault();
+            const sender = document.getElementById('msgSenderName').value.trim();
+            const ch = document.getElementById('msgChannel').value;
+            const body = document.getElementById('msgBodyText').value.trim();
+            const full = `From: ${sender}\n\n${body}`;
+
+            if (ch === 'email') {
+                window.location.href = `mailto:diuarsg.srm@gmail.com?subject=${encodeURIComponent('DIUARSG Message — ' + sender)}&body=${encodeURIComponent(full)}`;
+            } else if (ch === 'whatsapp') {
+                window.open(`https://wa.me/8801721994526?text=${encodeURIComponent(full)}`, '_blank');
+            } else {
+                window.location.href = `sms:+8801721994526?body=${encodeURIComponent(full)}`;
+            }
+            showToast('Opening ' + ch.toUpperCase());
+        }
+
+        function downloadManifestFile() {
+            const manifestObj = {
+                name: "DIUARSG — Daffodil International University Air Rover Scout Group",
+                short_name: "DIUARSG",
+                start_url: "./index.html",
+                display: "standalone",
+                background_color: "#0F172A",
+                theme_color: "#0F172A",
+                icons: [{ src: customLogoDataUrl, sizes: "512x512", type: "image/jpeg" }]
+            };
+            const blob = new Blob([JSON.stringify(manifestObj, null, 2)], { type: 'application/json' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'manifest.json';
+            a.click();
+            showToast('Downloaded manifest.json');
+        }
+
+        /* Init */
+        document.addEventListener('DOMContentLoaded', () => {
+            setThemeMode(localStorage.getItem('diuarsg_theme') || 'light');
+            renderAllLogos();
+            applyRoleMode();
+            updateLiveClock();
+            setInterval(updateLiveClock, 1000);
+            renderCalendar();
+            renderBatchPills();
+            renderRovers();
+            switchLeaderTab('crew', document.querySelector('#leaderSubTabs .filter-pill'));
+            renderGallery();
+            renderNotices();
+        });
+    </script>
+</body>
+</html>
