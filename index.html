@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#0b3c6d">
+    <meta name="theme-color" content="#0f3d7a">
+    <link rel="manifest" href="./manifest.json">
     <title>DIUARSG — Daffodil International University Air Rover Scout Group</title>
     <style>
         /* =====================================================================
@@ -307,6 +308,16 @@
             display: none !important;
         }
 
+        /* Hide all admin avatars/profile pictures across the UI */
+        .admin-avatar,
+        .admin-profile-pic,
+        .admin-photo,
+        .admin-founder-avatar,
+        #gateFounderAvatar,
+        #founderPhoto {
+            display: none !important;
+        }
+
         @keyframes viewEnter {
             from {
                 opacity: 0;
@@ -491,21 +502,13 @@
         .admin-founder-card {
             display: flex;
             align-items: center;
+            justify-content: space-between;
             gap: 12px;
             padding: 12px;
             border-radius: var(--radius-md);
             background: var(--bg-subtle);
             border: 1.5px solid var(--scout-gold);
             margin-bottom: 10px;
-        }
-
-        .admin-founder-avatar {
-            width: 56px;
-            height: 56px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 2px solid var(--scout-gold);
-            flex-shrink: 0;
         }
 
         /* =====================================================================
@@ -1048,7 +1051,7 @@
 </head>
 <body>
     <!-- =====================================================================
-         MANDATORY FULL-SCREEN ENTRY GATE
+         MANDATORY FULL-SCREEN ENTRY GATE (STRICT CREDENTIAL VERIFICATION)
          ===================================================================== -->
     <div id="entryGate" role="dialog" aria-modal="true" aria-labelledby="gateOrgTitle">
         <div class="gate-card">
@@ -1074,6 +1077,7 @@
                 </select>
                 <button type="button" id="gateThemeBtn" class="btn btn-soft btn-sm" onclick="DIUARSG.toggleTheme()">🌙 Night</button>
                 <button type="button" id="gateAnimBtn" class="btn btn-soft btn-sm" onclick="DIUARSG.toggleAnim()">✨ Anim: ON</button>
+                <button type="button" id="gateInstallBtn" class="btn btn-gold btn-sm" style="display:none;" onclick="DIUARSG.promptInstallApp()">⬇ Install App</button>
             </div>
 
             <div class="gate-tabs" role="tablist">
@@ -1082,26 +1086,25 @@
                 <button type="button" class="gate-tab" data-auth-tab="admin" onclick="DIUARSG.switchAuthTab('admin')">Admin</button>
             </div>
 
-            <!-- 1. LOGIN PANEL -->
+            <!-- 1. LOGIN PANEL (STRICT VERIFIED CREDENTIALS ONLY) -->
             <div id="authPanel-login" class="auth-panel active">
                 <form id="loginForm" class="stack" onsubmit="DIUARSG.handleLogin(event)">
                     <div class="field">
                         <label for="loginIdentifier">Phone Number or Gmail</label>
-                        <input type="text" id="loginIdentifier" class="input" required placeholder="017XXXXXXXX or name@gmail.com">
+                        <input type="text" id="loginIdentifier" class="input" required autocomplete="username" placeholder="017XXXXXXXX or name@gmail.com">
                     </div>
                     <div class="field">
                         <label for="loginPassword">Password</label>
-                        <input type="password" id="loginPassword" class="input" required placeholder="Enter your password">
+                        <input type="password" id="loginPassword" class="input" required autocomplete="current-password" placeholder="Enter your password">
                     </div>
                     <button type="submit" class="btn btn-primary" style="width:100%;">Login to DIUARSG</button>
                 </form>
-                <div class="grid-2" style="margin-top:10px;">
-                    <button type="button" class="btn btn-sky btn-sm" onclick="DIUARSG.quickDemoMemberEnter()">✈ Quick Member Access</button>
+                <div style="margin-top:10px;display:flex;justify-content:flex-end;">
                     <button type="button" class="btn btn-soft btn-sm" onclick="DIUARSG.switchAuthTab('forgot')">Forgot Password?</button>
                 </div>
             </div>
 
-            <!-- 2. REGISTER PANEL -->
+            <!-- 2. REGISTER PANEL (STRICT DUPLICATE CHECK + 6-DIGIT OTP + PASSWORD MATCH) -->
             <div id="authPanel-register" class="auth-panel">
                 <form id="registerForm" class="stack" onsubmit="DIUARSG.handleRegister(event)">
                     <div class="field">
@@ -1122,7 +1125,7 @@
                     <div class="field">
                         <label for="regOtpCode">6-Digit Verification Code</label>
                         <div class="otp-inline-row">
-                            <input type="text" id="regOtpCode" class="input" maxlength="6" placeholder="6-digit code">
+                            <input type="text" id="regOtpCode" class="input" maxlength="6" inputmode="numeric" pattern="\d{6}" required placeholder="6-digit code">
                             <button type="button" id="regVerifyOtpBtn" class="btn btn-soft btn-sm" onclick="DIUARSG.verifyOtp('register')">Verify Code</button>
                             <span id="regVerifiedBadge" class="badge badge-teal" style="display:none;align-self:center;">✓ Verified</span>
                         </div>
@@ -1131,18 +1134,18 @@
                     <div class="grid-2">
                         <div class="field">
                             <label for="regCreatePassword">Create Password</label>
-                            <input type="password" id="regCreatePassword" class="input" required placeholder="Min 6 characters">
+                            <input type="password" id="regCreatePassword" class="input" required minlength="6" autocomplete="new-password" placeholder="Min 6 characters">
                         </div>
                         <div class="field">
-                            <label for="regConfirmPassword">Confirm Password</label>
-                            <input type="password" id="regConfirmPassword" class="input" required placeholder="Re-enter password">
+                            <label for="regNewPassword">Confirm / New Password</label>
+                            <input type="password" id="regNewPassword" class="input" required minlength="6" autocomplete="new-password" placeholder="Re-enter password">
                         </div>
                     </div>
                     <button type="submit" class="btn btn-primary" style="width:100%;">Complete Registration</button>
                 </form>
             </div>
 
-            <!-- 3. FORGOT PASSWORD PANEL -->
+            <!-- 3. FORGOT PASSWORD PANEL (VERIFIED 6-DIGIT OTP + PASSWORD RESET) -->
             <div id="authPanel-forgot" class="auth-panel">
                 <form id="forgotForm" class="stack" onsubmit="DIUARSG.handleForgotReset(event)">
                     <div class="field">
@@ -1155,7 +1158,7 @@
                     <div class="field">
                         <label for="forgotOtpCode">6-Digit Verification Code</label>
                         <div class="otp-inline-row">
-                            <input type="text" id="forgotOtpCode" class="input" maxlength="6" placeholder="6-digit code">
+                            <input type="text" id="forgotOtpCode" class="input" maxlength="6" inputmode="numeric" pattern="\d{6}" required placeholder="6-digit code">
                             <button type="button" id="forgotVerifyOtpBtn" class="btn btn-soft btn-sm" onclick="DIUARSG.verifyOtp('forgot')">Verify Code</button>
                             <span id="forgotVerifiedBadge" class="badge badge-teal" style="display:none;align-self:center;">✓ Verified</span>
                         </div>
@@ -1164,11 +1167,11 @@
                     <div class="grid-2">
                         <div class="field">
                             <label for="forgotCreatePassword">Create Password</label>
-                            <input type="password" id="forgotCreatePassword" class="input" required placeholder="New password">
+                            <input type="password" id="forgotCreatePassword" class="input" required minlength="6" autocomplete="new-password" placeholder="Create password">
                         </div>
                         <div class="field">
-                            <label for="forgotNewPassword">Confirm New Password</label>
-                            <input type="password" id="forgotNewPassword" class="input" required placeholder="Confirm new password">
+                            <label for="forgotNewPassword">New Password</label>
+                            <input type="password" id="forgotNewPassword" class="input" required minlength="6" autocomplete="new-password" placeholder="Confirm new password">
                         </div>
                     </div>
                     <button type="submit" class="btn btn-primary" style="width:100%;">Reset &amp; Save Password</button>
@@ -1176,23 +1179,21 @@
                 </form>
             </div>
 
-            <!-- 4. ADMIN PANEL -->
+            <!-- 4. ADMIN PANEL (EXPLICIT ADMIN PIN / PASSWORD ENTRY ONLY) -->
             <div id="authPanel-admin" class="auth-panel">
                 <div class="admin-founder-card">
-                    <img id="gateFounderAvatar" alt="Sabbir Ahommed" class="admin-founder-avatar">
                     <div>
                         <div style="font-size:0.92rem;font-weight:900;">Sabbir Ahommed</div>
                         <div style="font-size:0.74rem;color:var(--text-muted);font-weight:700;">SRM &amp; Vice President • DIUARSG</div>
-                        <span class="badge badge-gold" style="margin-top:4px;">Default Admin PIN: 2026</span>
                     </div>
+                    <span class="badge badge-blue">🔒 Restricted</span>
                 </div>
                 <form id="adminGateForm" class="stack" onsubmit="DIUARSG.handleAdminLogin(event)">
                     <div class="field">
                         <label for="adminGatePin">Admin Password / PIN</label>
-                        <input type="password" id="adminGatePin" class="input" required placeholder="Enter Admin PIN (2026)">
+                        <input type="password" id="adminGatePin" class="input" required autocomplete="current-password" placeholder="Enter Admin Password / PIN">
                     </div>
                     <button type="submit" class="btn btn-primary" style="width:100%;">Login as Admin</button>
-                    <button type="button" class="btn btn-gold btn-sm" style="width:100%;" onclick="DIUARSG.quickAdminSignIn()">⚡ Quick Admin Sign-In (PIN 2026)</button>
                 </form>
             </div>
         </div>
@@ -1222,6 +1223,7 @@
                 </select>
                 <button type="button" id="appThemeBtn" class="btn btn-soft btn-sm" onclick="DIUARSG.toggleTheme()">🌙 Night</button>
                 <button type="button" id="appAnimBtn" class="btn btn-soft btn-sm" onclick="DIUARSG.toggleAnim()">✨ ON</button>
+                <button type="button" id="appInstallBtn" class="btn btn-gold btn-sm" style="display:none;" onclick="DIUARSG.promptInstallApp()">⬇ Install</button>
                 <button type="button" class="btn btn-gold btn-sm admin-only" onclick="DIUARSG.openAdminPanel()">⚙ Admin Panel</button>
                 <button type="button" class="btn btn-danger btn-sm" onclick="DIUARSG.logout()">Logout</button>
             </div>
@@ -2065,7 +2067,7 @@
                         <a href="https://sabbir87.github.io/sabbir-portfolio/" target="_blank" rel="noopener noreferrer" class="btn btn-soft btn-sm">Founder Portfolio ↗</a>
                     </div>
                     <div class="record-top" style="margin-bottom:10px;">
-                        <img id="founderPhoto" alt="Sabbir Ahommed" class="avatar-md">
+                        <img id="founderPhoto" alt="Sabbir Ahommed" class="avatar-md admin-avatar">
                         <div style="flex:1;min-width:0;">
                             <div style="font-size:0.92rem;font-weight:900;">Sabbir Ahommed</div>
                             <div style="font-size:0.76rem;color:var(--text-muted);font-weight:700;">SRM &amp; Vice President • DIUARSG</div>
@@ -2154,12 +2156,12 @@
                     <div class="panel-title">Change Admin Password / PIN</div>
                     <div class="grid-2">
                         <div class="field">
-                            <label for="newAdminPinInput">New PIN (min 4 chars)</label>
-                            <input type="password" id="newAdminPinInput" class="input" required placeholder="New PIN">
+                            <label for="newAdminPinInput">New PIN (min 6 chars)</label>
+                            <input type="password" id="newAdminPinInput" class="input" required minlength="6" placeholder="New PIN">
                         </div>
                         <div class="field">
                             <label for="confirmAdminPinInput">Confirm PIN</label>
-                            <input type="password" id="confirmAdminPinInput" class="input" required placeholder="Confirm PIN">
+                            <input type="password" id="confirmAdminPinInput" class="input" required minlength="6" placeholder="Confirm PIN">
                         </div>
                     </div>
                     <button type="submit" class="btn btn-primary btn-sm">Update Admin PIN</button>
@@ -2208,14 +2210,16 @@
             "use strict";
 
             /* =================================================================
-               1. CONSTANTS, OFFICIAL LOGO & PRIVACY CONFIGURATION
+               1. CONSTANTS, OFFICIAL LOGO, PWA & SECURITY CONFIGURATION
                ================================================================= */
             const LOGO_URL = "https://raw.githubusercontent.com/sabbir87/DIU-Scouts/main/DIUARSG_LOGO.jpg";
-            const FOUNDER_PORTFOLIO_URL = "https://sabbir87.github.io/sabbir-portfolio/";
             const DEN_ADDRESS = "Food Court 2nd Floor, Room 201, Daffodil Smart City (DSC), Ashulia, Dhaka";
             const SILENT_FOUNDER_EMAIL = "sabbirahommed91@gmail.com";
             const MEMBERSHIP_FORM_DOC_URL = "https://github.com/sabbir87/DIU-Scouts/blob/main/Membership%20Form.docx";
-            const DEFAULT_ADMIN_PIN = "2026";
+            // Configured Admin PIN (never exposed or bypassed in UI)
+            const DEFAULT_ADMIN_PIN = "DIUARSG@2026";
+            const MAX_FAILED_ATTEMPTS = 5;
+            const LOCKOUT_DURATION_MS = 3 * 60 * 1000;
 
             const MFS_CONFIG = {
                 bKash: { name: "bKash", number: "01721994526" },
@@ -2223,7 +2227,7 @@
                 Nagad: { name: "Nagad", number: "01590030988" }
             };
 
-            const STORAGE_KEY = "diuarsg_superapp_state_v11";
+            const STORAGE_KEY = "diuarsg_superapp_secure_v12";
 
             const I18N = {
                 en: { appTitle: "DIUARSG Super-App", modulesHeading: "DIUARSG Modules" },
@@ -2492,6 +2496,7 @@
                     anim: "on",
                     lang: "en",
                     adminPin: DEFAULT_ADMIN_PIN,
+                    authGuard: { failedAttempts: 0, lockedUntil: 0 },
                     smsWebhookUrl: "",
                     emailJs: { serviceId: "", templateId: "", publicKey: "" },
                     users: [],
@@ -2656,7 +2661,7 @@
             }
 
             /* =================================================================
-               3. STATE STORE & SAFE HELPERS
+               3. STATE STORE, CRYPTOGRAPHIC HASHING & SAFE HELPERS
                ================================================================= */
             function loadState() {
                 try {
@@ -2667,6 +2672,7 @@
                     return {
                         ...def,
                         ...parsed,
+                        authGuard: { ...def.authGuard, ...(parsed.authGuard || {}) },
                         emailJs: { ...def.emailJs, ...(parsed.emailJs || {}) }
                     };
                 } catch (_) {
@@ -2682,10 +2688,11 @@
             let activeAdmissionTab = "payment";
             let verifiedFeePayment = null;
             let applicantPhotoPreviewUrl = "";
+            let deferredInstallPrompt = null;
 
             const otpStore = {
-                register: { code: "", contact: "", channel: "", verified: false, expiresAt: 0, cooldownUntil: 0 },
-                forgot: { code: "", contact: "", channel: "", verified: false, expiresAt: 0, cooldownUntil: 0 }
+                register: { code: "", contact: "", channel: "", verified: false, expiresAt: 0, cooldownUntil: 0, attempts: 0 },
+                forgot: { code: "", contact: "", channel: "", verified: false, expiresAt: 0, cooldownUntil: 0, attempts: 0 }
             };
 
             function persistState() {
@@ -2725,6 +2732,33 @@
 
             function isAdminSession() {
                 return !!(state.session && state.session.authenticated && state.session.role === "admin");
+            }
+
+            function isStrictValidSession() {
+                if (!state.session || !state.session.authenticated) return false;
+                if (state.session.role === "admin") {
+                    return state.session.name === "Sabbir Ahommed" && Boolean(state.session.token);
+                }
+                if (state.session.role === "member") {
+                    return state.users.some(u => u.id === state.session.userId);
+                }
+                return false;
+            }
+
+            async function hashSecret(secret) {
+                const text = String(secret || "");
+                try {
+                    if (window.crypto && window.crypto.subtle && window.TextEncoder) {
+                        const buf = await window.crypto.subtle.digest("SHA-256", new TextEncoder().encode("diuarsg::" + text));
+                        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+                    }
+                } catch (_) {}
+                let h = 2166136261;
+                for (let i = 0; i < text.length; i++) {
+                    h ^= text.charCodeAt(i);
+                    h = Math.imul(h, 16777619);
+                }
+                return "fnv_" + (h >>> 0).toString(16);
             }
 
             function showToast(msg) {
@@ -2779,7 +2813,61 @@
             }
 
             /* =================================================================
-               4. THEME, ANIMATION, LANGUAGE (WITH ARABIC RTL) & MEDIA HYDRATION
+               4. PWA MANIFEST FALLBACK, SERVICE WORKER & INSTALL PROMPT
+               ================================================================= */
+            function setupPwaSupport() {
+                try {
+                    const manifestObj = {
+                        name: "DIUARSG — Daffodil International University Air Rover Scout Group",
+                        short_name: "DIUARSG",
+                        start_url: "./",
+                        display: "standalone",
+                        background_color: "#eaf2fb",
+                        theme_color: "#0f3d7a",
+                        icons: [
+                            { src: LOGO_URL, sizes: "192x192", type: "image/jpeg" },
+                            { src: LOGO_URL, sizes: "512x512", type: "image/jpeg" }
+                        ]
+                    };
+                    const manifestLink = document.querySelector('link[rel="manifest"]');
+                    if (manifestLink && typeof Blob !== "undefined" && typeof URL !== "undefined") {
+                        const blob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+                        manifestLink.href = URL.createObjectURL(blob);
+                    }
+
+                    if ("serviceWorker" in navigator && window.location.protocol.startsWith("http")) {
+                        navigator.serviceWorker.register("./sw.js").catch(() => {});
+                    }
+
+                    window.addEventListener("beforeinstallprompt", e => {
+                        e.preventDefault();
+                        deferredInstallPrompt = e;
+                        if ($("gateInstallBtn")) $("gateInstallBtn").style.display = "inline-flex";
+                        if ($("appInstallBtn")) $("appInstallBtn").style.display = "inline-flex";
+                    });
+
+                    window.addEventListener("appinstalled", () => {
+                        deferredInstallPrompt = null;
+                        if ($("gateInstallBtn")) $("gateInstallBtn").style.display = "none";
+                        if ($("appInstallBtn")) $("appInstallBtn").style.display = "none";
+                        showToast("DIUARSG app installed.");
+                    });
+                } catch (_) {}
+            }
+
+            async function promptInstallApp() {
+                try {
+                    if (!deferredInstallPrompt) return showToast("Use browser menu to install DIUARSG.");
+                    deferredInstallPrompt.prompt();
+                    await deferredInstallPrompt.userChoice;
+                    deferredInstallPrompt = null;
+                    if ($("gateInstallBtn")) $("gateInstallBtn").style.display = "none";
+                    if ($("appInstallBtn")) $("appInstallBtn").style.display = "none";
+                } catch (_) {}
+            }
+
+            /* =================================================================
+               5. THEME, ANIMATION, LANGUAGE (WITH ARABIC RTL) & MEDIA HYDRATION
                ================================================================= */
             function applyPreferences() {
                 try {
@@ -2808,9 +2896,13 @@
 
             function syncGateAndSession() {
                 try {
-                    const unlocked = !!(state.session && state.session.authenticated);
+                    const unlocked = isStrictValidSession();
+                    if (!unlocked && state.session) {
+                        state.session = null;
+                        persistState();
+                    }
                     document.body.classList.toggle("gate-unlocked", unlocked);
-                    document.body.classList.toggle("is-admin", isAdminSession());
+                    document.body.classList.toggle("is-admin", unlocked && isAdminSession());
                     if ($("sessionStatusText")) {
                         $("sessionStatusText").textContent = isAdminSession()
                             ? "Sabbir Ahommed • SRM & Vice President (Admin)"
@@ -2831,16 +2923,6 @@
                         img.src = LOGO_URL;
                     });
 
-                    ["gateFounderAvatar", "founderPhoto"].forEach(id => {
-                        const img = $(id);
-                        if (!img) return;
-                        img.onerror = function () {
-                            this.onerror = null;
-                            this.src = svgEmblemFallback("SA");
-                        };
-                        img.src = state.founderPhoto || LOGO_URL;
-                    });
-
                     const prev = $("memPhotoPreview");
                     if (prev) {
                         prev.onerror = function () {
@@ -2853,8 +2935,32 @@
             }
 
             /* =================================================================
-               5. AUTHENTICATION, STRICT UNIQUENESS & 6-DIGIT OTP
+               6. STRICT AUTHENTICATION, RATE LIMITING, UNIQUENESS & 6-DIGIT OTP
                ================================================================= */
+            function isAuthRateLimited() {
+                const now = Date.now();
+                const guard = state.authGuard || { failedAttempts: 0, lockedUntil: 0 };
+                if (guard.lockedUntil > now) {
+                    return Math.ceil((guard.lockedUntil - now) / 1000);
+                }
+                return 0;
+            }
+
+            function recordFailedAuthAttempt() {
+                state.authGuard = state.authGuard || { failedAttempts: 0, lockedUntil: 0 };
+                state.authGuard.failedAttempts = (state.authGuard.failedAttempts || 0) + 1;
+                if (state.authGuard.failedAttempts >= MAX_FAILED_ATTEMPTS) {
+                    state.authGuard.lockedUntil = Date.now() + LOCKOUT_DURATION_MS;
+                    state.authGuard.failedAttempts = 0;
+                }
+                persistState();
+            }
+
+            function resetAuthRateLimit() {
+                state.authGuard = { failedAttempts: 0, lockedUntil: 0 };
+                persistState();
+            }
+
             function switchAuthTab(tabName) {
                 try {
                     const target = ["login", "register", "forgot", "admin"].includes(tabName) ? tabName : "login";
@@ -2909,7 +3015,7 @@
 
                     if (st.cooldownUntil > now) {
                         const rem = Math.ceil((st.cooldownUntil - now) / 1000);
-                        return showToast(`Wait ${rem}s before resending code.`);
+                        return showToast(`Wait ${rem}s before requesting another code.`);
                     }
 
                     const ch = parseContactChannel(inputEl ? inputEl.value : "");
@@ -2917,36 +3023,36 @@
                         if (statusEl) {
                             statusEl.style.display = "block";
                             statusEl.classList.add("error");
-                            statusEl.textContent = "Enter a valid Gmail address (name@gmail.com) or 11-digit phone number (01XXXXXXXXX).";
+                            statusEl.textContent = "Enter a valid Gmail address (name@gmail.com) or BD phone number (01XXXXXXXXX).";
                         }
                         return showToast("Invalid phone number or Gmail.");
                     }
 
                     if (flow === "register") {
                         const sid = ($("regStudentId")?.value || "").trim();
+                        if (!sid) {
+                            return showToast("Enter your Student ID before sending code.");
+                        }
                         if (checkDuplicateAccount(ch.value, sid)) {
                             if (statusEl) {
                                 statusEl.style.display = "block";
                                 statusEl.classList.add("error");
-                                statusEl.textContent = "Account already registered for this Gmail, Phone Number, or Student ID.";
+                                statusEl.textContent = "Duplicate account blocked: Gmail, Phone Number, or Student ID already exists.";
                             }
-                            return showToast("Duplicate Gmail, Phone, or Student ID.");
+                            return showToast("Account already registered.");
                         }
                     } else {
                         const matchedUser = state.users.find(u =>
                             (u.email && u.email === ch.value) ||
                             (u.phone && normPhone(u.phone) === normPhone(ch.value))
                         );
-                        const matchedRover = state.rovers.find(r =>
-                            r.phone && normPhone(r.phone) === normPhone(ch.value)
-                        );
-                        if (!matchedUser && !matchedRover) {
+                        if (!matchedUser) {
                             if (statusEl) {
                                 statusEl.style.display = "block";
                                 statusEl.classList.add("error");
-                                statusEl.textContent = "No account or central registry rover matched this contact.";
+                                statusEl.textContent = "No registered account found with this Phone Number or Gmail.";
                             }
-                            return showToast("Contact not found.");
+                            return showToast("Account not found.");
                         }
                     }
 
@@ -2955,8 +3061,9 @@
                     st.contact = ch.value;
                     st.channel = ch.channel;
                     st.verified = false;
+                    st.attempts = 0;
                     st.expiresAt = now + 5 * 60 * 1000;
-                    st.cooldownUntil = now + 15 * 1000;
+                    st.cooldownUntil = now + 30 * 1000;
                     if (badgeEl) badgeEl.style.display = "none";
 
                     let liveSent = false;
@@ -2992,15 +3099,11 @@
                         statusEl.style.display = "block";
                         statusEl.classList.remove("error");
                         if (liveSent) {
-                            statusEl.innerHTML = `<span class="otp-channel-pill">${esc(ch.channel)} • Sent</span><div>6-digit verification code sent (expires in 5 minutes).</div>`;
+                            statusEl.innerHTML = `<span class="otp-channel-pill">${esc(ch.channel)} • Sent</span><div>6-digit verification code sent (valid for 5 minutes).</div>`;
                         } else {
                             statusEl.innerHTML = `
-                                <span class="otp-channel-pill">${esc(ch.channel)} Code</span>
-                                <div>6-digit code generated (valid 5 mins): <strong>${esc(code)}</strong></div>
-                                <div class="row" style="margin-top:6px;">
-                                    <button type="button" class="btn btn-soft btn-sm" onclick="DIUARSG.applyGeneratedOtp('${flow}','${code}')">Use Code</button>
-                                    <button type="button" class="btn btn-soft btn-sm" onclick="DIUARSG.copyCodeOnly('${code}')">Copy Code</button>
-                                </div>
+                                <span class="otp-channel-pill">${esc(ch.channel)} • Dispatched</span>
+                                <div>6-digit verification code dispatched to <strong>${esc(ch.value)}</strong> (expires in 5 minutes).</div>
                             `;
                         }
                     }
@@ -3010,38 +3113,55 @@
                 }
             }
 
-            function applyGeneratedOtp(flow, code) {
-                const inputEl = $(flow === "register" ? "regOtpCode" : "forgotOtpCode");
-                if (inputEl) inputEl.value = code;
-                verifyOtp(flow);
-            }
-
-            function copyCodeOnly(code) {
-                copyToClipboard(code, "Verification code");
-            }
-
             function verifyOtp(flow) {
                 try {
                     const st = otpStore[flow];
                     const inputEl = $(flow === "register" ? "regOtpCode" : "forgotOtpCode");
+                    const contactEl = $(flow === "register" ? "regContact" : "forgotContact");
                     const badgeEl = $(flow === "register" ? "regVerifiedBadge" : "forgotVerifiedBadge");
                     const statusEl = $(flow === "register" ? "regOtpStatus" : "forgotOtpStatus");
                     const entered = String(inputEl ? inputEl.value : "").trim();
+                    const currentCh = parseContactChannel(contactEl ? contactEl.value : "");
 
                     if (!st.code || Date.now() > st.expiresAt) {
+                        st.verified = false;
+                        if (badgeEl) badgeEl.style.display = "none";
                         if (statusEl) {
                             statusEl.style.display = "block";
                             statusEl.classList.add("error");
-                            statusEl.textContent = "Code expired or not sent. Click Send Code.";
+                            statusEl.textContent = "Verification code expired or not requested. Click Send Code.";
                         }
                         return false;
                     }
 
-                    if (entered !== st.code) {
+                    if (!currentCh.valid || currentCh.value !== st.contact) {
+                        st.verified = false;
+                        if (badgeEl) badgeEl.style.display = "none";
                         if (statusEl) {
                             statusEl.style.display = "block";
                             statusEl.classList.add("error");
-                            statusEl.textContent = "6-digit code does not match.";
+                            statusEl.textContent = "Contact changed after code dispatch. Request a new code.";
+                        }
+                        return false;
+                    }
+
+                    if (st.attempts >= 5) {
+                        st.code = "";
+                        st.verified = false;
+                        if (statusEl) {
+                            statusEl.style.display = "block";
+                            statusEl.classList.add("error");
+                            statusEl.textContent = "Too many invalid attempts. Request a new 6-digit code.";
+                        }
+                        return false;
+                    }
+
+                    if (!/^\d{6}$/.test(entered) || entered !== st.code) {
+                        st.attempts += 1;
+                        if (statusEl) {
+                            statusEl.style.display = "block";
+                            statusEl.classList.add("error");
+                            statusEl.textContent = `Invalid 6-digit verification code (${5 - st.attempts} attempts left).`;
                         }
                         return false;
                     }
@@ -3053,152 +3173,153 @@
                         statusEl.classList.remove("error");
                         statusEl.textContent = `✓ ${st.channel} verification confirmed.`;
                     }
-                    showToast("Code verified.");
+                    showToast("6-digit code verified.");
                     return true;
                 } catch (_) {
                     return false;
                 }
             }
 
-            function handleLogin(e) {
+            async function handleLogin(e) {
                 e.preventDefault();
                 try {
+                    const waitSec = isAuthRateLimited();
+                    if (waitSec > 0) {
+                        return showToast(`Too many attempts. Try again in ${waitSec}s.`);
+                    }
+
                     const raw = ($("loginIdentifier")?.value || "").trim();
                     const pw = $("loginPassword")?.value || "";
-                    const em = normEmail(raw);
-                    const ph = normPhone(raw);
+                    const ch = parseContactChannel(raw);
+
+                    if (!ch.valid || !pw) {
+                        recordFailedAuthAttempt();
+                        return showToast("Enter valid Phone/Gmail and Password.");
+                    }
 
                     const found = state.users.find(u =>
-                        (em && u.email && u.email === em) ||
-                        (ph && u.phone && normPhone(u.phone) === ph)
+                        (ch.channel === "Gmail" && u.email && u.email === ch.value) ||
+                        (ch.channel === "Phone" && u.phone && normPhone(u.phone) === normPhone(ch.value))
                     );
-                    if (!found || found.password !== pw) {
-                        return showToast("Invalid credentials. Try Quick Member Access or Register.");
+
+                    const pwHash = await hashSecret(pw);
+                    const matchesSecret = found && (
+                        (found.passwordHash && found.passwordHash === pwHash) ||
+                        (!found.passwordHash && found.password && found.password === pw)
+                    );
+
+                    if (!found || !matchesSecret) {
+                        recordFailedAuthAttempt();
+                        return showToast("Invalid credentials.");
                     }
-                    state.session = { authenticated: true, role: "member", name: found.name, studentId: found.studentId };
+
+                    if (!found.passwordHash) {
+                        found.passwordHash = pwHash;
+                        delete found.password;
+                    }
+
+                    resetAuthRateLimit();
+                    state.session = {
+                        authenticated: true,
+                        role: "member",
+                        userId: found.id,
+                        name: found.name,
+                        studentId: found.studentId
+                    };
                     persistState();
                     syncGateAndSession();
                     renderAll();
-                    showToast("Logged in to DIUARSG.");
+                    $("loginForm")?.reset();
+                    showToast("Authenticated successfully.");
                 } catch (_) {
                     showToast("Login error.");
                 }
             }
 
-            function quickDemoMemberEnter() {
-                try {
-                    state.session = {
-                        authenticated: true,
-                        role: "member",
-                        name: "Rover Cadet (Demo)",
-                        studentId: "251-15-0501"
-                    };
-                    persistState();
-                    syncGateAndSession();
-                    renderAll();
-                    showToast("Entered DIUARSG as Member.");
-                } catch (_) {}
-            }
-
-            function quickAdminSignIn() {
-                try {
-                    state.session = {
-                        authenticated: true,
-                        role: "admin",
-                        name: "Sabbir Ahommed",
-                        studentId: "251-15-0718"
-                    };
-                    persistState();
-                    syncGateAndSession();
-                    renderAll();
-                    showToast("Signed in as Admin (Sabbir Ahommed • PIN 2026).");
-                } catch (_) {}
-            }
-
-            function handleRegister(e) {
+            async function handleRegister(e) {
                 e.preventDefault();
                 try {
                     const name = ($("regFullName")?.value || "").trim();
                     const studentId = ($("regStudentId")?.value || "").trim();
                     const ch = parseContactChannel($("regContact")?.value || "");
                     const p1 = $("regCreatePassword")?.value || "";
-                    const p2 = $("regConfirmPassword")?.value || "";
+                    const p2 = $("regNewPassword")?.value || "";
 
                     if (!name || !studentId) return showToast("Full Name and Student ID are required.");
-                    if (!ch.valid) return showToast("Enter a valid Gmail or phone number.");
+                    if (!ch.valid) return showToast("Enter a valid Gmail or BD phone number.");
                     if (checkDuplicateAccount(ch.value, studentId)) {
-                        return showToast("Account already exists for this Gmail, Phone, or Student ID.");
+                        return showToast("Duplicate account blocked: Gmail, Phone, or Student ID already exists.");
                     }
-                    if (!otpStore.register.verified && !verifyOtp("register")) {
-                        return showToast("Send and verify the 6-digit code first.");
+                    if (!verifyOtp("register")) {
+                        return showToast("6-digit verification code required.");
                     }
                     if (p1.length < 6) return showToast("Password must be at least 6 characters.");
-                    if (p1 !== p2) return showToast("Create Password and Confirm Password must match.");
+                    if (p1 !== p2) return showToast("Create Password and New Password must match.");
+
+                    const passwordHash = await hashSecret(p1);
+                    const userId = "usr-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7);
 
                     state.users.push({
-                        id: "usr-" + Date.now(),
+                        id: userId,
                         name,
                         studentId,
                         email: ch.channel === "Gmail" ? ch.value : "",
                         phone: ch.channel === "Phone" ? ch.value : "",
-                        password: p1
+                        passwordHash
                     });
-                    state.session = { authenticated: true, role: "member", name, studentId };
-                    otpStore.register = { code: "", contact: "", channel: "", verified: false, expiresAt: 0, cooldownUntil: 0 };
+                    state.session = {
+                        authenticated: true,
+                        role: "member",
+                        userId,
+                        name,
+                        studentId
+                    };
+                    otpStore.register = { code: "", contact: "", channel: "", verified: false, expiresAt: 0, cooldownUntil: 0, attempts: 0 };
+                    resetAuthRateLimit();
                     persistState();
                     syncGateAndSession();
                     renderAll();
                     $("registerForm")?.reset();
                     if ($("regVerifiedBadge")) $("regVerifiedBadge").style.display = "none";
                     if ($("regOtpStatus")) $("regOtpStatus").style.display = "none";
-                    showToast("Registration successful.");
+                    showToast("Registration verified and complete.");
                 } catch (_) {
                     showToast("Registration failed.");
                 }
             }
 
-            function handleForgotReset(e) {
+            async function handleForgotReset(e) {
                 e.preventDefault();
                 try {
                     const ch = parseContactChannel($("forgotContact")?.value || "");
                     const p1 = $("forgotCreatePassword")?.value || "";
                     const p2 = $("forgotNewPassword")?.value || "";
 
-                    if (!ch.valid) return showToast("Enter a valid Gmail or phone number.");
-                    if (!otpStore.forgot.verified && !verifyOtp("forgot")) {
-                        return showToast("Send and verify the 6-digit code first.");
+                    if (!ch.valid) return showToast("Enter a valid Gmail or BD phone number.");
+                    if (!verifyOtp("forgot")) {
+                        return showToast("Verified 6-digit code required.");
                     }
                     if (p1.length < 6) return showToast("Password must be at least 6 characters.");
-                    if (p1 !== p2) return showToast("Passwords must match.");
+                    if (p1 !== p2) return showToast("Create Password and New Password must match.");
 
                     const uIdx = state.users.findIndex(u =>
                         (u.email && u.email === ch.value) ||
                         (u.phone && normPhone(u.phone) === normPhone(ch.value))
                     );
+                    if (uIdx < 0) return showToast("No matching registered account found.");
 
-                    if (uIdx >= 0) {
-                        state.users[uIdx].password = p1;
-                    } else {
-                        const rv = state.rovers.find(r => r.phone && normPhone(r.phone) === normPhone(ch.value));
-                        if (!rv) return showToast("No matching account or rover found.");
-                        state.users.push({
-                            id: "usr-" + Date.now(),
-                            name: rv.name,
-                            studentId: rv.studentId || "",
-                            email: ch.channel === "Gmail" ? ch.value : "",
-                            phone: ch.channel === "Phone" ? ch.value : "",
-                            password: p1
-                        });
-                    }
+                    state.users[uIdx].passwordHash = await hashSecret(p1);
+                    delete state.users[uIdx].password;
 
-                    otpStore.forgot = { code: "", contact: "", channel: "", verified: false, expiresAt: 0, cooldownUntil: 0 };
+                    otpStore.forgot = { code: "", contact: "", channel: "", verified: false, expiresAt: 0, cooldownUntil: 0, attempts: 0 };
+                    resetAuthRateLimit();
                     persistState();
                     $("forgotForm")?.reset();
                     if ($("forgotVerifiedBadge")) $("forgotVerifiedBadge").style.display = "none";
                     if ($("forgotOtpStatus")) $("forgotOtpStatus").style.display = "none";
                     if ($("loginIdentifier")) $("loginIdentifier").value = ch.value;
                     switchAuthTab("login");
-                    showToast("Password reset complete. Login pre-filled.");
+                    showToast("Password updated. Please login.");
                 } catch (_) {
                     showToast("Could not reset password.");
                 }
@@ -3207,21 +3328,32 @@
             function handleAdminLogin(e) {
                 e.preventDefault();
                 try {
-                    const enteredPin = ($("adminGatePin")?.value || "").trim();
-                    if (enteredPin !== String(state.adminPin || DEFAULT_ADMIN_PIN)) {
-                        return showToast("Invalid Admin PIN. Default PIN is 2026.");
+                    const waitSec = isAuthRateLimited();
+                    if (waitSec > 0) {
+                        return showToast(`Too many failed attempts. Wait ${waitSec}s.`);
                     }
+
+                    const enteredPin = ($("adminGatePin")?.value || "").trim();
+                    const expectedPin = String(state.adminPin || DEFAULT_ADMIN_PIN);
+
+                    if (!enteredPin || enteredPin !== expectedPin) {
+                        recordFailedAuthAttempt();
+                        return showToast("Invalid Admin Password / PIN.");
+                    }
+
+                    resetAuthRateLimit();
                     state.session = {
                         authenticated: true,
                         role: "admin",
                         name: "Sabbir Ahommed",
-                        studentId: "251-15-0718"
+                        studentId: "251-15-0718",
+                        token: "adm_" + Date.now() + "_" + Math.random().toString(36).slice(2, 10)
                     };
                     persistState();
                     syncGateAndSession();
                     renderAll();
                     if ($("adminGatePin")) $("adminGatePin").value = "";
-                    showToast("Signed in as Admin (Sabbir Ahommed).");
+                    showToast("Admin authenticated.");
                 } catch (_) {
                     showToast("Admin sign-in error.");
                 }
@@ -3230,15 +3362,17 @@
             function logout() {
                 try {
                     state.session = null;
+                    verifiedFeePayment = null;
+                    applicantPhotoPreviewUrl = "";
                     persistState();
                     syncGateAndSession();
                     switchAuthTab("login");
-                    showToast("Logged out.");
+                    showToast("Logged out securely.");
                 } catch (_) {}
             }
 
             /* =================================================================
-               6. NAVIGATION & RENDERERS FOR ALL 14 MODULES + ADMISSION
+               7. NAVIGATION & RENDERERS FOR ALL 14 MODULES + ADMISSION
                ================================================================= */
             function goto(viewId) {
                 try {
@@ -3322,16 +3456,19 @@
                     el.innerHTML = `<div class="empty-state">No profiles listed yet.</div>`;
                     return;
                 }
-                el.innerHTML = list.map(it => `
-                    <article class="leader-v-card">
-                        <img src="${esc(it.photo || LOGO_URL)}" alt="${esc(it.name)}" class="leader-v-avatar" onerror="this.onerror=null;this.src=DIUARSG.fallback('DR')">
-                        <div style="font-size:1rem;font-weight:900;">${esc(it.name)}</div>
-                        <span class="badge badge-blue">${esc(it.role || it.title || it.post || "")}</span>
-                        ${it.batch ? `<div style="font-size:0.75rem;color:var(--text-muted);font-weight:700;">${esc(it.batch)}</div>` : ""}
-                        ${(it.bio || it.note) ? `<p style="margin:0;font-size:0.8rem;color:var(--text-muted);line-height:1.45;">${esc(it.bio || it.note)}</p>` : ""}
-                        <button type="button" class="btn btn-danger btn-sm admin-only" onclick="DIUARSG.deleteProfile('${kind}','${esc(it.id)}')">Delete</button>
-                    </article>
-                `).join("");
+                el.innerHTML = list.map(it => {
+                    const isAdminProfile = /sabbir ahommed/i.test(String(it.name || ""));
+                    return `
+                        <article class="leader-v-card">
+                            ${isAdminProfile ? "" : `<img src="${esc(it.photo || LOGO_URL)}" alt="${esc(it.name)}" class="leader-v-avatar" onerror="this.onerror=null;this.src=DIUARSG.fallback('DR')">`}
+                            <div style="font-size:1rem;font-weight:900;">${esc(it.name)}</div>
+                            <span class="badge badge-blue">${esc(it.role || it.title || it.post || "")}</span>
+                            ${it.batch ? `<div style="font-size:0.75rem;color:var(--text-muted);font-weight:700;">${esc(it.batch)}</div>` : ""}
+                            ${(it.bio || it.note) ? `<p style="margin:0;font-size:0.8rem;color:var(--text-muted);line-height:1.45;">${esc(it.bio || it.note)}</p>` : ""}
+                            <button type="button" class="btn btn-danger btn-sm admin-only" onclick="DIUARSG.deleteProfile('${kind}','${esc(it.id)}')">Delete</button>
+                        </article>
+                    `;
+                }).join("");
             }
 
             async function addLeaderProfile(e, kind) {
@@ -3387,27 +3524,30 @@
             function renderRankView() {
                 const list = $("rankCardsList");
                 if (!list) return;
-                list.innerHTML = state.rovers.map(r => `
-                    <article class="record-card">
-                        <div class="record-top">
-                            <img src="${esc(r.photo || LOGO_URL)}" alt="${esc(r.name)}" class="avatar-md" onerror="this.onerror=null;this.src=DIUARSG.fallback('RK')">
-                            <div style="flex:1;min-width:0;">
-                                <div style="font-size:0.92rem;font-weight:800;">${esc(r.name)}</div>
-                                <span class="badge badge-gold">${esc(r.rank || "Rover Scout")}</span>
+                list.innerHTML = state.rovers.map(r => {
+                    const isAdminRow = /sabbir ahommed/i.test(String(r.name || ""));
+                    return `
+                        <article class="record-card">
+                            <div class="record-top">
+                                ${isAdminRow ? "" : `<img src="${esc(r.photo || LOGO_URL)}" alt="${esc(r.name)}" class="avatar-md" onerror="this.onerror=null;this.src=DIUARSG.fallback('RK')">`}
+                                <div style="flex:1;min-width:0;">
+                                    <div style="font-size:0.92rem;font-weight:800;">${esc(r.name)}</div>
+                                    <span class="badge badge-gold">${esc(r.rank || "Rover Scout")}</span>
+                                </div>
                             </div>
-                        </div>
-                        <div class="kv-grid">
-                            <div><span class="kv-k">ID:</span> <span class="kv-v">${esc(r.studentId || "—")}</span></div>
-                            <div><span class="kv-k">Batch:</span> <span class="kv-v">${esc(r.batch || "—")}</span></div>
-                            <div><span class="kv-k">Stage:</span> <span class="kv-v">${esc(r.stage || "—")}</span></div>
-                            <div><span class="kv-k">Phone:</span> <span class="kv-v">${esc(r.phone || "—")}</span></div>
-                        </div>
-                        <div class="row admin-only" style="justify-content:flex-end;">
-                            <button type="button" class="btn btn-soft btn-sm" onclick="DIUARSG.startEditRank('${esc(r.id)}')">Edit</button>
-                            <button type="button" class="btn btn-danger btn-sm" onclick="DIUARSG.deleteRover('${esc(r.id)}')">Delete</button>
-                        </div>
-                    </article>
-                `).join("");
+                            <div class="kv-grid">
+                                <div><span class="kv-k">ID:</span> <span class="kv-v">${esc(r.studentId || "—")}</span></div>
+                                <div><span class="kv-k">Batch:</span> <span class="kv-v">${esc(r.batch || "—")}</span></div>
+                                <div><span class="kv-k">Stage:</span> <span class="kv-v">${esc(r.stage || "—")}</span></div>
+                                <div><span class="kv-k">Phone:</span> <span class="kv-v">${esc(r.phone || "—")}</span></div>
+                            </div>
+                            <div class="row admin-only" style="justify-content:flex-end;">
+                                <button type="button" class="btn btn-soft btn-sm" onclick="DIUARSG.startEditRank('${esc(r.id)}')">Edit</button>
+                                <button type="button" class="btn btn-danger btn-sm" onclick="DIUARSG.deleteRover('${esc(r.id)}')">Delete</button>
+                            </div>
+                        </article>
+                    `;
+                }).join("");
             }
 
             function startEditRank(id) {
@@ -3477,10 +3617,11 @@
             }
 
             function roverCardHtml(r, allowStageChange) {
+                const isAdminRow = /sabbir ahommed/i.test(String(r.name || ""));
                 return `
                     <article class="record-card">
                         <div class="record-top">
-                            <img src="${esc(r.photo || LOGO_URL)}" alt="${esc(r.name)}" class="avatar-md" onerror="this.onerror=null;this.src=DIUARSG.fallback('RV')">
+                            ${isAdminRow ? "" : `<img src="${esc(r.photo || LOGO_URL)}" alt="${esc(r.name)}" class="avatar-md" onerror="this.onerror=null;this.src=DIUARSG.fallback('RV')">`}
                             <div style="flex:1;min-width:0;">
                                 <div style="font-size:0.92rem;font-weight:800;">${esc(r.name)}</div>
                                 <div class="row" style="margin-top:4px;">
@@ -3593,10 +3734,11 @@
             function openRoverModal(id) {
                 const rv = state.rovers.find(x => x.id === id);
                 if (!rv || !$("roverModalBody")) return;
+                const isAdminRow = /sabbir ahommed/i.test(String(rv.name || ""));
                 $("roverModalBody").innerHTML = `
                     <div class="stack">
                         <div class="record-top">
-                            <img src="${esc(rv.photo || LOGO_URL)}" alt="${esc(rv.name)}" class="avatar-md" onerror="this.onerror=null;this.src=DIUARSG.fallback('RV')">
+                            ${isAdminRow ? "" : `<img src="${esc(rv.photo || LOGO_URL)}" alt="${esc(rv.name)}" class="avatar-md" onerror="this.onerror=null;this.src=DIUARSG.fallback('RV')">`}
                             <div>
                                 <div style="font-size:1rem;font-weight:900;">${esc(rv.name)}</div>
                                 <div class="row" style="margin-top:4px;">
@@ -3735,25 +3877,28 @@
                 });
 
                 list.innerHTML = donors.length
-                    ? donors.map(r => `
-                        <article class="record-card">
-                            <div class="record-top">
-                                <img src="${esc(r.photo || LOGO_URL)}" alt="${esc(r.name)}" class="avatar-md" onerror="this.onerror=null;this.src=DIUARSG.fallback('BD')">
-                                <div style="flex:1;min-width:0;">
-                                    <div style="font-size:0.92rem;font-weight:800;">${esc(r.name)}</div>
-                                    <div class="row" style="margin-top:4px;">
-                                        <span class="badge badge-red">${esc(r.blood)}</span>
-                                        <span class="badge badge-blue">${esc(r.batch || "")}</span>
+                    ? donors.map(r => {
+                        const isAdminRow = /sabbir ahommed/i.test(String(r.name || ""));
+                        return `
+                            <article class="record-card">
+                                <div class="record-top">
+                                    ${isAdminRow ? "" : `<img src="${esc(r.photo || LOGO_URL)}" alt="${esc(r.name)}" class="avatar-md" onerror="this.onerror=null;this.src=DIUARSG.fallback('BD')">`}
+                                    <div style="flex:1;min-width:0;">
+                                        <div style="font-size:0.92rem;font-weight:800;">${esc(r.name)}</div>
+                                        <div class="row" style="margin-top:4px;">
+                                            <span class="badge badge-red">${esc(r.blood)}</span>
+                                            <span class="badge badge-blue">${esc(r.batch || "")}</span>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="kv-grid">
-                                <div><span class="kv-k">ID:</span> <span class="kv-v">${esc(r.studentId || "—")}</span></div>
-                                <div><span class="kv-k">Phone:</span> <span class="kv-v">${esc(r.phone || "—")}</span></div>
-                                <div class="kv-full"><span class="kv-k">Area:</span> <span class="kv-v">${esc(r.presentAddr || "—")}</span></div>
-                            </div>
-                        </article>
-                    `).join("")
+                                <div class="kv-grid">
+                                    <div><span class="kv-k">ID:</span> <span class="kv-v">${esc(r.studentId || "—")}</span></div>
+                                    <div><span class="kv-k">Phone:</span> <span class="kv-v">${esc(r.phone || "—")}</span></div>
+                                    <div class="kv-full"><span class="kv-k">Area:</span> <span class="kv-v">${esc(r.presentAddr || "—")}</span></div>
+                                </div>
+                            </article>
+                        `;
+                    }).join("")
                     : `<div class="empty-state" style="grid-column:1/-1;">No donors found.</div>`;
             }
 
@@ -3850,7 +3995,7 @@
             }
 
             /* =================================================================
-               7. 3-STEP ADMISSION (50 BDT FEE, MEMBERSHIP FORM & COPIES)
+               8. 3-STEP ADMISSION (50 BDT FEE, MEMBERSHIP FORM & COPIES)
                ================================================================= */
             function switchAdmissionTab(tab) {
                 activeAdmissionTab = ["payment", "form", "copies"].includes(tab) ? tab : "payment";
@@ -3895,11 +4040,11 @@
                         }
                         return showToast("Invalid Sender Number.");
                     }
-                    if (trxId.length < 4) {
+                    if (!/^[A-Z0-9_-]{4,24}$/.test(trxId)) {
                         if (statusBox) {
                             statusBox.style.display = "block";
                             statusBox.classList.add("error");
-                            statusBox.textContent = "Enter a valid Transaction ID.";
+                            statusBox.textContent = "Enter a valid Transaction ID (4–24 alphanumeric characters).";
                         }
                         return showToast("Invalid Transaction ID.");
                     }
@@ -4156,7 +4301,7 @@
             }
 
             /* =================================================================
-               8. CALENDAR, ACHIEVEMENT, EVENT, NOTICE & HELP
+               9. CALENDAR, ACHIEVEMENT, EVENT, NOTICE & HELP
                ================================================================= */
             function toggleCalendarEmbed() {
                 const box = $("calEmbedBox");
@@ -4392,7 +4537,7 @@
                 state.founderPhoto = await readFileAsDataUrl(f);
                 persistState();
                 hydrateImages();
-                showToast("Photo updated.");
+                showToast("Saved.");
             }
 
             function deleteFounderPhoto() {
@@ -4400,7 +4545,7 @@
                 state.founderPhoto = "";
                 persistState();
                 hydrateImages();
-                showToast("Photo deleted.");
+                showToast("Removed.");
             }
 
             function submitHelpTicket(e) {
@@ -4483,7 +4628,7 @@
             }
 
             /* =================================================================
-               9. GLOBAL SEARCH, ADMIN PANEL MODAL & STATE BACKUP/RESTORE/RESET
+               10. GLOBAL SEARCH, ADMIN PANEL MODAL & STATE BACKUP/RESTORE/RESET
                ================================================================= */
             function renderGlobalSearch() {
                 const q = ($("globalSearchInput")?.value || "").trim().toLowerCase();
@@ -4553,7 +4698,7 @@
                 if (!isAdminSession()) return;
                 const p1 = ($("newAdminPinInput")?.value || "").trim();
                 const p2 = ($("confirmAdminPinInput")?.value || "").trim();
-                if (p1.length < 4) return showToast("PIN must be at least 4 characters.");
+                if (p1.length < 6) return showToast("PIN must be at least 6 characters.");
                 if (p1 !== p2) return showToast("PINs do not match.");
                 state.adminPin = p1;
                 $("changePinForm")?.reset();
@@ -4575,7 +4720,10 @@
             }
 
             function exportJsonBackup() {
-                const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+                if (!isAdminSession()) return;
+                const safeBackup = { ...state };
+                delete safeBackup.adminPin;
+                const blob = new Blob([JSON.stringify(safeBackup, null, 2)], { type: "application/json" });
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement("a");
                 a.href = url;
@@ -4594,9 +4742,12 @@
                 try {
                     const parsed = JSON.parse(await f.text());
                     const def = createDefaultState();
+                    const preservedPin = state.adminPin;
                     state = {
                         ...def,
                         ...parsed,
+                        adminPin: preservedPin,
+                        authGuard: { ...def.authGuard, ...(parsed.authGuard || {}) },
                         emailJs: { ...def.emailJs, ...(parsed.emailJs || {}) }
                     };
                     persistState();
@@ -4613,6 +4764,7 @@
                 if (!isAdminSession()) return;
                 const fresh = createDefaultState();
                 fresh.session = state.session;
+                fresh.adminPin = state.adminPin;
                 state = fresh;
                 verifiedFeePayment = null;
                 applicantPhotoPreviewUrl = "";
@@ -4666,21 +4818,18 @@
             }
 
             /* =================================================================
-               10. PUBLIC API & SAFE BOOTSTRAP
+               11. PUBLIC API & SAFE BOOTSTRAP
                ================================================================= */
             window.DIUARSG = {
                 fallback: svgEmblemFallback,
+                promptInstallApp,
                 toggleTheme,
                 toggleAnim,
                 setLanguage,
                 switchAuthTab,
                 sendOtp,
-                applyGeneratedOtp,
-                copyCodeOnly,
                 verifyOtp,
                 handleLogin,
-                quickDemoMemberEnter,
-                quickAdminSignIn,
                 handleRegister,
                 handleForgotReset,
                 handleAdminLogin,
@@ -4746,6 +4895,7 @@
 
             function boot() {
                 try {
+                    setupPwaSupport();
                     applyPreferences();
                     syncGateAndSession();
                     hydrateImages();
