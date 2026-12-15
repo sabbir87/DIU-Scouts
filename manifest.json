@@ -1,13 +1,14 @@
 {
   "name": "DIUARSG - Daffodil International University Air Rover Scout Group",
   "short_name": "DIUARSG",
-  "description": "Daffodil International University Air Rover Scout Group Super-App",
-  "start_url": "./",
+  "description": "Daffodil International University Air Rover Scout Group Official App",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
   "theme_color": "#0b3c6d",
   "background_color": "#0b3c6d",
+  "id": "/diuarsg-app",
   "icons": [
     {
       "src": "./icon-192.png",
