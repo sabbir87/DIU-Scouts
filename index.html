@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" data-theme="day">
+<html lang="en" dir="ltr" data-theme="day" data-anim="on">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b3c6d">
     <title>DIUARSG — Daffodil International University Air Rover Scout Group</title>
     <style>
         /* =====================================================================
@@ -345,7 +346,7 @@
 
         .gate-card {
             width: 100%;
-            max-width: 465px;
+            max-width: 475px;
             background: var(--bg-surface);
             color: var(--text-main);
             border-radius: var(--radius-xl);
@@ -365,8 +366,8 @@
         }
 
         .gate-logo-frame {
-            width: 96px;
-            height: 96px;
+            width: 92px;
+            height: 92px;
             border-radius: 50%;
             padding: 4px;
             background: linear-gradient(135deg, var(--scout-sky), var(--scout-gold));
@@ -386,14 +387,14 @@
 
         .gate-org-title {
             margin: 0;
-            font-size: 1.06rem;
+            font-size: 1.05rem;
             font-weight: 900;
             line-height: 1.25;
         }
 
         .gate-org-sub {
             margin: 3px 0 0 0;
-            font-size: 0.75rem;
+            font-size: 0.74rem;
             font-weight: 600;
             color: var(--text-muted);
         }
@@ -1057,7 +1058,7 @@
                 </div>
                 <div>
                     <h1 id="gateOrgTitle" class="gate-org-title">Daffodil International University Air Rover Scout Group</h1>
-                    <p class="gate-org-sub">DIUARSG • Air Rover Scout Registry &amp; Super-App</p>
+                    <p class="gate-org-sub">DIUARSG • Bangladesh Scouts, Dhaka District Air</p>
                 </div>
             </div>
 
@@ -1094,8 +1095,9 @@
                     </div>
                     <button type="submit" class="btn btn-primary" style="width:100%;">Login to DIUARSG</button>
                 </form>
-                <div class="row" style="margin-top:10px;">
-                    <button type="button" class="btn btn-soft btn-sm" style="width:100%;" onclick="DIUARSG.switchAuthTab('forgot')">Forgot Password?</button>
+                <div class="grid-2" style="margin-top:10px;">
+                    <button type="button" class="btn btn-sky btn-sm" onclick="DIUARSG.quickDemoMemberEnter()">✈ Quick Member Access</button>
+                    <button type="button" class="btn btn-soft btn-sm" onclick="DIUARSG.switchAuthTab('forgot')">Forgot Password?</button>
                 </div>
             </div>
 
@@ -1132,7 +1134,7 @@
                             <input type="password" id="regCreatePassword" class="input" required placeholder="Min 6 characters">
                         </div>
                         <div class="field">
-                            <label for="regConfirmPassword">New Password</label>
+                            <label for="regConfirmPassword">Confirm Password</label>
                             <input type="password" id="regConfirmPassword" class="input" required placeholder="Re-enter password">
                         </div>
                     </div>
@@ -1165,7 +1167,7 @@
                             <input type="password" id="forgotCreatePassword" class="input" required placeholder="New password">
                         </div>
                         <div class="field">
-                            <label for="forgotNewPassword">New Password</label>
+                            <label for="forgotNewPassword">Confirm New Password</label>
                             <input type="password" id="forgotNewPassword" class="input" required placeholder="Confirm new password">
                         </div>
                     </div>
@@ -1181,15 +1183,16 @@
                     <div>
                         <div style="font-size:0.92rem;font-weight:900;">Sabbir Ahommed</div>
                         <div style="font-size:0.74rem;color:var(--text-muted);font-weight:700;">SRM &amp; Vice President • DIUARSG</div>
-                        <span class="badge badge-gold" style="margin-top:4px;">Founder Admin Auto-Set</span>
+                        <span class="badge badge-gold" style="margin-top:4px;">Default Admin PIN: 2026</span>
                     </div>
                 </div>
                 <form id="adminGateForm" class="stack" onsubmit="DIUARSG.handleAdminLogin(event)">
                     <div class="field">
-                        <label for="adminGatePin">Password</label>
-                        <input type="password" id="adminGatePin" class="input" required placeholder="Enter Admin Password">
+                        <label for="adminGatePin">Admin Password / PIN</label>
+                        <input type="password" id="adminGatePin" class="input" required placeholder="Enter Admin PIN (2026)">
                     </div>
                     <button type="submit" class="btn btn-primary" style="width:100%;">Login as Admin</button>
+                    <button type="button" class="btn btn-gold btn-sm" style="width:100%;" onclick="DIUARSG.quickAdminSignIn()">⚡ Quick Admin Sign-In (PIN 2026)</button>
                 </form>
             </div>
         </div>
@@ -1237,7 +1240,7 @@
             <section id="view-home" class="view-section active">
                 <div class="view-topbar">
                     <h2 class="view-heading" data-i18n="modulesHeading">DIUARSG Modules</h2>
-                    <span class="badge badge-gold">13 Modules + 3-Step Admission</span>
+                    <span class="badge badge-gold">14 Modules + 3-Step Admission</span>
                 </div>
                 <div id="homeModuleGrid" class="module-grid-4"></div>
                 <div id="globalSearchResultsPanel" class="panel" style="display:none;margin-top:14px;">
@@ -2220,7 +2223,7 @@
                 Nagad: { name: "Nagad", number: "01590030988" }
             };
 
-            const STORAGE_KEY = "diuarsg_superapp_state_v10";
+            const STORAGE_KEY = "diuarsg_superapp_state_v11";
 
             const I18N = {
                 en: { appTitle: "DIUARSG Super-App", modulesHeading: "DIUARSG Modules" },
@@ -3070,7 +3073,7 @@
                         (ph && u.phone && normPhone(u.phone) === ph)
                     );
                     if (!found || found.password !== pw) {
-                        return showToast("Invalid login credentials.");
+                        return showToast("Invalid credentials. Try Quick Member Access or Register.");
                     }
                     state.session = { authenticated: true, role: "member", name: found.name, studentId: found.studentId };
                     persistState();
@@ -3080,6 +3083,36 @@
                 } catch (_) {
                     showToast("Login error.");
                 }
+            }
+
+            function quickDemoMemberEnter() {
+                try {
+                    state.session = {
+                        authenticated: true,
+                        role: "member",
+                        name: "Rover Cadet (Demo)",
+                        studentId: "251-15-0501"
+                    };
+                    persistState();
+                    syncGateAndSession();
+                    renderAll();
+                    showToast("Entered DIUARSG as Member.");
+                } catch (_) {}
+            }
+
+            function quickAdminSignIn() {
+                try {
+                    state.session = {
+                        authenticated: true,
+                        role: "admin",
+                        name: "Sabbir Ahommed",
+                        studentId: "251-15-0718"
+                    };
+                    persistState();
+                    syncGateAndSession();
+                    renderAll();
+                    showToast("Signed in as Admin (Sabbir Ahommed • PIN 2026).");
+                } catch (_) {}
             }
 
             function handleRegister(e) {
@@ -3100,7 +3133,7 @@
                         return showToast("Send and verify the 6-digit code first.");
                     }
                     if (p1.length < 6) return showToast("Password must be at least 6 characters.");
-                    if (p1 !== p2) return showToast("Create Password and New Password must match.");
+                    if (p1 !== p2) return showToast("Create Password and Confirm Password must match.");
 
                     state.users.push({
                         id: "usr-" + Date.now(),
@@ -3176,7 +3209,7 @@
                 try {
                     const enteredPin = ($("adminGatePin")?.value || "").trim();
                     if (enteredPin !== String(state.adminPin || DEFAULT_ADMIN_PIN)) {
-                        return showToast("Invalid Admin password.");
+                        return showToast("Invalid Admin PIN. Default PIN is 2026.");
                     }
                     state.session = {
                         authenticated: true,
@@ -3205,7 +3238,7 @@
             }
 
             /* =================================================================
-               6. NAVIGATION & RENDERERS FOR ALL 13 MODULES + ADMISSION
+               6. NAVIGATION & RENDERERS FOR ALL 14 MODULES + ADMISSION
                ================================================================= */
             function goto(viewId) {
                 try {
@@ -4646,6 +4679,8 @@
                 copyCodeOnly,
                 verifyOtp,
                 handleLogin,
+                quickDemoMemberEnter,
+                quickAdminSignIn,
                 handleRegister,
                 handleForgotReset,
                 handleAdminLogin,
